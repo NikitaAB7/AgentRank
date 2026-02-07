@@ -1,0 +1,33 @@
+agents:
+  - id: cardiology_1
+    role: cardiology
+    behavior: good
+    nanda_domains: ["Cardiovascular", "Activity/Rest"]
+  - id: pulmonary_1
+    role: pulmonary
+    behavior: good
+    nanda_domains: ["Respiration", "Activity/Rest"]
+  - id: nurse_informatics_1
+    role: nurse-informatics
+    behavior: good
+    nanda_domains: ["Health Promotion", "Safety/Protection"]
+  - id: diagnostician_1
+    role: diagnostician
+    behavior: good
+    nanda_domains: ["Perception/Cognition"]
+  - id: noisy_1
+    role: noisy
+    behavior: noisy
+    nanda_domains: ["Nutrition", "Elimination and Exchange"]
+  - id: misleading_1
+    role: misleading
+    behavior: misleading
+    nanda_domains: ["Coping/Stress Tolerance"]
+  - id: colluder_1
+    role: colluder
+    behavior: colluder
+    nanda_domains: ["Self-Perception"]
+  - id: colluder_2
+    role: colluder
+    behavior: colluder
+    nanda_domains: ["Self-Perception"]

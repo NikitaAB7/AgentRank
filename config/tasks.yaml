@@ -1,0 +1,19 @@
+tasks:
+  - id: task_001
+    difficulty: easy
+    nanda_domain: "Activity/Rest"
+    nanda_diagnosis: "Activity Intolerance"
+    prompt: "Patient reports fatigue when climbing stairs. Identify the likely NANDA diagnosis."
+    answer: "Activity Intolerance"
+  - id: task_002
+    difficulty: medium
+    nanda_domain: "Respiration"
+    nanda_diagnosis: "Impaired Gas Exchange"
+    prompt: "SpO2 is persistently below 90% despite oxygen therapy. Identify the likely diagnosis."
+    answer: "Impaired Gas Exchange"
+  - id: task_003
+    difficulty: hard
+    nanda_domain: "Coping/Stress Tolerance"
+    nanda_diagnosis: "Ineffective Coping"
+    prompt: "Patient exhibits denial and avoids discussing diagnosis. Identify the likely diagnosis."
+    answer: "Ineffective Coping"

@@ -1,0 +1,9 @@
+crewai
+openai
+networkx
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+pyyaml
