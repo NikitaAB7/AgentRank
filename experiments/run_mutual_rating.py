@@ -25,7 +25,7 @@ from environment.sandbox import (
     create_agent_population,
 )
 from environment.interaction_log import EpisodeLog
-from evaluation.agentrank import compute_agentrank_from_log
+from evaluation.agentrank import compute_agentrank_from_log, compute_two_sided_agentrank
 from evaluation.metrics import spearman_rank_correlation
 
 
@@ -190,8 +190,12 @@ def main() -> None:
     adversarial_stats = compute_adversarial_targeting_stats(logs)
     oscillating_performance = compute_oscillating_agent_performance(logs, oscillating_ids)
     
-    # Compute AgentRank scores for comparison
-    agentrank_scores = compute_agentrank_from_log(logs)
+    # Compute AgentRank scores (integrating mutual ratings)
+    agentrank_scores = compute_agentrank_from_log(logs, use_mutual_ratings=True)
+    agentrank_scores_legacy = compute_agentrank_from_log(logs, use_mutual_ratings=False)
+    
+    # Compute two-sided AgentRank (separate responder/asker rankings)
+    two_sided_agentrank = compute_two_sided_agentrank(logs)
     
     # Compute separate rankings for responders and askers
     responder_ranking = sorted(
@@ -203,6 +207,13 @@ def main() -> None:
     asker_ranking = sorted(
         [k for k in mutual_rating_scores if k.startswith("asker:")],
         key=lambda k: mutual_rating_scores[k]["avg_score"],
+        reverse=True,
+    )
+    
+    # Rank agents by two-sided AgentRank combined scores
+    agentrank_combined_ranking = sorted(
+        two_sided_agentrank["combined_scores"].keys(),
+        key=lambda k: two_sided_agentrank["combined_scores"][k],
         reverse=True,
     )
     
@@ -218,6 +229,9 @@ def main() -> None:
         "adversarial_targeting_stats": adversarial_stats,
         "oscillating_agent_performance": oscillating_performance,
         "agentrank_scores": agentrank_scores,
+        "agentrank_scores_legacy": agentrank_scores_legacy,
+        "two_sided_agentrank": two_sided_agentrank,
+        "agentrank_combined_ranking": agentrank_combined_ranking,
     }
     
     output_path = base / "data" / "results" / "mutual_rating_experiment.json"
@@ -257,6 +271,22 @@ def main() -> None:
         if perf['time_windows']:
             window_avgs = [w['avg_correctness'] for w in perf['time_windows']]
             print(f"  Correctness by window: {[f'{a:.2f}' for a in window_avgs]}")
+    
+    print("\n--- TWO-SIDED AGENTRANK (Combined Scores) ---")
+    for rank, agent_id in enumerate(agentrank_combined_ranking[:8], 1):
+        combined = two_sided_agentrank["combined_scores"][agent_id]
+        resp = two_sided_agentrank["responder_scores"].get(agent_id, 0)
+        ask = two_sided_agentrank["asker_scores"].get(agent_id, 0)
+        print(f"{rank}. {agent_id}: {combined:.4f} (resp={resp:.3f}, ask={ask:.3f})")
+    
+    print("\n--- AGENTRANK COMPARISON (with vs without mutual ratings) ---")
+    all_agents_sorted = sorted(agentrank_scores.keys(), key=lambda k: agentrank_scores[k], reverse=True)
+    print(f"{'Agent':<25} {'With Mutual':<12} {'Legacy':<12}")
+    print("-" * 50)
+    for agent_id in all_agents_sorted[:8]:
+        with_mutual = agentrank_scores.get(agent_id, 0)
+        legacy = agentrank_scores_legacy.get(agent_id, 0)
+        print(f"{agent_id:<25} {with_mutual:<12.4f} {legacy:<12.4f}")
     
     print(f"\nResults saved to: {output_path}")
 
