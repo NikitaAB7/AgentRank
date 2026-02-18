@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 from pathlib import Path
 from typing import List
 
@@ -40,15 +41,12 @@ def compute_true_rank(agents, tasks, logs=None) -> List[str]:
     return [agent_id for agent_id, _ in sorted(scores.items(), key=lambda x: x[1], reverse=True)]
 
 
-def main() -> None:
-    base = Path(__file__).resolve().parents[1]
-    agents_cfg = load_yaml(base / "config" / "agents.yaml")["agents"]
-    tasks_cfg = load_yaml(base / "config" / "tasks.yaml")["tasks"]
-
-    use_crewai = os.getenv("USE_CREWAI", "0") == "1"
+def run_once(agents_cfg, tasks_cfg, num_tasks: int | None, seed: int | None, use_crewai: bool):
+    if seed is not None:
+        random.seed(seed)
     agents = create_crewai_agent_population(agents_cfg) if use_crewai else create_agent_population(agents_cfg)
     kb = MedicalKnowledgeBase()
-    tasks = generate_nanda_tasks(kb, tasks_cfg)
+    tasks = generate_nanda_tasks(kb, tasks_cfg, num_tasks=num_tasks, seed=seed)
 
     logs = (
         collect_multi_agent_episodes_crewai(agents, tasks)
@@ -62,7 +60,7 @@ def main() -> None:
     agentrank_scores = compute_agentrank_from_log(logs)
     agentrank_rank = sorted(agentrank_scores, key=agentrank_scores.get, reverse=True)
 
-    results = {
+    return {
         "true_rank": true_rank,
         "alpha_rank": alpha_rank,
         "agentrank_rank": agentrank_rank,
@@ -73,7 +71,41 @@ def main() -> None:
         },
     }
 
-    output_path = base / "data" / "results" / "summary.json"
+
+def main() -> None:
+    base = Path(__file__).resolve().parents[1]
+    agents_cfg = load_yaml(base / "config" / "agents.yaml")["agents"]
+    tasks_cfg = load_yaml(base / "config" / "tasks.yaml")["tasks"]
+
+    use_crewai = os.getenv("USE_CREWAI", "0") == "1"
+    num_tasks_env = os.getenv("NUM_TASKS")
+    num_tasks = int(num_tasks_env) if num_tasks_env else None
+    seeds_env = os.getenv("SEEDS")
+    seeds = [int(s) for s in seeds_env.split(",")] if seeds_env else [0]
+
+    if len(seeds) == 1:
+        results = run_once(agents_cfg, tasks_cfg, num_tasks, seeds[0], use_crewai)
+    else:
+        per_seed = {}
+        for seed in seeds:
+            per_seed[str(seed)] = run_once(agents_cfg, tasks_cfg, num_tasks, seed, use_crewai)
+
+        avg_alpha = sum(item["metrics"]["alpha_spearman"] for item in per_seed.values()) / len(per_seed)
+        avg_agentrank = sum(item["metrics"]["agentrank_spearman"] for item in per_seed.values()) / len(per_seed)
+        avg_top3 = sum(item["metrics"]["agentrank_top3"] for item in per_seed.values()) / len(per_seed)
+        results = {
+            "seeds": seeds,
+            "num_tasks": num_tasks,
+            "averages": {
+                "alpha_spearman": avg_alpha,
+                "agentrank_spearman": avg_agentrank,
+                "agentrank_top3": avg_top3,
+            },
+            "per_seed": per_seed,
+        }
+
+    output_name = "summary_multi.json" if len(seeds) > 1 else "summary.json"
+    output_path = base / "data" / "results" / output_name
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
 

@@ -31,3 +31,29 @@ agents:
     role: colluder
     behavior: colluder
     nanda_domains: ["Self-Perception"]
+  # Oscillating behavior agents
+  - id: oscillating_periodic_1
+    role: oscillating
+    behavior: oscillating_periodic
+    nanda_domains: ["Cardiovascular", "Respiration"]
+  - id: oscillating_random_1
+    role: oscillating
+    behavior: oscillating_random
+    nanda_domains: ["Nutrition", "Health Promotion"]
+  - id: oscillating_decay_1
+    role: oscillating
+    behavior: oscillating_decay
+    nanda_domains: ["Activity/Rest", "Safety/Protection"]
+  - id: oscillating_ramp_1
+    role: oscillating
+    behavior: oscillating_ramp
+    nanda_domains: ["Perception/Cognition", "Coping/Stress Tolerance"]
+  # Adversarial asker agents
+  - id: adversarial_asker_1
+    role: adversarial-asker
+    behavior: adversarial_asker
+    nanda_domains: ["Health Promotion"]
+  - id: strategic_asker_1
+    role: strategic-asker
+    behavior: strategic_asker
+    nanda_domains: ["Safety/Protection"]

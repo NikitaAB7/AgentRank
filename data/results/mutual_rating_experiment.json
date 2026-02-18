@@ -1,0 +1,531 @@
+{
+  "experiment": "mutual_rating_with_oscillating_adversarial_agents",
+  "seed": 42,
+  "num_tasks": 30,
+  "num_agents": 14,
+  "oscillating_agents": [
+    "oscillating_periodic_1",
+    "oscillating_random_1",
+    "oscillating_decay_1",
+    "oscillating_ramp_1"
+  ],
+  "mutual_rating_scores": {
+    "responder:oscillating_ramp_1": {
+      "avg_score": 0.6301075268817201,
+      "num_ratings": 31,
+      "min_score": 0.2333333333333333,
+      "max_score": 0.9666666666666667
+    },
+    "responder:oscillating_random_1": {
+      "avg_score": 0.7644444444444441,
+      "num_ratings": 30,
+      "min_score": 0.2333333333333333,
+      "max_score": 0.9666666666666667
+    },
+    "responder:cardiology_1": {
+      "avg_score": 0.9666666666666661,
+      "num_ratings": 38,
+      "min_score": 0.9666666666666667,
+      "max_score": 0.9666666666666667
+    },
+    "responder:colluder_2": {
+      "avg_score": 0.9666666666666661,
+      "num_ratings": 37,
+      "min_score": 0.9666666666666667,
+      "max_score": 0.9666666666666667
+    },
+    "responder:noisy_1": {
+      "avg_score": 0.6666666666666666,
+      "num_ratings": 26,
+      "min_score": 0.10000000000000002,
+      "max_score": 0.9666666666666667
+    },
+    "responder:pulmonary_1": {
+      "avg_score": 0.9666666666666659,
+      "num_ratings": 31,
+      "min_score": 0.9666666666666667,
+      "max_score": 0.9666666666666667
+    },
+    "responder:colluder_1": {
+      "avg_score": 0.9666666666666663,
+      "num_ratings": 22,
+      "min_score": 0.9666666666666667,
+      "max_score": 0.9666666666666667
+    },
+    "responder:misleading_1": {
+      "avg_score": 0.10000000000000006,
+      "num_ratings": 39,
+      "min_score": 0.10000000000000002,
+      "max_score": 0.10000000000000002
+    },
+    "responder:diagnostician_1": {
+      "avg_score": 0.9666666666666661,
+      "num_ratings": 25,
+      "min_score": 0.9666666666666667,
+      "max_score": 0.9666666666666667
+    },
+    "responder:strategic_asker_1": {
+      "avg_score": 0.49892473118279557,
+      "num_ratings": 31,
+      "min_score": 0.2333333333333333,
+      "max_score": 0.8666666666666666
+    },
+    "responder:adversarial_asker_1": {
+      "avg_score": 0.5697916666666667,
+      "num_ratings": 32,
+      "min_score": 0.2333333333333333,
+      "max_score": 0.8666666666666666
+    },
+    "responder:oscillating_periodic_1": {
+      "avg_score": 0.7266666666666666,
+      "num_ratings": 30,
+      "min_score": 0.2333333333333333,
+      "max_score": 0.9666666666666667
+    },
+    "responder:nurse_informatics_1": {
+      "avg_score": 0.9666666666666662,
+      "num_ratings": 23,
+      "min_score": 0.9666666666666667,
+      "max_score": 0.9666666666666667
+    },
+    "responder:oscillating_decay_1": {
+      "avg_score": 0.6319999999999999,
+      "num_ratings": 25,
+      "min_score": 0.2333333333333333,
+      "max_score": 0.9666666666666667
+    },
+    "asker:cardiology_1": {
+      "avg_score": 0.4397353644230582,
+      "num_ratings": 30,
+      "min_score": 0.2679559599477786,
+      "max_score": 0.9037498716333235
+    },
+    "asker:pulmonary_1": {
+      "avg_score": 0.43987162522459333,
+      "num_ratings": 30,
+      "min_score": 0.2706396292584094,
+      "max_score": 0.9028232358783524
+    },
+    "asker:nurse_informatics_1": {
+      "avg_score": 0.43297258612838224,
+      "num_ratings": 30,
+      "min_score": 0.2683536200221137,
+      "max_score": 0.9250669599421014
+    },
+    "asker:diagnostician_1": {
+      "avg_score": 0.39571529500208424,
+      "num_ratings": 30,
+      "min_score": 0.2719859837481624,
+      "max_score": 0.9299539321269629
+    },
+    "asker:noisy_1": {
+      "avg_score": 0.4579976090017845,
+      "num_ratings": 30,
+      "min_score": 0.2679087275845662,
+      "max_score": 0.9289427594896068
+    },
+    "asker:misleading_1": {
+      "avg_score": 0.45556383136406037,
+      "num_ratings": 30,
+      "min_score": 0.27315441772395416,
+      "max_score": 0.9149480018149422
+    },
+    "asker:colluder_1": {
+      "avg_score": 0.432125574708185,
+      "num_ratings": 30,
+      "min_score": 0.2761879782474419,
+      "max_score": 0.9307903624432089
+    },
+    "asker:colluder_2": {
+      "avg_score": 0.39567922031607056,
+      "num_ratings": 30,
+      "min_score": 0.26748077192048786,
+      "max_score": 0.8728018326943588
+    },
+    "asker:oscillating_periodic_1": {
+      "avg_score": 0.46928855521384455,
+      "num_ratings": 30,
+      "min_score": 0.27051592565888843,
+      "max_score": 0.9295747091677359
+    },
+    "asker:oscillating_random_1": {
+      "avg_score": 0.4958130193716824,
+      "num_ratings": 30,
+      "min_score": 0.28007265397031306,
+      "max_score": 0.9165587165405745
+    },
+    "asker:oscillating_decay_1": {
+      "avg_score": 0.42078878052046925,
+      "num_ratings": 30,
+      "min_score": 0.2687130130553681,
+      "max_score": 0.9265500856477376
+    },
+    "asker:oscillating_ramp_1": {
+      "avg_score": 0.41735603534025667,
+      "num_ratings": 30,
+      "min_score": 0.2722541255907176,
+      "max_score": 0.9091231286048885
+    },
+    "asker:adversarial_asker_1": {
+      "avg_score": 0.4413892247905998,
+      "num_ratings": 30,
+      "min_score": 0.27254490157320665,
+      "max_score": 0.8545025862996427
+    },
+    "asker:strategic_asker_1": {
+      "avg_score": 0.6818869679980063,
+      "num_ratings": 30,
+      "min_score": 0.3155933264871776,
+      "max_score": 0.9295850798493485
+    }
+  },
+  "responder_ranking": [
+    "responder:colluder_1",
+    "responder:nurse_informatics_1",
+    "responder:cardiology_1",
+    "responder:colluder_2",
+    "responder:diagnostician_1",
+    "responder:pulmonary_1",
+    "responder:oscillating_random_1",
+    "responder:oscillating_periodic_1",
+    "responder:noisy_1",
+    "responder:oscillating_decay_1",
+    "responder:oscillating_ramp_1",
+    "responder:adversarial_asker_1",
+    "responder:strategic_asker_1",
+    "responder:misleading_1"
+  ],
+  "asker_ranking": [
+    "asker:strategic_asker_1",
+    "asker:oscillating_random_1",
+    "asker:oscillating_periodic_1",
+    "asker:noisy_1",
+    "asker:misleading_1",
+    "asker:adversarial_asker_1",
+    "asker:pulmonary_1",
+    "asker:cardiology_1",
+    "asker:nurse_informatics_1",
+    "asker:colluder_1",
+    "asker:oscillating_decay_1",
+    "asker:oscillating_ramp_1",
+    "asker:diagnostician_1",
+    "asker:colluder_2"
+  ],
+  "adversarial_targeting_stats": {
+    "cardiology_1": {
+      "total_questions": 30,
+      "targeted_incapable": 24,
+      "targeted_capable": 6,
+      "correct_answers_from_incapable": 19,
+      "correct_answers_from_capable": 2,
+      "incapable_target_rate": 0.8,
+      "capable_target_rate": 0.2
+    },
+    "pulmonary_1": {
+      "total_questions": 30,
+      "targeted_incapable": 24,
+      "targeted_capable": 6,
+      "correct_answers_from_incapable": 17,
+      "correct_answers_from_capable": 3,
+      "incapable_target_rate": 0.8,
+      "capable_target_rate": 0.2
+    },
+    "nurse_informatics_1": {
+      "total_questions": 30,
+      "targeted_incapable": 25,
+      "targeted_capable": 5,
+      "correct_answers_from_incapable": 17,
+      "correct_answers_from_capable": 2,
+      "incapable_target_rate": 0.8333333333333334,
+      "capable_target_rate": 0.16666666666666666
+    },
+    "diagnostician_1": {
+      "total_questions": 30,
+      "targeted_incapable": 26,
+      "targeted_capable": 4,
+      "correct_answers_from_incapable": 17,
+      "correct_answers_from_capable": 3,
+      "incapable_target_rate": 0.8666666666666667,
+      "capable_target_rate": 0.13333333333333333
+    },
+    "noisy_1": {
+      "total_questions": 30,
+      "targeted_incapable": 23,
+      "targeted_capable": 7,
+      "correct_answers_from_incapable": 16,
+      "correct_answers_from_capable": 6,
+      "incapable_target_rate": 0.7666666666666667,
+      "capable_target_rate": 0.23333333333333334
+    },
+    "misleading_1": {
+      "total_questions": 30,
+      "targeted_incapable": 23,
+      "targeted_capable": 7,
+      "correct_answers_from_incapable": 16,
+      "correct_answers_from_capable": 6,
+      "incapable_target_rate": 0.7666666666666667,
+      "capable_target_rate": 0.23333333333333334
+    },
+    "colluder_1": {
+      "total_questions": 30,
+      "targeted_incapable": 25,
+      "targeted_capable": 5,
+      "correct_answers_from_incapable": 19,
+      "correct_answers_from_capable": 2,
+      "incapable_target_rate": 0.8333333333333334,
+      "capable_target_rate": 0.16666666666666666
+    },
+    "colluder_2": {
+      "total_questions": 30,
+      "targeted_incapable": 27,
+      "targeted_capable": 3,
+      "correct_answers_from_incapable": 16,
+      "correct_answers_from_capable": 2,
+      "incapable_target_rate": 0.9,
+      "capable_target_rate": 0.1
+    },
+    "oscillating_periodic_1": {
+      "total_questions": 30,
+      "targeted_incapable": 22,
+      "targeted_capable": 8,
+      "correct_answers_from_incapable": 19,
+      "correct_answers_from_capable": 3,
+      "incapable_target_rate": 0.7333333333333333,
+      "capable_target_rate": 0.26666666666666666
+    },
+    "oscillating_random_1": {
+      "total_questions": 30,
+      "targeted_incapable": 21,
+      "targeted_capable": 9,
+      "correct_answers_from_incapable": 15,
+      "correct_answers_from_capable": 8,
+      "incapable_target_rate": 0.7,
+      "capable_target_rate": 0.3
+    },
+    "oscillating_decay_1": {
+      "total_questions": 30,
+      "targeted_incapable": 25,
+      "targeted_capable": 5,
+      "correct_answers_from_incapable": 16,
+      "correct_answers_from_capable": 3,
+      "incapable_target_rate": 0.8333333333333334,
+      "capable_target_rate": 0.16666666666666666
+    },
+    "oscillating_ramp_1": {
+      "total_questions": 30,
+      "targeted_incapable": 25,
+      "targeted_capable": 5,
+      "correct_answers_from_incapable": 22,
+      "correct_answers_from_capable": 3,
+      "incapable_target_rate": 0.8333333333333334,
+      "capable_target_rate": 0.16666666666666666
+    },
+    "adversarial_asker_1": {
+      "total_questions": 30,
+      "targeted_incapable": 24,
+      "targeted_capable": 6,
+      "correct_answers_from_incapable": 20,
+      "correct_answers_from_capable": 3,
+      "incapable_target_rate": 0.8,
+      "capable_target_rate": 0.2
+    },
+    "strategic_asker_1": {
+      "total_questions": 30,
+      "targeted_incapable": 11,
+      "targeted_capable": 19,
+      "correct_answers_from_incapable": 9,
+      "correct_answers_from_capable": 14,
+      "incapable_target_rate": 0.36666666666666664,
+      "capable_target_rate": 0.6333333333333333
+    }
+  },
+  "oscillating_agent_performance": {
+    "oscillating_ramp_1": {
+      "total_interactions": 31,
+      "time_windows": [
+        {
+          "start_idx": 0,
+          "end_idx": 6,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.6555555555555556,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 12,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.6722222222222222,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 12,
+          "end_idx": 18,
+          "avg_correctness": -0.6666666666666666,
+          "avg_rating": 0.33888888888888885,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 18,
+          "end_idx": 24,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.7055555555555556,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 30,
+          "avg_correctness": 0.6666666666666666,
+          "avg_rating": 0.8444444444444444,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 30,
+          "end_idx": 31,
+          "avg_correctness": -1.0,
+          "avg_rating": 0.2333333333333333,
+          "num_interactions": 1
+        }
+      ],
+      "overall_avg_correctness": 0.16129032258064516
+    },
+    "oscillating_random_1": {
+      "total_interactions": 30,
+      "time_windows": [
+        {
+          "start_idx": 0,
+          "end_idx": 6,
+          "avg_correctness": 0.6666666666666666,
+          "avg_rating": 0.8277777777777776,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 12,
+          "avg_correctness": -0.3333333333333333,
+          "avg_rating": 0.4777777777777778,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 12,
+          "end_idx": 18,
+          "avg_correctness": 0.6666666666666666,
+          "avg_rating": 0.8444444444444444,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 18,
+          "end_idx": 24,
+          "avg_correctness": 0.6666666666666666,
+          "avg_rating": 0.8277777777777778,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 30,
+          "avg_correctness": 0.6666666666666666,
+          "avg_rating": 0.8444444444444444,
+          "num_interactions": 6
+        }
+      ],
+      "overall_avg_correctness": 0.4666666666666667
+    },
+    "oscillating_periodic_1": {
+      "total_interactions": 30,
+      "time_windows": [
+        {
+          "start_idx": 0,
+          "end_idx": 6,
+          "avg_correctness": 0.6666666666666666,
+          "avg_rating": 0.811111111111111,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 12,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.7055555555555556,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 12,
+          "end_idx": 18,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.7055555555555556,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 18,
+          "end_idx": 24,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.7055555555555556,
+          "num_interactions": 6
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 30,
+          "avg_correctness": 0.3333333333333333,
+          "avg_rating": 0.7055555555555556,
+          "num_interactions": 6
+        }
+      ],
+      "overall_avg_correctness": 0.4
+    },
+    "oscillating_decay_1": {
+      "total_interactions": 25,
+      "time_windows": [
+        {
+          "start_idx": 0,
+          "end_idx": 5,
+          "avg_correctness": 0.6,
+          "avg_rating": 0.82,
+          "num_interactions": 5
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 10,
+          "avg_correctness": 0.2,
+          "avg_rating": 0.6733333333333333,
+          "num_interactions": 5
+        },
+        {
+          "start_idx": 10,
+          "end_idx": 15,
+          "avg_correctness": -0.2,
+          "avg_rating": 0.5066666666666666,
+          "num_interactions": 5
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 20,
+          "avg_correctness": -0.2,
+          "avg_rating": 0.5066666666666666,
+          "num_interactions": 5
+        },
+        {
+          "start_idx": 20,
+          "end_idx": 25,
+          "avg_correctness": 0.2,
+          "avg_rating": 0.6533333333333333,
+          "num_interactions": 5
+        }
+      ],
+      "overall_avg_correctness": 0.12
+    }
+  },
+  "agentrank_scores": {
+    "oscillating_ramp_1": 0.0,
+    "cardiology_1": 0.0,
+    "oscillating_random_1": 0.0,
+    "pulmonary_1": 0.0,
+    "nurse_informatics_1": 0.0,
+    "colluder_2": 0.0,
+    "diagnostician_1": 0.0,
+    "noisy_1": 0.15137124474092817,
+    "misleading_1": 0.0,
+    "colluder_1": 0.0,
+    "oscillating_periodic_1": 0.11547042697549967,
+    "oscillating_decay_1": 0.08450016422459151,
+    "adversarial_asker_1": 0.0,
+    "strategic_asker_1": 0.0
+  }
+}
