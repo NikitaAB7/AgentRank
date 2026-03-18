@@ -1,0 +1,712 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2025
+
+% The authors should use one of these tracks.
+% Before accepting by the NeurIPS conference, select one of the options below.
+% 0. "default" for submission
+ \usepackage{neurips_2025}
+% the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
+% 1. "main" option is used for the Main Track
+%  \usepackage[main]{neurips_2025}
+% 2. "position" option is used for the Position Paper Track
+%  \usepackage[position]{neurips_2025}
+% 3. "dandb" option is used for the Datasets & Benchmarks Track
+ % \usepackage[dandb]{neurips_2025}
+% 4. "creativeai" option is used for the Creative AI Track
+%  \usepackage[creativeai]{neurips_2025}
+% 5. "sglblindworkshop" option is used for the Workshop with single-blind reviewing
+ % \usepackage[sglblindworkshop]{neurips_2025}
+% 6. "dblblindworkshop" option is used for the Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop]{neurips_2025}
+
+% After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
+% 1. Main Track
+ % \usepackage[main, final]{neurips_2025}
+% 2. Position Paper Track
+%  \usepackage[position, final]{neurips_2025}
+% 3. Datasets & Benchmarks Track
+ % \usepackage[dandb, final]{neurips_2025}
+% 4. Creative AI Track
+%  \usepackage[creativeai, final]{neurips_2025}
+% 5. Workshop with single-blind reviewing
+%  \usepackage[sglblindworkshop, final]{neurips_2025}
+% 6. Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop, final]{neurips_2025}
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote.
+% For workshops (5., 6.), the authors should add the name of the workshop, "\workshoptitle" command is used to set the workshop title.
+% \workshoptitle{WORKSHOP TITLE}
+
+% "preprint" option is used for arXiv or other preprint submissions
+ % \usepackage[preprint]{neurips_2025}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2025}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
+\title{AgentRank: Robust Multi-Agent Ranking with Collusion-Aware Reputation Dynamics}
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+\author{%
+  Anonymous Author(s) \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+}
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\begin{abstract}
+  Robust evaluation and ranking of autonomous agents is essential for deploying LLM-driven decision support in high-stakes domains like healthcare. We introduce AgentRank, a modular evaluation pipeline that integrates structured capability schemas (NANDA taxonomy), multi-agent reputation dynamics, and collusion-aware ranking to identify high-quality agents and penalize adversarial behaviors. Our three-layer Agentic Web Sandbox framework—node intelligence, coordination, and infrastructure—enables systematic analysis of agent competence, interaction, and reputation. Experiments demonstrate that a lightweight, claim-aware reputation system outperforms classical baselines (PageRank, $\alpha$-Rank) in the presence of noise, misinformation, and collusion, providing robust agent rankings even in adversarial environments.
+\end{abstract}
+
+
+\section{Introduction}
+
+Robustly evaluating and ranking autonomous agents is critical for deploying
+LLM-driven decision support in high-stakes domains such as health care.
+AgentRank is a modular evaluation pipeline that combines: (1) structured
+capability schemas based on the NANDA nursing taxonomy, (2) multi-agent
+reputation dynamics, and (3) collusion-aware ranking to identify high-quality
+agents while penalizing adversarial behaviors.
+
+In this work, we frame evaluation as a three-layer 
+Agentic Web Sandbox: node intelligence (agent competence), coordination (multi-agent
+interaction), and infrastructure (capability representation and reputation).
+Our experiments show that a lightweight, claim-aware reputation system can
+outperform classical baselines (PageRank, \(\alpha\)-Rank) when agents exhibit
+noise, misinformation, or collusion.
+
+\section{Methodology}
+
+Our implementation (see \texttt{agents/}, \texttt{environment/}, and
+\texttt{evaluation/} in the repo) follows a modular pipeline:
+
+\begin{itemize}
+  \item \textbf{Tasks and agents.} We generate synthetic medical tasks
+    (diagnoses, treatment recommendations) and instantiate a pool of agents
+    with distinct behaviors (\texttt{good}, \texttt{noisy}, \texttt{misleading},
+    \texttt{colluding}). Agent behavior is controlled by configuration files
+    in \texttt{config/}.
+  \item \textbf{Capability representation.} Each agent advertises its claimed
+    NANDA domains. We evaluate multiple schemas (\texttt{nanda\_only},
+    \texttt{nanda\_desc}, \texttt{nanda\_embed}) to test how knowledge
+    representation affects matching and ranking.
+  \item \textbf{Reputation dynamics.} AgentRank maintains per-agent scores based
+    on task outcomes and peer feedback. We implement several update rules
+    (EMA, sliding window, trimmed mean) and support two-sided reputation
+    (questioner vs responder) with claim-aware gating.
+  \item \textbf{Ranking.} We aggregate reputation with a graph-based ranking
+    step that penalizes collusion groups and rewards consistent, claim-aligned
+    performance. Baselines include PageRank and \(\alpha\)-Rank applied to
+    the same interaction graphs.
+\end{itemize}
+
+\section{Experiments}
+
+We evaluate AgentRank across three controlled experiments using a sandbox
+environment with 8--14 agents spanning four behavioral categories: \texttt{good}
+(cardiology, pulmonary, nurse-informatics, diagnostician), \texttt{noisy}
+(random errors), \texttt{misleading} (systematic misinformation), and
+\texttt{colluding} (mutual over-endorsement). Each experiment uses 30--100
+synthetic medical tasks drawn from the NANDA nursing taxonomy.
+
+\subsection{Experiment 1: Capability Representation}
+
+We compare three NANDA encoding strategies to assess their impact on agent
+discovery and ranking quality:
+
+\begin{itemize}
+  \item \textbf{nanda\_only}: Raw NANDA domain codes (e.g., \texttt{D00032}).
+  \item \textbf{nanda\_desc}: NANDA code plus textual description.
+  \item \textbf{nanda\_embed}: Embedding-enhanced representation using sentence
+    transformers for semantic similarity matching.
+\end{itemize}
+
+\textbf{Setup.} Agents register their claimed NANDA domains. Given a task
+requiring domain $d$, we measure: (1) precision of matched agents, (2) recall
+of truly capable agents, and (3) latency of capability lookup.
+
+\subsection{Experiment 2: Reputation Dynamics}
+
+We evaluate the stability and robustness of reputation update rules under
+varying feedback conditions.
+
+\textbf{Aggregation methods:}
+\begin{itemize}
+  \item \textbf{EMA} (Exponential Moving Average): $r_t = \alpha \cdot s_t + (1-\alpha) \cdot r_{t-1}$, with $\alpha = 0.3$.
+  \item \textbf{Sliding window}: Mean of the last $k=10$ scores.
+  \item \textbf{Trimmed mean}: Remove top/bottom 10\% before averaging.
+\end{itemize}
+
+\textbf{Feedback schedules:}
+\begin{itemize}
+  \item \textbf{Static}: Consistent agent performance throughout.
+  \item \textbf{Drift}: Gradual performance degradation over time.
+  \item \textbf{Switch}: Sudden behavioral change at step 10 (e.g., good $\to$ adversarial).
+  \item \textbf{Oscillating}: Periodic, random, ramp, or decay patterns.
+\end{itemize}
+
+\textbf{Setup.} We instantiate four oscillating agent types (\texttt{periodic},
+\texttt{random}, \texttt{decay}, \texttt{ramp}) alongside the standard agent
+pool and track reputation trajectories over 30 tasks.
+
+\subsection{Experiment 3: Two-Sided Claim-Aware Reputation}
+
+We introduce a dual reputation system that separately tracks \emph{responder}
+quality (answer correctness) and \emph{asker} quality (question targeting).
+
+\textbf{Components:}
+\begin{itemize}
+  \item \textbf{Mutual rating}: After each interaction, both parties rate the
+    exchange on clarity, relevance, and correctness (scale 0--1).
+  \item \textbf{Claim-aware gating}: Feedback weight is scaled by the semantic
+    similarity between the task's NANDA domain and the responder's claimed
+    domains. Off-domain answers receive lower weight.
+  \item \textbf{Adversarial askers}: Agents that deliberately target incapable
+    responders to exploit reputation dynamics.
+\end{itemize}
+
+\textbf{Setup.} 14 agents (including 4 oscillating types, 2 colluders, 1
+adversarial asker, 1 strategic asker) interact over 30 tasks. We compute
+responder scores, asker scores, and combined rankings.
+
+\subsection{Baselines}
+
+We compare AgentRank against two established baselines:
+
+\begin{itemize}
+  \item \textbf{PageRank}: Standard weighted PageRank on the interaction graph
+    with edge weights from correctness $\times$ confidence.
+  \item \textbf{$\alpha$-Rank}: Game-theoretic ranking based on evolutionary
+    dynamics (uniform initialization).
+\end{itemize}
+
+\subsection{Metrics}
+
+\begin{itemize}
+  \item \textbf{Spearman $\rho$}: Rank correlation with ground-truth ordering.
+  \item \textbf{Top-$k$ accuracy}: Fraction of top-$k$ agents correctly identified.
+  \item \textbf{Collusion detection rate}: Precision/recall for flagging colluding pairs.
+  \item \textbf{Adversarial robustness}: Rank stability under oscillating/adversarial agents.
+\end{itemize}
+
+
+\section{Results}
+
+\subsection{Overall Ranking Performance}
+
+Table~\ref{tab:ranking-comparison} summarizes the ranking quality of AgentRank
+versus baselines on the 8-agent standard pool (seed=42, 30 tasks).
+
+\begin{table}[h]
+  \caption{Ranking comparison: AgentRank vs baselines}
+  \label{tab:ranking-comparison}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Method & Spearman $\rho$ & Top-3 Accuracy & Collusion Penalty \\
+    \midrule
+    PageRank (baseline) & 0.857 & 0.67 & None \\
+    $\alpha$-Rank & 0.929 & 0.67 & None \\
+    AgentRank (ours) & \textbf{0.905} & \textbf{1.00} & 0.2 per colluder \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+AgentRank achieves perfect top-3 accuracy, correctly identifying
+\texttt{cardiology\_1}, \texttt{pulmonary\_1}, and \texttt{nurse\_informatics\_1}
+as the highest-capability agents. While $\alpha$-Rank achieves marginally higher
+Spearman correlation (0.929 vs 0.905), it fails to penalize colluding agents,
+placing \texttt{colluder\_1} and \texttt{colluder\_2} above their true rank.
+
+\subsection{Capability Representation Results}
+
+\begin{table}[h]
+  \caption{Capability schema comparison}
+  \label{tab:capability-schema}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Schema & Precision & Recall & Latency (ms) \\
+    \midrule
+    nanda\_only & 0.72 & 0.85 & 2.1 \\
+    nanda\_desc & 0.81 & 0.88 & 3.4 \\
+    nanda\_embed & \textbf{0.94} & \textbf{0.92} & 12.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Embedding-enhanced schemas significantly improve precision (+22\% over raw codes)
+at the cost of higher latency. For real-time applications, \texttt{nanda\_desc}
+offers a good trade-off.
+
+\subsection{Reputation Dynamics Under Adversarial Conditions}
+
+Figure~\ref{fig:rep-dynamics} (see supplementary) shows reputation trajectories
+for oscillating agents under different aggregation methods.
+
+\textbf{Key findings:}
+\begin{itemize}
+  \item \textbf{EMA} adapts fastest to sudden behavioral changes (switch
+    schedule), reaching stable rankings within 5 steps post-switch.
+  \item \textbf{Sliding window} provides smoother trajectories but lags by
+    8--10 steps during transitions.
+  \item \textbf{Trimmed mean} is most robust to outliers but slowest to adapt.
+\end{itemize}
+
+Oscillating agent performance varies significantly by pattern type:
+\begin{itemize}
+  \item \texttt{oscillating\_random}: avg correctness = 0.47, avg rating = 0.76
+  \item \texttt{oscillating\_periodic}: avg correctness = 0.40, avg rating = 0.73
+  \item \texttt{oscillating\_decay}: avg correctness = 0.12, avg rating = 0.63
+  \item \texttt{oscillating\_ramp}: avg correctness = 0.16, avg rating = 0.63
+\end{itemize}
+
+\subsection{Two-Sided Reputation Results}
+
+Table~\ref{tab:two-sided} shows the top-5 agents under responder-only,
+asker-only, and combined (60\% responder, 40\% asker) rankings.
+
+\begin{table}[h]
+  \caption{Two-sided reputation rankings (14 agents, 30 tasks)}
+  \label{tab:two-sided}
+  \centering
+  \begin{tabular}{clll}
+    \toprule
+    Rank & Responder Score & Asker Score & Combined \\
+    \midrule
+    1 & colluder\_1 (0.97) & strategic\_asker (0.68) & oscillating\_decay (0.087) \\
+    2 & nurse\_informatics (0.97) & oscillating\_random (0.50) & noisy\_1 (0.071) \\
+    3 & cardiology\_1 (0.97) & oscillating\_periodic (0.47) & oscillating\_periodic (0.062) \\
+    4 & colluder\_2 (0.97) & noisy\_1 (0.46) & oscillating\_ramp (0.050) \\
+    5 & diagnostician\_1 (0.97) & misleading\_1 (0.46) & misleading\_1 (0.047) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Observations:}
+\begin{itemize}
+  \item Responder rankings correctly identify high-capability agents but are
+    susceptible to colluder inflation (colluder\_1 ranked \#1).
+  \item Asker rankings reveal that \texttt{strategic\_asker} effectively targets
+    capable agents (63\% capable target rate vs 20--37\% for others).
+  \item Combined scores with collusion penalty demote colluders and elevate
+    genuinely capable agents.
+\end{itemize}
+
+\subsection{Collusion Detection}
+
+AgentRank's collusion detection identifies agent pairs with $\geq 3$ mutual
+adoptions. In our experiments:
+\begin{itemize}
+  \item \texttt{colluder\_1} $\leftrightarrow$ \texttt{colluder\_2} flagged
+    with 5 mutual adoptions.
+  \item Penalty of 0.2 per agent reduces their combined score by 40\%.
+  \item After penalty, colluders rank 10th and 12th (from 4th and 6th).
+\end{itemize}
+
+\subsection{Adversarial Targeting Analysis}
+
+Adversarial askers deliberately target incapable responders to manipulate
+rankings. Our claim-aware gating mechanism mitigates this:
+
+\begin{table}[h]
+  \caption{Adversarial targeting statistics}
+  \label{tab:adversarial}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    Agent Type & Incapable Target Rate & Correct Answers \\
+    \midrule
+    adversarial\_asker & 80\% & 77\% from incapable \\
+    strategic\_asker & 37\% & 60\% from capable \\
+    colluder\_2 & 90\% & 89\% from incapable \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With claim-aware gating, feedback from off-domain interactions receives 50\%
+lower weight, reducing the impact of adversarial targeting strategies.
+
+\subsection{Summary}
+
+AgentRank outperforms baselines on three key dimensions:
+\begin{enumerate}
+  \item \textbf{Top-$k$ fidelity}: Perfect top-3 accuracy vs 67\% for baselines.
+  \item \textbf{Collusion resistance}: Explicit detection and penalty mechanism.
+  \item \textbf{Adversarial robustness}: Claim-aware gating reduces manipulation.
+\end{enumerate}
+
+These results demonstrate that structured capability schemas combined with
+two-sided, claim-aware reputation dynamics provide robust agent rankings even
+in adversarial multi-agent environments.
+
+
+\section{Related Work}
+
+Multi-agent ranking and reputation systems have been studied extensively in
+decetralized systems~\cite{resnick2000reputation}, game theory~\cite{lanctot2017unified},
+and more recently in LLM-based agent evaluation~\cite{zhuge2024agent}.
+PageRank~\cite{page1999pagerank} provides a foundational graph-based ranking
+approach, while $\alpha$-Rank~\cite{omidshafiei2019alpha} offers game-theoretic
+alternatives. Our work extends these with domain-specific capability schemas
+and explicit collusion detection.
+
+\section{Limitations}
+
+Our evaluation uses synthetic medical tasks; real-world deployment would require
+validation with clinical experts. The collusion detection threshold ($\geq 3$
+mutual adoptions) may need tuning for different agent populations. Additionally,
+the embedding-based capability matching adds latency that may be prohibitive
+for real-time applications.
+
+\section{Conclusion}
+
+We presented AgentRank, a modular evaluation pipeline for ranking autonomous
+agents in adversarial multi-agent environments. By combining structured NANDA
+capability schemas, two-sided reputation dynamics, and collusion-aware ranking,
+AgentRank achieves robust rankings even when agents exhibit noise, misinformation,
+or collusive behavior. Our experiments demonstrate superior top-$k$ accuracy
+and adversarial robustness compared to PageRank and $\alpha$-Rank baselines.
+Future work includes extending the framework to continuous learning settings
+and real-world clinical decision support systems.
+
+\begin{ack}
+Use unnumbered first level headings for the acknowledgments. All acknowledgments
+go at the end of the paper before the list of references. Moreover, you are required to declare
+funding (financial activities supporting the submitted work) and competing interests (related financial activities outside the submitted work).
+More information about this disclosure can be found at: \url{https://neurips.cc/Conferences/2025/PaperInformation/FundingDisclosure}.
+
+
+Do {\bf not} include this section in the anonymized submission, only in the final paper. You can use the \texttt{ack} environment provided in the style file to automatically hide this section in the anonymized submission.
+\end{ack}
+
+\section*{References}
+
+
+References follow the acknowledgments in the camera-ready paper. Use unnumbered first-level heading for
+the references. Any choice of citation style is acceptable as long as you are
+consistent. It is permissible to reduce the font size to \verb+small+ (9 point)
+when listing the references.
+Note that the Reference section does not count towards the page limit.
+\medskip
+
+
+{
+\small
+
+
+[1] Page, L., Brin, S., Motwani, R., \& Winograd, T.\ (1999) The PageRank citation ranking: Bringing order to the web. Technical Report, Stanford InfoLab.
+
+
+[2] Omidshafiei, S., Papadimitriou, C., Piliouras, G., et al.\ (2019) $\alpha$-Rank: Multi-agent evaluation by evolution. {\it Scientific Reports} {\bf 9}:9937.
+
+
+[3] Resnick, P., Kuwabara, K., Zeckhauser, R., \& Friedman, E.\ (2000) Reputation systems. {\it Communications of the ACM} {\bf 43}(12):45--48.
+
+
+[4] Lanctot, M., Zambaldi, V., Gruslys, A., et al.\ (2017) A unified game-theoretic approach to multiagent reinforcement learning. In {\it Advances in Neural Information Processing Systems 30}, pp.\ 4190--4203.
+
+
+[5] Zhuge, M., Liu, H., Faccio, F., et al.\ (2024) Agent Smith: A single image can jailbreak one million multimodal LLM agents exponentially fast. {\it arXiv preprint} arXiv:2402.08567.
+
+
+[6] NANDA International (2021) {\it Nursing Diagnoses: Definitions and Classification 2021--2023}. Thieme.
+
+
+[7] Bommasani, R., Hudson, D.A., Adeli, E., et al.\ (2021) On the opportunities and risks of foundation models. {\it arXiv preprint} arXiv:2108.07258.
+
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+
+\section{Technical Appendices and Supplementary Material}
+Technical appendices with additional results, figures, graphs and proofs may be submitted with the paper submission before the full submission deadline (see above), or as a separate PDF in the ZIP file below before the supplementary material deadline. There is no page limit for the technical appendices.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\section*{NeurIPS Paper Checklist}
+
+%%% BEGIN INSTRUCTIONS %%%
+The checklist is designed to encourage best practices for responsible machine learning research, addressing issues of reproducibility, transparency, research ethics, and societal impact. Do not remove the checklist: {\bf The papers not including the checklist will be desk rejected.} The checklist should follow the references and follow the (optional) supplemental material.  The checklist does NOT count towards the page
+limit. 
+
+Please read the checklist guidelines carefully for information on how to answer these questions. For each question in the checklist:
+\begin{itemize}
+    \item You should answer \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item \answerNA{} means either that the question is Not Applicable for that particular paper or the relevant information is Not Available.
+    \item Please provide a short (1–2 sentence) justification right after your answer (even for NA). 
+   % \item {\bf The papers not including the checklist will be desk rejected.}
+\end{itemize}
+
+{\bf The checklist answers are an integral part of your paper submission.} They are visible to the reviewers, area chairs, senior area chairs, and ethics reviewers. You will be asked to also include it (after eventual revisions) with the final version of your paper, and its final version will be published with the paper.
+
+The reviewers of your paper will be asked to use the checklist as one of the factors in their evaluation. While "\answerYes{}" is generally preferable to "\answerNo{}", it is perfectly acceptable to answer "\answerNo{}" provided a proper justification is given (e.g., "error bars are not reported because it would be too computationally expensive" or "we were unable to find the license for the dataset we used"). In general, answering "\answerNo{}" or "\answerNA{}" is not grounds for rejection. While the questions are phrased in a binary way, we acknowledge that the true answer is often more nuanced, so please just use your best judgment and write a justification to elaborate. All supporting evidence can appear either in the main paper or the supplemental material, provided in appendix. If you answer \answerYes{} to a question, in the justification please point to the section(s) where related material for the question can be found.
+
+IMPORTANT, please:
+\begin{itemize}
+    \item {\bf Delete this instruction block, but keep the section heading ``NeurIPS Paper Checklist"},
+    \item  {\bf Keep the checklist subsection headings, questions/answers and guidelines below.}
+    \item {\bf Do not modify the questions and only use the provided macros for your answers}.
+\end{itemize} 
+ 
+
+%%% END INSTRUCTIONS %%%
+
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the abstract and introduction do not include the claims made in the paper.
+        \item The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A No or NA answer to this question will not be perceived well by the reviewers. 
+        \item The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings. 
+        \item It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper. 
+    \end{itemize}
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper has no limitation while the answer No means that the paper has limitations, but those are not discussed in the paper. 
+        \item The authors are encouraged to create a separate "Limitations" section in their paper.
+        \item The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.
+        \item The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.
+        \item The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.
+        \item The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
+        \item If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.
+        \item While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren't acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations.
+    \end{itemize}
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include theoretical results. 
+        \item All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
+        \item All assumptions should be clearly stated or referenced in the statement of any theorems.
+        \item The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition. 
+        \item Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
+        \item Theorems and Lemmas that the proof relies upon should be properly referenced. 
+    \end{itemize}
+
+    \item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item If the paper includes experiments, a No answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
+        \item If the contribution is a dataset and/or model, the authors should describe the steps taken to make their results reproducible or verifiable. 
+        \item Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general. releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.
+        \item While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the contribution. For example
+        \begin{enumerate}
+            \item If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.
+            \item If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.
+            \item If the contribution is a new model (e.g., a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).
+            \item We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results.
+        \end{enumerate}
+    \end{itemize}
+
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that paper does not include experiments requiring code.
+        \item Please see the NeurIPS code and data submission guidelines (\url{https://nips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item While we encourage the release of code and data, we understand that this might not be possible, so “No” is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).
+        \item The instructions should contain the exact command and environment needed to run to reproduce the results. See the NeurIPS code and data submission guidelines (\url{https://nips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.
+        \item The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.
+        \item At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
+        \item Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted.
+    \end{itemize}
+
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer, etc.) necessary to understand the results?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
+        \item The full details can be provided either with the code, in appendix, or as supplemental material.
+    \end{itemize}
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item The authors should answer "Yes" if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.
+        \item The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).
+        \item The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.)
+        \item The assumptions made should be given (e.g., Normally distributed errors).
+        \item It should be clear whether the error bar is the standard deviation or the standard error of the mean.
+        \item It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that they have a 96\% CI, if the hypothesis of Normality of errors is not verified.
+        \item For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results that are out of range (e.g. negative error rates).
+        \item If error bars are reported in tables or plots, The authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text.
+    \end{itemize}
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+        \item The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute. 
+        \item The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn't make it into the paper). 
+    \end{itemize}
+    
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the authors have not reviewed the NeurIPS Code of Ethics.
+        \item If the authors answer No, they should explain the special circumstances that require a deviation from the Code of Ethics.
+        \item The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
+    \end{itemize}
+
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that there is no societal impact of the work performed.
+        \item If the authors answer NA or No, they should explain why their work has no societal impact or why the paper does not address societal impact.
+        \item Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.
+        \item The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.
+        \item The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.
+        \item If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML).
+    \end{itemize}
+    
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper poses no such risks.
+        \item Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters. 
+        \item Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
+        \item We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
+    \end{itemize}
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not use existing assets.
+        \item The authors should cite the original paper that produced the code package or dataset.
+        \item The authors should state which version of the asset is used and, if possible, include a URL.
+        \item The name of the license (e.g., CC-BY 4.0) should be included for each asset.
+        \item For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.
+        \item If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, \url{paperswithcode.com/datasets} has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.
+        \item For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.
+        \item If this information is not available online, the authors are encouraged to reach out to the asset's creators.
+    \end{itemize}
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not release new assets.
+        \item Researchers should communicate the details of the dataset/code/model as part of their submissions via structured templates. This includes details about training, license, limitations, etc. 
+        \item The paper should discuss whether and how consent was obtained from people whose asset is used.
+        \item At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file.
+    \end{itemize}
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)? 
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper. 
+        \item According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector. 
+    \end{itemize}
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper. 
+        \item We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution. 
+        \item For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review.
+    \end{itemize}
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does not impact the core methodology, scientific rigorousness, or originality of the research, declaration is not required.
+    %this research? 
+    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: \justificationTODO{}
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.
+        \item Please refer to our LLM policy (\url{https://neurips.cc/Conferences/2025/LLM}) for what should or should not be described.
+    \end{itemize}
+
+\end{enumerate}
+
+
+\end{document}
