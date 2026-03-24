@@ -28,6 +28,11 @@ class UniformAveraging:
         for agent_id, score in agent_scores:
             self.update(agent_id, score)
     
+    def update_with_scores(self, i: int, j: int, score_i: float, score_j: float):
+        """Update from pairwise scores."""
+        self.update(i, score_i)
+        self.update(j, score_j)
+    
     def select_agent(self) -> int:
         """Uniform random selection (no exploration bonus)."""
         return np.random.randint(self.num_agents)

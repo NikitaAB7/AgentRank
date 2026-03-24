@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-03-23T21:22:34.619988",
+  "config": {
+    "num_agents": 100,
+    "num_interactions": 2000,
+    "num_seeds": 2
+  },
+  "attack_types": [
+    "collusion",
+    "sybil"
+  ],
+  "per_seed_results": [
+    {
+      "seed": 0,
+      "collusion": {
+        "kendall_tau": -0.10101010101010101,
+        "purity": 0.653,
+        "num_attacked_low_ranked": 2
+      },
+      "sybil": {
+        "kendall_tau": -0.013737373737373737,
+        "purity": 1.0,
+        "num_attacked_low_ranked": 0
+      }
+    },
+    {
+      "seed": 1,
+      "collusion": {
+        "kendall_tau": 0.04929292929292929,
+        "purity": 0.498,
+        "num_attacked_low_ranked": 6
+      },
+      "sybil": {
+        "kendall_tau": 0.041616161616161614,
+        "purity": 1.0,
+        "num_attacked_low_ranked": 0
+      }
+    }
+  ],
+  "collusion_kendall_tau": {
+    "mean": -0.02585858585858586,
+    "std": 0.07515151515151515
+  },
+  "collusion_purity": {
+    "mean": 0.5755,
+    "std": 0.07750000000000001
+  },
+  "sybil_kendall_tau": {
+    "mean": 0.013939393939393939,
+    "std": 0.027676767676767675
+  },
+  "sybil_purity": {
+    "mean": 1.0,
+    "std": 0.0
+  }
+}

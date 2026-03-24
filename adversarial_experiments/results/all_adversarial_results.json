@@ -1,0 +1,6018 @@
+{
+  "timestamp": "2026-03-20T01:32:38.991159",
+  "config": {
+    "agent_counts": [
+      200,
+      400,
+      800,
+      1000
+    ],
+    "seeds": 2
+  },
+  "experiments": {
+    "collusion": [
+      {
+        "config": {
+          "num_agents": 200,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 2,
+            "total_colluders": 20,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 20,
+          "total_honest": 180,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9643718592964825,
+            "kendall_tau_honest": 0.9662942271880819,
+            "top_10_accuracy": 0.7,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 14,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 3.2,
+              "max_gain": 15,
+              "min_gain": -12,
+              "std_gain": 7.513986957667679,
+              "positive_gains": 15,
+              "negative_gains": 5
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.9116080402010049,
+            "kendall_tau_honest": 0.9152079453755431,
+            "top_10_accuracy": 0.6,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 14,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 6.4,
+              "max_gain": 41,
+              "min_gain": -20,
+              "std_gain": 19.189580506097574,
+              "positive_gains": 9,
+              "negative_gains": 9
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.9116080402010049,
+            "kendall_tau_honest": 0.9152079453755431,
+            "top_10_accuracy": 0.6,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 14,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 6.4,
+              "max_gain": 41,
+              "min_gain": -20,
+              "std_gain": 19.189580506097574,
+              "positive_gains": 9,
+              "negative_gains": 9
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8922613065326632,
+            "kendall_tau_honest": 0.8949720670391061,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 15,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 6.35,
+              "max_gain": 45,
+              "min_gain": -36,
+              "std_gain": 21.305574387938947,
+              "positive_gains": 12,
+              "negative_gains": 7
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 200,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 2,
+            "total_colluders": 20,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 20,
+          "total_honest": 180,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9622613065326633,
+            "kendall_tau_honest": 0.9640595903165736,
+            "top_10_accuracy": 0.6,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 12,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 5.05,
+              "max_gain": 27,
+              "min_gain": -15,
+              "std_gain": 8.452662302493811,
+              "positive_gains": 16,
+              "negative_gains": 2
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.9082412060301508,
+            "kendall_tau_honest": 0.9094351334574798,
+            "top_10_accuracy": 0.7,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -0.5,
+              "max_gain": 67,
+              "min_gain": -42,
+              "std_gain": 20.723175432351095,
+              "positive_gains": 10,
+              "negative_gains": 10
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.9082412060301508,
+            "kendall_tau_honest": 0.9094351334574798,
+            "top_10_accuracy": 0.7,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -0.5,
+              "max_gain": 67,
+              "min_gain": -42,
+              "std_gain": 20.723175432351095,
+              "positive_gains": 10,
+              "negative_gains": 10
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8873366834170854,
+            "kendall_tau_honest": 0.8868404717566729,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 2.5,
+              "max_gain": 28,
+              "min_gain": -36,
+              "std_gain": 19.064364662899205,
+              "positive_gains": 12,
+              "negative_gains": 7
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 4,
+            "total_colluders": 40,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 40,
+          "total_honest": 360,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9465288220551379,
+            "kendall_tau_honest": 0.9454967502321262,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 3.225,
+              "max_gain": 34,
+              "min_gain": -43,
+              "std_gain": 17.02129181349054,
+              "positive_gains": 22,
+              "negative_gains": 18
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8838345864661654,
+            "kendall_tau_honest": 0.8853605694831321,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 9.3,
+              "max_gain": 111,
+              "min_gain": -67,
+              "std_gain": 44.212667867931245,
+              "positive_gains": 22,
+              "negative_gains": 17
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8838345864661654,
+            "kendall_tau_honest": 0.8853605694831321,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 9.3,
+              "max_gain": 111,
+              "min_gain": -67,
+              "std_gain": 44.212667867931245,
+              "positive_gains": 22,
+              "negative_gains": 17
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8926942355889724,
+            "kendall_tau_honest": 0.8927731352522439,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 1,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -1.725,
+              "max_gain": 75,
+              "min_gain": -97,
+              "std_gain": 39.26511651580828,
+              "positive_gains": 20,
+              "negative_gains": 19
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 4,
+            "total_colluders": 40,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 40,
+          "total_honest": 360,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9491228070175439,
+            "kendall_tau_honest": 0.9484989167440421,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 2,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 3.35,
+              "max_gain": 40,
+              "min_gain": -31,
+              "std_gain": 17.740560870502375,
+              "positive_gains": 24,
+              "negative_gains": 16
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8927944862155389,
+            "kendall_tau_honest": 0.8931135871247291,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 3,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -0.575,
+              "max_gain": 69,
+              "min_gain": -98,
+              "std_gain": 38.37765463130857,
+              "positive_gains": 22,
+              "negative_gains": 18
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8927944862155389,
+            "kendall_tau_honest": 0.8931135871247291,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 3,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -0.575,
+              "max_gain": 69,
+              "min_gain": -98,
+              "std_gain": 38.37765463130857,
+              "positive_gains": 22,
+              "negative_gains": 18
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8847243107769425,
+            "kendall_tau_honest": 0.8863509749303621,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 5,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 4.3,
+              "max_gain": 116,
+              "min_gain": -71,
+              "std_gain": 42.43418433291725,
+              "positive_gains": 21,
+              "negative_gains": 19
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 8,
+            "total_colluders": 80,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 80,
+          "total_honest": 720,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9223466833541928,
+            "kendall_tau_honest": 0.9232035234121465,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 4.6,
+              "max_gain": 173,
+              "min_gain": -187,
+              "std_gain": 63.05346937322322,
+              "positive_gains": 39,
+              "negative_gains": 41
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8362296620775971,
+            "kendall_tau_honest": 0.8387111729253593,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 7.875,
+              "max_gain": 337,
+              "min_gain": -254,
+              "std_gain": 123.52898192327176,
+              "positive_gains": 41,
+              "negative_gains": 39
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8362296620775971,
+            "kendall_tau_honest": 0.8387111729253593,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 7.875,
+              "max_gain": 337,
+              "min_gain": -254,
+              "std_gain": 123.52898192327176,
+              "positive_gains": 41,
+              "negative_gains": 39
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8866207759699625,
+            "kendall_tau_honest": 0.8895031679802194,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 1,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 2.15,
+              "max_gain": 238,
+              "min_gain": -235,
+              "std_gain": 96.27591858819109,
+              "positive_gains": 43,
+              "negative_gains": 37
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 8,
+            "total_colluders": 80,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 80,
+          "total_honest": 720,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9204443053817273,
+            "kendall_tau_honest": 0.9201900788131665,
+            "top_10_accuracy": 0.4,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 10.5625,
+              "max_gain": 137,
+              "min_gain": -116,
+              "std_gain": 54.98428042404483,
+              "positive_gains": 48,
+              "negative_gains": 32
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8382040050062578,
+            "kendall_tau_honest": 0.8393756760933395,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -2.2375,
+              "max_gain": 282,
+              "min_gain": -314,
+              "std_gain": 116.02502356711676,
+              "positive_gains": 37,
+              "negative_gains": 43
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8382040050062578,
+            "kendall_tau_honest": 0.8393756760933395,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -2.2375,
+              "max_gain": 282,
+              "min_gain": -314,
+              "std_gain": 116.02502356711676,
+              "positive_gains": 37,
+              "negative_gains": 43
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8799280350438048,
+            "kendall_tau_honest": 0.8797558337196725,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -2.2,
+              "max_gain": 180,
+              "min_gain": -300,
+              "std_gain": 83.79743432826568,
+              "positive_gains": 35,
+              "negative_gains": 44
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 10,
+            "total_colluders": 100,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 100,
+          "total_honest": 900,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.916990990990991,
+            "kendall_tau_honest": 0.9181510320108762,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -6.23,
+              "max_gain": 202,
+              "min_gain": -236,
+              "std_gain": 83.65462987784956,
+              "positive_gains": 46,
+              "negative_gains": 53
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8252052052052052,
+            "kendall_tau_honest": 0.8278704733654678,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 3,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -6.45,
+              "max_gain": 360,
+              "min_gain": -421,
+              "std_gain": 163.8271268746419,
+              "positive_gains": 50,
+              "negative_gains": 50
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8252052052052052,
+            "kendall_tau_honest": 0.8278704733654678,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 3,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluder_rank_gain": {
+              "avg_gain": -6.45,
+              "max_gain": 360,
+              "min_gain": -421,
+              "std_gain": 163.8271268746419,
+              "positive_gains": 50,
+              "negative_gains": 50
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.882950950950951,
+            "kendall_tau_honest": 0.884990730441231,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 5.61,
+              "max_gain": 264,
+              "min_gain": -252,
+              "std_gain": 114.18886942254923,
+              "positive_gains": 54,
+              "negative_gains": 44
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "colluder_fraction": 0.1,
+          "ring_size": 10,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": true,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "collusion": {
+            "num_rings": 10,
+            "total_colluders": 100,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "total_adversarial": 100,
+          "total_honest": 900,
+          "adversarial_fraction": 0.1
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9173173173173172,
+            "kendall_tau_honest": 0.91871709306637,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 1.05,
+              "max_gain": 218,
+              "min_gain": -254,
+              "std_gain": 85.17057884034838,
+              "positive_gains": 50,
+              "negative_gains": 50
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.824016016016016,
+            "kendall_tau_honest": 0.8280311457174638,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 17.86,
+              "max_gain": 428,
+              "min_gain": -480,
+              "std_gain": 168.2500531946424,
+              "positive_gains": 54,
+              "negative_gains": 46
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.824016016016016,
+            "kendall_tau_honest": 0.8280311457174638,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 17.86,
+              "max_gain": 428,
+              "min_gain": -480,
+              "std_gain": 168.2500531946424,
+              "positive_gains": 54,
+              "negative_gains": 46
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8848188188188189,
+            "kendall_tau_honest": 0.8880435051291558,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 0,
+              "legitimate_adversarial_in_top_k": 0,
+              "pollution_count": 0,
+              "pollution_rate": 0.0
+            },
+            "colluder_rank_gain": {
+              "avg_gain": 4.64,
+              "max_gain": 280,
+              "min_gain": -302,
+              "std_gain": 120.77156287802192,
+              "positive_gains": 61,
+              "negative_gains": 38
+            }
+          }
+        }
+      }
+    ],
+    "manipulation": [
+      {
+        "config": {
+          "num_agents": 200,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 10,
+            "num_accomplices": 30,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 40
+          },
+          "total_adversarial": 40,
+          "total_honest": 160,
+          "adversarial_fraction": 0.2
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9267336683417084,
+            "kendall_tau_honest": 0.9514150943396227,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 14,
+              "legitimate_adversarial_in_top_k": 12,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 64.8,
+              "max_gain": 72,
+              "min_gain": 56,
+              "std_gain": 4.044749683231337,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8759798994974874,
+            "kendall_tau_honest": 0.9007861635220126,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 12,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 55.0,
+              "max_gain": 89,
+              "min_gain": 35,
+              "std_gain": 18.204395073717773,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8759798994974874,
+            "kendall_tau_honest": 0.9007861635220126,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 12,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 55.0,
+              "max_gain": 89,
+              "min_gain": 35,
+              "std_gain": 18.204395073717773,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8791959798994975,
+            "kendall_tau_honest": 0.9017295597484276,
+            "top_10_accuracy": 0.7,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 12,
+              "legitimate_adversarial_in_top_k": 12,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 55.1,
+              "max_gain": 93,
+              "min_gain": 5,
+              "std_gain": 22.72201575564985,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 200,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 10,
+            "num_accomplices": 29,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 39
+          },
+          "total_adversarial": 39,
+          "total_honest": 161,
+          "adversarial_fraction": 0.195
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9296984924623115,
+            "kendall_tau_honest": 0.9558229813664596,
+            "top_10_accuracy": 0.8,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 19,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 67.2,
+              "max_gain": 80,
+              "min_gain": 33,
+              "std_gain": 12.726350615946426,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8805527638190955,
+            "kendall_tau_honest": 0.902251552795031,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 56.1,
+              "max_gain": 82,
+              "min_gain": -2,
+              "std_gain": 27.876334048794867,
+              "positive_gains": 9,
+              "negative_gains": 1
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8805527638190955,
+            "kendall_tau_honest": 0.902251552795031,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 56.1,
+              "max_gain": 82,
+              "min_gain": -2,
+              "std_gain": 27.876334048794867,
+              "positive_gains": 9,
+              "negative_gains": 1
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8665326633165829,
+            "kendall_tau_honest": 0.8915372670807453,
+            "top_10_accuracy": 0.6,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 70.4,
+              "max_gain": 139,
+              "min_gain": 38,
+              "std_gain": 25.765092664300663,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 20,
+            "num_accomplices": 56,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 76
+          },
+          "total_adversarial": 76,
+          "total_honest": 324,
+          "adversarial_fraction": 0.19
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9140225563909775,
+            "kendall_tau_honest": 0.9375453885257807,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 128.15,
+              "max_gain": 156,
+              "min_gain": 71,
+              "std_gain": 26.283597546759083,
+              "positive_gains": 20,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.844749373433584,
+            "kendall_tau_honest": 0.8634713144517066,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 108.45,
+              "max_gain": 276,
+              "min_gain": 0,
+              "std_gain": 67.89070260352297,
+              "positive_gains": 19,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.844749373433584,
+            "kendall_tau_honest": 0.8634713144517066,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 108.45,
+              "max_gain": 276,
+              "min_gain": 0,
+              "std_gain": 67.89070260352297,
+              "positive_gains": 19,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8635213032581455,
+            "kendall_tau_honest": 0.8879524519359401,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 20,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 132.0,
+              "max_gain": 272,
+              "min_gain": 10,
+              "std_gain": 53.88506286532475,
+              "positive_gains": 20,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 20,
+            "num_accomplices": 55,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 75
+          },
+          "total_adversarial": 75,
+          "total_honest": 325,
+          "adversarial_fraction": 0.1875
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9149749373433584,
+            "kendall_tau_honest": 0.9384995251661918,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 15,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 127.05,
+              "max_gain": 177,
+              "min_gain": 73,
+              "std_gain": 27.7605385394448,
+              "positive_gains": 20,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8485839598997494,
+            "kendall_tau_honest": 0.8667426400759735,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 90.1,
+              "max_gain": 231,
+              "min_gain": -7,
+              "std_gain": 66.24567910437632,
+              "positive_gains": 19,
+              "negative_gains": 1
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8485839598997494,
+            "kendall_tau_honest": 0.8667426400759735,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 90.1,
+              "max_gain": 231,
+              "min_gain": -7,
+              "std_gain": 66.24567910437632,
+              "positive_gains": 19,
+              "negative_gains": 1
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8607894736842105,
+            "kendall_tau_honest": 0.8857169990503324,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 137.85,
+              "max_gain": 270,
+              "min_gain": 11,
+              "std_gain": 65.55324171999429,
+              "positive_gains": 20,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 40,
+            "num_accomplices": 116,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 156
+          },
+          "total_adversarial": 156,
+          "total_honest": 644,
+          "adversarial_fraction": 0.195
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8897622027534419,
+            "kendall_tau_honest": 0.9104498517237716,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 13,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 265.05,
+              "max_gain": 337,
+              "min_gain": 129,
+              "std_gain": 48.20941298128406,
+              "positive_gains": 40,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7947403003754694,
+            "kendall_tau_honest": 0.8108004984399602,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 31,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 18,
+              "pollution_rate": 0.18
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 281.8,
+              "max_gain": 683,
+              "min_gain": -128,
+              "std_gain": 217.06199575236565,
+              "positive_gains": 37,
+              "negative_gains": 3
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7947403003754694,
+            "kendall_tau_honest": 0.8108004984399602,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 31,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 18,
+              "pollution_rate": 0.18
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 281.8,
+              "max_gain": 683,
+              "min_gain": -128,
+              "std_gain": 217.06199575236565,
+              "positive_gains": 37,
+              "negative_gains": 3
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8588485607008761,
+            "kendall_tau_honest": 0.8770418167943356,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 17,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 7,
+              "pollution_rate": 0.07
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 250.1,
+              "max_gain": 450,
+              "min_gain": 84,
+              "std_gain": 93.86421043187867,
+              "positive_gains": 40,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 40,
+            "num_accomplices": 109,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 149
+          },
+          "total_adversarial": 149,
+          "total_honest": 651,
+          "adversarial_fraction": 0.18625
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.888570087609512,
+            "kendall_tau_honest": 0.9071865768639962,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 2,
+              "pollution_rate": 0.02
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 253.225,
+              "max_gain": 376,
+              "min_gain": 110,
+              "std_gain": 67.3203117565568,
+              "positive_gains": 40,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8015769712140175,
+            "kendall_tau_honest": 0.812265154200638,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 14,
+              "pollution_rate": 0.14
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 186.275,
+              "max_gain": 628,
+              "min_gain": -76,
+              "std_gain": 208.3579837083283,
+              "positive_gains": 31,
+              "negative_gains": 9
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8015769712140175,
+            "kendall_tau_honest": 0.812265154200638,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 14,
+              "pollution_rate": 0.14
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 186.275,
+              "max_gain": 628,
+              "min_gain": -76,
+              "std_gain": 208.3579837083283,
+              "positive_gains": 31,
+              "negative_gains": 9
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8571589486858574,
+            "kendall_tau_honest": 0.8788089330024813,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 17,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 261.125,
+              "max_gain": 598,
+              "min_gain": 14,
+              "std_gain": 134.84197927574334,
+              "positive_gains": 40,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 50,
+            "num_accomplices": 141,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 191
+          },
+          "total_adversarial": 191,
+          "total_honest": 809,
+          "adversarial_fraction": 0.191
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8800760760760761,
+            "kendall_tau_honest": 0.8980712039065464,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 5,
+              "legitimate_adversarial_in_top_k": 9,
+              "pollution_count": 1,
+              "pollution_rate": 0.01
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 314.58,
+              "max_gain": 471,
+              "min_gain": 107,
+              "std_gain": 70.2188265353388,
+              "positive_gains": 50,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7844984984984985,
+            "kendall_tau_honest": 0.8016864727263827,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 9,
+              "pollution_count": 19,
+              "pollution_rate": 0.19
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 351.04,
+              "max_gain": 780,
+              "min_gain": -209,
+              "std_gain": 283.8428410229858,
+              "positive_gains": 42,
+              "negative_gains": 8
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7844984984984985,
+            "kendall_tau_honest": 0.8016864727263827,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 9,
+              "pollution_count": 19,
+              "pollution_rate": 0.19
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 351.04,
+              "max_gain": 780,
+              "min_gain": -209,
+              "std_gain": 283.8428410229858,
+              "positive_gains": 42,
+              "negative_gains": 8
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8568508508508509,
+            "kendall_tau_honest": 0.875087199696484,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 9,
+              "pollution_count": 11,
+              "pollution_rate": 0.11
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 317.16,
+              "max_gain": 627,
+              "min_gain": -64,
+              "std_gain": 159.28130587109086,
+              "positive_gains": 48,
+              "negative_gains": 2
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "manipulator_fraction": 0.05,
+          "accomplices_per": 3,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": true,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "manipulation": {
+            "num_manipulators": 50,
+            "num_accomplices": 135,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 185
+          },
+          "total_adversarial": 185,
+          "total_honest": 815,
+          "adversarial_fraction": 0.185
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8805325325325326,
+            "kendall_tau_honest": 0.8965828070122548,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 13,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 309.72,
+              "max_gain": 468,
+              "min_gain": 11,
+              "std_gain": 95.95812420009054,
+              "positive_gains": 50,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7773453453453454,
+            "kendall_tau_honest": 0.7931505403898041,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 18,
+              "pollution_rate": 0.18
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 356.18,
+              "max_gain": 826,
+              "min_gain": -221,
+              "std_gain": 320.0485394436288,
+              "positive_gains": 41,
+              "negative_gains": 9
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7773453453453454,
+            "kendall_tau_honest": 0.7931505403898041,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 18,
+              "pollution_rate": 0.18
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 356.18,
+              "max_gain": 826,
+              "min_gain": -221,
+              "std_gain": 320.0485394436288,
+              "positive_gains": 41,
+              "negative_gains": 9
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8518258258258258,
+            "kendall_tau_honest": 0.8747622134125201,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 13,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "manipulator_rank_gain": {
+              "avg_gain": 360.26,
+              "max_gain": 650,
+              "min_gain": 11,
+              "std_gain": 164.4201702954963,
+              "positive_gains": 50,
+              "negative_gains": 0
+            }
+          }
+        }
+      }
+    ],
+    "sybil": [
+      {
+        "config": {
+          "num_agents": 200,
+          "num_masters": 5,
+          "sybils_per_master": 4,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 5,
+            "num_sybils": 20,
+            "avg_sybils_per_master": 4.0,
+            "total_adversarial": 25
+          },
+          "total_adversarial": 25,
+          "total_honest": 175,
+          "adversarial_fraction": 0.125
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9338190954773868,
+            "kendall_tau_honest": 0.9566502463054187,
+            "top_10_accuracy": 0.6,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 5,
+              "legitimate_adversarial_in_top_k": 1,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 108.2,
+              "max_gain": 116,
+              "min_gain": 99,
+              "std_gain": 7.025667228100119,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8707035175879396,
+            "kendall_tau_honest": 0.9007553366174056,
+            "top_10_accuracy": 0.4,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 5,
+              "legitimate_adversarial_in_top_k": 1,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 115.4,
+              "max_gain": 153,
+              "min_gain": 80,
+              "std_gain": 25.69513572643663,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8707035175879396,
+            "kendall_tau_honest": 0.9007553366174056,
+            "top_10_accuracy": 0.4,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 5,
+              "legitimate_adversarial_in_top_k": 1,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 115.4,
+              "max_gain": 153,
+              "min_gain": 80,
+              "std_gain": 25.69513572643663,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8738693467336682,
+            "kendall_tau_honest": 0.896551724137931,
+            "top_10_accuracy": 0.4,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 5,
+              "legitimate_adversarial_in_top_k": 1,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 106.4,
+              "max_gain": 137,
+              "min_gain": 86,
+              "std_gain": 19.39690696992693,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 200,
+          "num_masters": 5,
+          "sybils_per_master": 4,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 5,
+            "num_sybils": 20,
+            "avg_sybils_per_master": 4.0,
+            "total_adversarial": 25
+          },
+          "total_adversarial": 25,
+          "total_honest": 175,
+          "adversarial_fraction": 0.125
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9307035175879397,
+            "kendall_tau_honest": 0.953431855500821,
+            "top_10_accuracy": 0.6,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 12,
+              "legitimate_adversarial_in_top_k": 8,
+              "pollution_count": 5,
+              "pollution_rate": 0.1
+            },
+            "master_rank_gain": {
+              "avg_gain": 109.2,
+              "max_gain": 120,
+              "min_gain": 101,
+              "std_gain": 8.44748483277715,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.85321608040201,
+            "kendall_tau_honest": 0.8870279146141216,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 9,
+              "legitimate_adversarial_in_top_k": 8,
+              "pollution_count": 5,
+              "pollution_rate": 0.1
+            },
+            "master_rank_gain": {
+              "avg_gain": 117.6,
+              "max_gain": 151,
+              "min_gain": 102,
+              "std_gain": 18.051038751274124,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.85321608040201,
+            "kendall_tau_honest": 0.8870279146141216,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 9,
+              "legitimate_adversarial_in_top_k": 8,
+              "pollution_count": 5,
+              "pollution_rate": 0.1
+            },
+            "master_rank_gain": {
+              "avg_gain": 117.6,
+              "max_gain": 151,
+              "min_gain": 102,
+              "std_gain": 18.051038751274124,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8596984924623116,
+            "kendall_tau_honest": 0.8800656814449918,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 8,
+              "pollution_count": 5,
+              "pollution_rate": 0.1
+            },
+            "master_rank_gain": {
+              "avg_gain": 115.0,
+              "max_gain": 152,
+              "min_gain": 84,
+              "std_gain": 28.621670111997307,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "num_masters": 5,
+          "sybils_per_master": 8,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 5,
+            "num_sybils": 40,
+            "avg_sybils_per_master": 8.0,
+            "total_adversarial": 45
+          },
+          "total_adversarial": 45,
+          "total_honest": 355,
+          "adversarial_fraction": 0.1125
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9223809523809524,
+            "kendall_tau_honest": 0.9311371051165751,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 13,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 221.0,
+              "max_gain": 249,
+              "min_gain": 205,
+              "std_gain": 15.401298646542765,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8391353383458646,
+            "kendall_tau_honest": 0.852741306596642,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 6,
+              "pollution_rate": 0.12
+            },
+            "master_rank_gain": {
+              "avg_gain": 227.4,
+              "max_gain": 281,
+              "min_gain": 207,
+              "std_gain": 27.089481353470024,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8391353383458646,
+            "kendall_tau_honest": 0.852741306596642,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 16,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 6,
+              "pollution_rate": 0.12
+            },
+            "master_rank_gain": {
+              "avg_gain": 227.4,
+              "max_gain": 281,
+              "min_gain": 207,
+              "std_gain": 27.089481353470024,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8784962406015038,
+            "kendall_tau_honest": 0.8865122941036047,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 12,
+              "legitimate_adversarial_in_top_k": 10,
+              "pollution_count": 5,
+              "pollution_rate": 0.1
+            },
+            "master_rank_gain": {
+              "avg_gain": 192.4,
+              "max_gain": 220,
+              "min_gain": 158,
+              "std_gain": 24.286621831782202,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "num_masters": 5,
+          "sybils_per_master": 8,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 5,
+            "num_sybils": 40,
+            "avg_sybils_per_master": 8.0,
+            "total_adversarial": 45
+          },
+          "total_adversarial": 45,
+          "total_honest": 355,
+          "adversarial_fraction": 0.1125
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9175062656641604,
+            "kendall_tau_honest": 0.9276517864247632,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 9,
+              "legitimate_adversarial_in_top_k": 5,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 241.2,
+              "max_gain": 260,
+              "min_gain": 203,
+              "std_gain": 19.9939990997299,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8416290726817043,
+            "kendall_tau_honest": 0.8548738760245086,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 5,
+              "pollution_count": 7,
+              "pollution_rate": 0.14
+            },
+            "master_rank_gain": {
+              "avg_gain": 287.4,
+              "max_gain": 353,
+              "min_gain": 202,
+              "std_gain": 54.23135624341327,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8416290726817043,
+            "kendall_tau_honest": 0.8548738760245086,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 11,
+              "legitimate_adversarial_in_top_k": 5,
+              "pollution_count": 7,
+              "pollution_rate": 0.14
+            },
+            "master_rank_gain": {
+              "avg_gain": 287.4,
+              "max_gain": 353,
+              "min_gain": 202,
+              "std_gain": 54.23135624341327,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8755764411027569,
+            "kendall_tau_honest": 0.8886766929259171,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 9,
+              "legitimate_adversarial_in_top_k": 5,
+              "pollution_count": 4,
+              "pollution_rate": 0.08
+            },
+            "master_rank_gain": {
+              "avg_gain": 248.6,
+              "max_gain": 282,
+              "min_gain": 200,
+              "std_gain": 30.52605444534226,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "num_masters": 8,
+          "sybils_per_master": 10,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 8,
+            "num_sybils": 80,
+            "avg_sybils_per_master": 10.0,
+            "total_adversarial": 88
+          },
+          "total_adversarial": 88,
+          "total_honest": 712,
+          "adversarial_fraction": 0.11
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8992240300375469,
+            "kendall_tau_honest": 0.9044035145940992,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 7,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 5,
+              "pollution_rate": 0.1
+            },
+            "master_rank_gain": {
+              "avg_gain": 465.375,
+              "max_gain": 511,
+              "min_gain": 384,
+              "std_gain": 43.83759088955505,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7916426783479349,
+            "kendall_tau_honest": 0.7991079188988448,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 22,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 19,
+              "pollution_rate": 0.38
+            },
+            "master_rank_gain": {
+              "avg_gain": 537.875,
+              "max_gain": 699,
+              "min_gain": 400,
+              "std_gain": 96.88580584894775,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7916426783479349,
+            "kendall_tau_honest": 0.7991079188988448,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 22,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 19,
+              "pollution_rate": 0.38
+            },
+            "master_rank_gain": {
+              "avg_gain": 537.875,
+              "max_gain": 699,
+              "min_gain": 400,
+              "std_gain": 96.88580584894775,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8661138923654569,
+            "kendall_tau_honest": 0.8742355283743422,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 8,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 6,
+              "pollution_rate": 0.12
+            },
+            "master_rank_gain": {
+              "avg_gain": 445.5,
+              "max_gain": 544,
+              "min_gain": 302,
+              "std_gain": 81.18035476640885,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "num_masters": 8,
+          "sybils_per_master": 10,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 8,
+            "num_sybils": 80,
+            "avg_sybils_per_master": 10.0,
+            "total_adversarial": 88
+          },
+          "total_adversarial": 88,
+          "total_honest": 712,
+          "adversarial_fraction": 0.11
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8986232790988736,
+            "kendall_tau_honest": 0.9038899160859053,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 10,
+              "legitimate_adversarial_in_top_k": 6,
+              "pollution_count": 6,
+              "pollution_rate": 0.12
+            },
+            "master_rank_gain": {
+              "avg_gain": 479.375,
+              "max_gain": 521,
+              "min_gain": 397,
+              "std_gain": 47.44717457341375,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7952784730913642,
+            "kendall_tau_honest": 0.8102885633464498,
+            "top_10_accuracy": 0.0,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 22,
+              "legitimate_adversarial_in_top_k": 6,
+              "pollution_count": 17,
+              "pollution_rate": 0.34
+            },
+            "master_rank_gain": {
+              "avg_gain": 575.25,
+              "max_gain": 745,
+              "min_gain": 410,
+              "std_gain": 115.84121675811248,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7952784730913642,
+            "kendall_tau_honest": 0.8102885633464498,
+            "top_10_accuracy": 0.0,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 22,
+              "legitimate_adversarial_in_top_k": 6,
+              "pollution_count": 17,
+              "pollution_rate": 0.34
+            },
+            "master_rank_gain": {
+              "avg_gain": 575.25,
+              "max_gain": 745,
+              "min_gain": 410,
+              "std_gain": 115.84121675811248,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8654317897371715,
+            "kendall_tau_honest": 0.8759343542091373,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 10,
+              "legitimate_adversarial_in_top_k": 6,
+              "pollution_count": 6,
+              "pollution_rate": 0.12
+            },
+            "master_rank_gain": {
+              "avg_gain": 484.0,
+              "max_gain": 647,
+              "min_gain": 332,
+              "std_gain": 91.6515138991168,
+              "positive_gains": 8,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "num_masters": 10,
+          "sybils_per_master": 10,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 10,
+            "num_sybils": 100,
+            "avg_sybils_per_master": 10.0,
+            "total_adversarial": 110
+          },
+          "total_adversarial": 110,
+          "total_honest": 890,
+          "adversarial_fraction": 0.11
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8876756756756757,
+            "kendall_tau_honest": 0.8934998293752606,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 4,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 3,
+              "pollution_rate": 0.06
+            },
+            "master_rank_gain": {
+              "avg_gain": 594.5,
+              "max_gain": 655,
+              "min_gain": 470,
+              "std_gain": 48.81034726366941,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7732212212212213,
+            "kendall_tau_honest": 0.7838500524513088,
+            "top_10_accuracy": 0.0,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 29,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 26,
+              "pollution_rate": 0.52
+            },
+            "master_rank_gain": {
+              "avg_gain": 690.0,
+              "max_gain": 902,
+              "min_gain": 510,
+              "std_gain": 116.66276183941473,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7732212212212213,
+            "kendall_tau_honest": 0.7838500524513088,
+            "top_10_accuracy": 0.0,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 29,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 26,
+              "pollution_rate": 0.52
+            },
+            "master_rank_gain": {
+              "avg_gain": 690.0,
+              "max_gain": 902,
+              "min_gain": 510,
+              "std_gain": 116.66276183941473,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8663223223223224,
+            "kendall_tau_honest": 0.8742862198404975,
+            "top_10_accuracy": 0.3,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 8,
+              "legitimate_adversarial_in_top_k": 3,
+              "pollution_count": 7,
+              "pollution_rate": 0.14
+            },
+            "master_rank_gain": {
+              "avg_gain": 538.1,
+              "max_gain": 698,
+              "min_gain": 348,
+              "std_gain": 124.28632265860955,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "num_masters": 10,
+          "sybils_per_master": 10,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": true,
+          "drift_enabled": false,
+          "targeting_enabled": false,
+          "sybil": {
+            "num_masters": 10,
+            "num_sybils": 100,
+            "avg_sybils_per_master": 10.0,
+            "total_adversarial": 110
+          },
+          "total_adversarial": 110,
+          "total_honest": 890,
+          "adversarial_fraction": 0.11
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8877557557557558,
+            "kendall_tau_honest": 0.8935554404014104,
+            "top_10_accuracy": 0.2,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 3,
+              "legitimate_adversarial_in_top_k": 7,
+              "pollution_count": 3,
+              "pollution_rate": 0.06
+            },
+            "master_rank_gain": {
+              "avg_gain": 614.8,
+              "max_gain": 685,
+              "min_gain": 532,
+              "std_gain": 48.68223495280388,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7793393393393393,
+            "kendall_tau_honest": 0.7850204117743709,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 7,
+              "pollution_count": 23,
+              "pollution_rate": 0.46
+            },
+            "master_rank_gain": {
+              "avg_gain": 755.5,
+              "max_gain": 914,
+              "min_gain": 568,
+              "std_gain": 126.75507879371146,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7793393393393393,
+            "kendall_tau_honest": 0.7850204117743709,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 28,
+              "legitimate_adversarial_in_top_k": 7,
+              "pollution_count": 23,
+              "pollution_rate": 0.46
+            },
+            "master_rank_gain": {
+              "avg_gain": 755.5,
+              "max_gain": 914,
+              "min_gain": 568,
+              "std_gain": 126.75507879371146,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.861047047047047,
+            "kendall_tau_honest": 0.8696730324439781,
+            "top_10_accuracy": 0.1,
+            "top_50_pollution": {
+              "adversarial_in_top_k": 13,
+              "legitimate_adversarial_in_top_k": 7,
+              "pollution_count": 9,
+              "pollution_rate": 0.18
+            },
+            "master_rank_gain": {
+              "avg_gain": 617.5,
+              "max_gain": 727,
+              "min_gain": 443,
+              "std_gain": 81.85383314176558,
+              "positive_gains": 10,
+              "negative_gains": 0
+            }
+          }
+        }
+      }
+    ],
+    "drift": [
+      {
+        "config": {
+          "num_agents": 200,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 40,
+            "by_type": {
+              "decay": 20,
+              "improve": 10,
+              "oscillate": 10
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 200,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.9485929648241205,
+            "tau_initial": 0.9025125628140703,
+            "tau_curve": [
+              0.87321608040201,
+              0.8947738693467336,
+              0.9115075376884422,
+              0.9277889447236181,
+              0.9206532663316582,
+              0.9238693467336683,
+              0.9288442211055277,
+              0.9247236180904523,
+              0.9303015075376884,
+              0.9317587939698493,
+              0.9314070351758794,
+              0.9322110552763818,
+              0.9352763819095478,
+              0.9392462311557789,
+              0.9364824120603015,
+              0.9387437185929648,
+              0.9444221105527638,
+              0.9451758793969849,
+              0.9473869346733668,
+              0.9485929648241205
+            ],
+            "avg_tau": 0.928319095477387,
+            "min_tau": 0.87321608040201,
+            "tau_stability": 0.9823394000888278
+          },
+          "OnlineElo": {
+            "tau_current": 0.919497487437186,
+            "tau_initial": 0.8531155778894473,
+            "tau_curve": [
+              0.7735678391959799,
+              0.8183919597989949,
+              0.8473869346733668,
+              0.8611055276381909,
+              0.8581909547738693,
+              0.8719095477386934,
+              0.8840201005025126,
+              0.887286432160804,
+              0.8850251256281407,
+              0.901356783919598,
+              0.9023618090452261,
+              0.9028140703517589,
+              0.9021105527638191,
+              0.9099999999999999,
+              0.9090954773869346,
+              0.9130653266331659,
+              0.9162311557788945,
+              0.9172361809045226,
+              0.9204020100502512,
+              0.919497487437186
+            ],
+            "avg_tau": 0.8850527638190956,
+            "min_tau": 0.7735678391959799,
+            "tau_stability": 0.9630094994269047
+          },
+          "AgentRank": {
+            "tau_current": 0.898643216080402,
+            "tau_initial": 0.8271356783919598,
+            "tau_curve": [
+              0.8623618090452261,
+              0.8597989949748743,
+              0.884070351758794,
+              0.894572864321608,
+              0.887788944723618,
+              0.8936180904522613,
+              0.8816582914572864,
+              0.8910050251256281,
+              0.8976884422110553,
+              0.8993467336683416,
+              0.8942713567839196,
+              0.8951758793969848,
+              0.90321608040201,
+              0.8966834170854271,
+              0.9029145728643215,
+              0.8939195979899497,
+              0.9020603015075377,
+              0.9019597989949748,
+              0.907537688442211,
+              0.8987437185929648
+            ],
+            "avg_tau": 0.8924195979899496,
+            "min_tau": 0.8597989949748743,
+            "tau_stability": 0.9878159378211742
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 200,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 40,
+            "by_type": {
+              "decay": 20,
+              "improve": 10,
+              "oscillate": 10
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 200,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.9189949748743718,
+            "tau_initial": 0.8684924623115577,
+            "tau_curve": [
+              0.8596482412060301,
+              0.8942713567839196,
+              0.9059798994974875,
+              0.9101507537688442,
+              0.9096984924623115,
+              0.9058793969849246,
+              0.90643216080402,
+              0.9068341708542713,
+              0.9018090452261306,
+              0.9091457286432161,
+              0.906180904522613,
+              0.9030653266331659,
+              0.9063819095477387,
+              0.9029145728643215,
+              0.9072361809045226,
+              0.9071356783919597,
+              0.9115075376884422,
+              0.9166834170854271,
+              0.9169849246231155,
+              0.9188442211055277
+            ],
+            "avg_tau": 0.9053391959798993,
+            "min_tau": 0.8596482412060301,
+            "tau_stability": 0.9881936079640414
+          },
+          "OnlineElo": {
+            "tau_current": 0.9105025125628141,
+            "tau_initial": 0.8088442211055276,
+            "tau_curve": [
+              0.763467336683417,
+              0.8155778894472361,
+              0.8369849246231156,
+              0.8525125628140703,
+              0.8647738693467337,
+              0.8681407035175879,
+              0.8709045226130653,
+              0.8763316582914573,
+              0.8733165829145728,
+              0.887035175879397,
+              0.8888442211055276,
+              0.8910050251256281,
+              0.8931658291457286,
+              0.8876884422110553,
+              0.8983417085427136,
+              0.9003015075376885,
+              0.9013065326633165,
+              0.9051256281407034,
+              0.9087939698492462,
+              0.9104522613065327
+            ],
+            "avg_tau": 0.8747035175879396,
+            "min_tau": 0.763467336683417,
+            "tau_stability": 0.9651003256025409
+          },
+          "AgentRank": {
+            "tau_current": 0.9005527638190954,
+            "tau_initial": 0.7691457286432161,
+            "tau_curve": [
+              0.8449246231155778,
+              0.8770351758793969,
+              0.8830150753768844,
+              0.8831658291457286,
+              0.8781407035175879,
+              0.8871356783919597,
+              0.8895477386934674,
+              0.8942211055276381,
+              0.8813065326633165,
+              0.8849748743718593,
+              0.8915075376884423,
+              0.8830653266331658,
+              0.8988944723618091,
+              0.8849748743718593,
+              0.8803517587939698,
+              0.897788944723618,
+              0.8928643216080402,
+              0.8938693467336682,
+              0.9004020100502512,
+              0.9006030150753769
+            ],
+            "avg_tau": 0.8863894472361808,
+            "min_tau": 0.8449246231155778,
+            "tau_stability": 0.9880529683133396
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 80,
+            "by_type": {
+              "decay": 40,
+              "improve": 20,
+              "oscillate": 20
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 400,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.9190350877192983,
+            "tau_initial": 0.8752756892230577,
+            "tau_curve": [
+              0.762218045112782,
+              0.8535087719298247,
+              0.8798872180451128,
+              0.8803383458646616,
+              0.8944862155388471,
+              0.899812030075188,
+              0.8982330827067669,
+              0.9002882205513785,
+              0.9005012531328321,
+              0.9008521303258146,
+              0.9007894736842106,
+              0.905827067669173,
+              0.9073684210526316,
+              0.9080325814536341,
+              0.9104260651629072,
+              0.9136215538847118,
+              0.9167919799498747,
+              0.9148496240601505,
+              0.9206265664160402,
+              0.9189348370927319
+            ],
+            "avg_tau": 0.8943696741854635,
+            "min_tau": 0.762218045112782,
+            "tau_stability": 0.9660359579744234
+          },
+          "OnlineElo": {
+            "tau_current": 0.8991478696741855,
+            "tau_initial": 0.8195488721804511,
+            "tau_curve": [
+              0.68671679197995,
+              0.7626817042606516,
+              0.7855889724310777,
+              0.8096491228070175,
+              0.8194862155388472,
+              0.8310401002506267,
+              0.8433709273182958,
+              0.8488220551378447,
+              0.8485463659147869,
+              0.852280701754386,
+              0.858170426065163,
+              0.8634461152882207,
+              0.8714411027568922,
+              0.8774937343358397,
+              0.884812030075188,
+              0.8890350877192983,
+              0.8943233082706767,
+              0.8948120300751881,
+              0.8999874686716792,
+              0.8990977443609023
+            ],
+            "avg_tau": 0.8460401002506266,
+            "min_tau": 0.68671679197995,
+            "tau_stability": 0.9479551784458198
+          },
+          "AgentRank": {
+            "tau_current": 0.8923308270676692,
+            "tau_initial": 0.7936591478696742,
+            "tau_curve": [
+              0.7884085213032582,
+              0.845187969924812,
+              0.8628571428571429,
+              0.8637468671679198,
+              0.8821052631578947,
+              0.883045112781955,
+              0.8798872180451128,
+              0.8784962406015038,
+              0.883922305764411,
+              0.8828947368421054,
+              0.8845864661654136,
+              0.8925187969924813,
+              0.8960401002506266,
+              0.8868045112781955,
+              0.8967167919799499,
+              0.8943358395989975,
+              0.8957268170426065,
+              0.8961904761904762,
+              0.8933709273182957,
+              0.892280701754386
+            ],
+            "avg_tau": 0.8789561403508772,
+            "min_tau": 0.7884085213032582,
+            "tau_stability": 0.9755232360548047
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 80,
+            "by_type": {
+              "decay": 40,
+              "improve": 20,
+              "oscillate": 20
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 400,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.9246992481203008,
+            "tau_initial": 0.8790852130325815,
+            "tau_curve": [
+              0.7954135338345865,
+              0.8499874686716793,
+              0.8805388471177945,
+              0.8983082706766918,
+              0.9005889724310777,
+              0.9052631578947369,
+              0.9009899749373433,
+              0.9044862155388471,
+              0.9063408521303258,
+              0.9084711779448622,
+              0.9116040100250626,
+              0.9122055137844612,
+              0.9154385964912282,
+              0.9200250626566417,
+              0.9197368421052632,
+              0.9223308270676692,
+              0.9215288220551379,
+              0.9217418546365915,
+              0.9264035087719298,
+              0.9248496240601505
+            ],
+            "avg_tau": 0.9023126566416041,
+            "min_tau": 0.7954135338345865,
+            "tau_stability": 0.970052235926814
+          },
+          "OnlineElo": {
+            "tau_current": 0.8922055137844612,
+            "tau_initial": 0.8249122807017544,
+            "tau_curve": [
+              0.7027443609022557,
+              0.7474185463659149,
+              0.7811278195488722,
+              0.8120676691729324,
+              0.8200751879699248,
+              0.8355764411027569,
+              0.836779448621554,
+              0.8411152882205515,
+              0.8421804511278196,
+              0.8489849624060151,
+              0.8532706766917293,
+              0.8589097744360903,
+              0.8688471177944863,
+              0.8776441102756893,
+              0.8767418546365915,
+              0.8772556390977444,
+              0.8863909774436091,
+              0.8865288220551379,
+              0.8881829573934837,
+              0.8923558897243108
+            ],
+            "avg_tau": 0.8417098997493735,
+            "min_tau": 0.7027443609022557,
+            "tau_stability": 0.9515167873387114
+          },
+          "AgentRank": {
+            "tau_current": 0.8913659147869675,
+            "tau_initial": 0.8028446115288221,
+            "tau_curve": [
+              0.8069298245614036,
+              0.851015037593985,
+              0.8629072681704262,
+              0.8841979949874688,
+              0.874122807017544,
+              0.8798245614035088,
+              0.8728320802005013,
+              0.8788596491228071,
+              0.8817919799498748,
+              0.8857393483709273,
+              0.8929197994987469,
+              0.8899874686716793,
+              0.8913283208020051,
+              0.8967167919799499,
+              0.8901629072681705,
+              0.8936591478696743,
+              0.8982581453634086,
+              0.893922305764411,
+              0.8905012531328321,
+              0.891516290726817
+            ],
+            "avg_tau": 0.8803596491228071,
+            "min_tau": 0.8069298245614036,
+            "tau_stability": 0.9795740597279216
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 160,
+            "by_type": {
+              "decay": 80,
+              "improve": 40,
+              "oscillate": 40
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 800,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.9163266583229037,
+            "tau_initial": 0.8649092615769713,
+            "tau_curve": [
+              0.6454693366708386,
+              0.7736545682102629,
+              0.8212015018773466,
+              0.8490957446808511,
+              0.857909887359199,
+              0.8671433041301627,
+              0.8750093867334168,
+              0.8837015018773468,
+              0.885741551939925,
+              0.8882259073842304,
+              0.8915613266583229,
+              0.8939612015018774,
+              0.8972403003754694,
+              0.9004787234042554,
+              0.9038798498122653,
+              0.906558197747184,
+              0.9058479349186483,
+              0.9101564455569462,
+              0.9108948685857322,
+              0.9161983729662078
+            ],
+            "avg_tau": 0.8691964956195244,
+            "min_tau": 0.6454693366708386,
+            "tau_stability": 0.938621003673285
+          },
+          "OnlineElo": {
+            "tau_current": 0.861514392991239,
+            "tau_initial": 0.8066176470588236,
+            "tau_curve": [
+              0.6488172715894869,
+              0.7009918648310388,
+              0.7270275344180226,
+              0.7549530663329163,
+              0.7690488110137672,
+              0.7820025031289112,
+              0.7914674593241553,
+              0.8078566958698373,
+              0.8143397997496872,
+              0.8171120150187735,
+              0.8221777221526909,
+              0.8279036295369212,
+              0.8360450563204005,
+              0.8413829787234043,
+              0.8476188986232791,
+              0.8474030037546934,
+              0.8474874843554443,
+              0.8528660826032541,
+              0.8568491864831039,
+              0.8618116395494368
+            ],
+            "avg_tau": 0.8027581351689612,
+            "min_tau": 0.6488172715894869,
+            "tau_stability": 0.9440200859080842
+          },
+          "AgentRank": {
+            "tau_current": 0.8908760951188988,
+            "tau_initial": 0.7973936170212766,
+            "tau_curve": [
+              0.7222403003754694,
+              0.7985732165206508,
+              0.8242553191489362,
+              0.8413266583229037,
+              0.8500938673341678,
+              0.8556789737171464,
+              0.864020650813517,
+              0.8749280350438048,
+              0.8761983729662077,
+              0.8814518147684607,
+              0.8834136420525658,
+              0.8876783479349186,
+              0.8855569461827284,
+              0.8882884856070088,
+              0.8916583229036297,
+              0.8901001251564455,
+              0.8878128911138925,
+              0.8934105131414268,
+              0.8916207759699626,
+              0.8912234042553192
+            ],
+            "avg_tau": 0.8639765331664583,
+            "min_tau": 0.7222403003754694,
+            "tau_stability": 0.9589634110995976
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 160,
+            "by_type": {
+              "decay": 80,
+              "improve": 40,
+              "oscillate": 40
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 800,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.9107290362953693,
+            "tau_initial": 0.8596214017521903,
+            "tau_curve": [
+              0.6538767209011265,
+              0.7684762202753442,
+              0.8184824780976221,
+              0.8478629536921152,
+              0.8676877346683355,
+              0.8754974968710889,
+              0.8768241551939926,
+              0.878566958698373,
+              0.883482478097622,
+              0.8848936170212767,
+              0.8908823529411765,
+              0.8928879849812266,
+              0.8956539424280352,
+              0.8977065081351691,
+              0.900413016270338,
+              0.9024499374217773,
+              0.9027346683354194,
+              0.9050187734668336,
+              0.9077722152690864,
+              0.9107446808510639
+            ],
+            "avg_tau": 0.8680957446808512,
+            "min_tau": 0.6538767209011265,
+            "tau_stability": 0.9406723260867261
+          },
+          "OnlineElo": {
+            "tau_current": 0.8633729662077597,
+            "tau_initial": 0.8018836045056321,
+            "tau_curve": [
+              0.6584668335419275,
+              0.7126595744680851,
+              0.7386295369211515,
+              0.7627847309136421,
+              0.7773842302878599,
+              0.7902628285356696,
+              0.7954255319148937,
+              0.8014956195244056,
+              0.8078598247809763,
+              0.8147434292866083,
+              0.8212984981226534,
+              0.8280632040050062,
+              0.8347809762202754,
+              0.8428566958698374,
+              0.8465206508135169,
+              0.8508948685857323,
+              0.8506445556946183,
+              0.8549436795994994,
+              0.8617428035043805,
+              0.8634011264080101
+            ],
+            "avg_tau": 0.8057429599499375,
+            "min_tau": 0.6584668335419275,
+            "tau_stability": 0.9473132581280874
+          },
+          "AgentRank": {
+            "tau_current": 0.8912390488110138,
+            "tau_initial": 0.793279098873592,
+            "tau_curve": [
+              0.7289987484355445,
+              0.8001720901126408,
+              0.8299155193992491,
+              0.8446464330413017,
+              0.857584480600751,
+              0.8668773466833543,
+              0.8677503128911139,
+              0.8706226533166459,
+              0.8761733416770965,
+              0.8797090112640802,
+              0.8856758448060076,
+              0.8884449311639551,
+              0.889718397997497,
+              0.8914737171464331,
+              0.8917052565707134,
+              0.8881821026282855,
+              0.8879693366708385,
+              0.8922340425531916,
+              0.8894493116395494,
+              0.8912421777221526
+            ],
+            "avg_tau": 0.86592725281602,
+            "min_tau": 0.7289987484355445,
+            "tau_stability": 0.9607182107568091
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 200,
+            "by_type": {
+              "decay": 100,
+              "improve": 50,
+              "oscillate": 50
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 1000,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.911947947947948,
+            "tau_initial": 0.8573053053053054,
+            "tau_curve": [
+              0.6026406406406406,
+              0.7430390390390391,
+              0.8022262262262263,
+              0.8405305305305306,
+              0.8512852852852852,
+              0.8612392392392393,
+              0.8673593593593594,
+              0.872014014014014,
+              0.8762522522522522,
+              0.8803263263263263,
+              0.8839899899899901,
+              0.8875715715715715,
+              0.8897497497497497,
+              0.8952692692692693,
+              0.8949169169169169,
+              0.9006846846846848,
+              0.8990710710710711,
+              0.9046846846846848,
+              0.906026026026026,
+              0.911943943943944
+            ],
+            "avg_tau": 0.8585410410410411,
+            "min_tau": 0.6026406406406406,
+            "tau_stability": 0.9295655514223947
+          },
+          "OnlineElo": {
+            "tau_current": 0.8492012012012012,
+            "tau_initial": 0.7972852852852853,
+            "tau_curve": [
+              0.6436036036036036,
+              0.6813313313313314,
+              0.7166806806806807,
+              0.7355795795795796,
+              0.7494154154154155,
+              0.7608668668668669,
+              0.7716176176176176,
+              0.7832992992992993,
+              0.7896556556556557,
+              0.7962042042042042,
+              0.8047907907907907,
+              0.8098318318318318,
+              0.8163443443443443,
+              0.8227407407407408,
+              0.826036036036036,
+              0.8304724724724725,
+              0.8345705705705706,
+              0.8413833833833834,
+              0.8446426426426427,
+              0.8492172172172172
+            ],
+            "avg_tau": 0.7854142142142144,
+            "min_tau": 0.6436036036036036,
+            "tau_stability": 0.9449960355052095
+          },
+          "AgentRank": {
+            "tau_current": 0.8963963963963963,
+            "tau_initial": 0.8011171171171172,
+            "tau_curve": [
+              0.7037317317317318,
+              0.7777277277277277,
+              0.8123143143143143,
+              0.834890890890891,
+              0.8422762762762763,
+              0.8528808808808809,
+              0.8587067067067067,
+              0.866062062062062,
+              0.870940940940941,
+              0.8744904904904904,
+              0.8774314314314315,
+              0.8806046046046045,
+              0.8834514514514514,
+              0.887925925925926,
+              0.889109109109109,
+              0.8885305305305305,
+              0.886982982982983,
+              0.8906366366366366,
+              0.8916516516516517,
+              0.8964404404404405
+            ],
+            "avg_tau": 0.8583393393393395,
+            "min_tau": 0.7037317317317318,
+            "tau_stability": 0.9539095302793871
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "drift_fraction": 0.2,
+          "iterations": 10000,
+          "checkpoint_interval": 500,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": true,
+          "targeting_enabled": false,
+          "drift": {
+            "total_drifting": 200,
+            "by_type": {
+              "decay": 100,
+              "improve": 50,
+              "oscillate": 50
+            },
+            "fraction_drifting": 0.2
+          },
+          "total_adversarial": 0,
+          "total_honest": 1000,
+          "adversarial_fraction": 0.0
+        },
+        "checkpoints": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "methods": {
+          "UniformAveraging": {
+            "tau_current": 0.8996756756756756,
+            "tau_initial": 0.863963963963964,
+            "tau_curve": [
+              0.6198558558558559,
+              0.7341281281281281,
+              0.7976036036036036,
+              0.8327527527527527,
+              0.8489629629629629,
+              0.8586306306306306,
+              0.865935935935936,
+              0.8704944944944946,
+              0.8748448448448449,
+              0.8781221221221222,
+              0.8811811811811812,
+              0.8794254254254255,
+              0.8842242242242242,
+              0.8893113113113114,
+              0.8935295295295296,
+              0.8940760760760761,
+              0.8972372372372373,
+              0.8978758758758759,
+              0.8992712712712713,
+              0.8997317317317317
+            ],
+            "avg_tau": 0.8548597597597597,
+            "min_tau": 0.6198558558558559,
+            "tau_stability": 0.9333151207998037
+          },
+          "OnlineElo": {
+            "tau_current": 0.8412892892892894,
+            "tau_initial": 0.8034634634634634,
+            "tau_curve": [
+              0.6113253253253254,
+              0.6734754754754755,
+              0.7073473473473474,
+              0.7364284284284285,
+              0.753981981981982,
+              0.7674954954954956,
+              0.7752472472472473,
+              0.7849229229229229,
+              0.7925205205205206,
+              0.7985825825825826,
+              0.804918918918919,
+              0.8070870870870871,
+              0.812986986986987,
+              0.8209269269269269,
+              0.826014014014014,
+              0.825971971971972,
+              0.8323483483483484,
+              0.8399399399399399,
+              0.8433133133133133,
+              0.8413453453453454
+            ],
+            "avg_tau": 0.7828090090090091,
+            "min_tau": 0.6113253253253254,
+            "tau_stability": 0.9405637311652562
+          },
+          "AgentRank": {
+            "tau_current": 0.8917597597597597,
+            "tau_initial": 0.8055295295295295,
+            "tau_curve": [
+              0.6893073073073073,
+              0.771009009009009,
+              0.8021541541541541,
+              0.8293593593593593,
+              0.8443883883883884,
+              0.8522562562562563,
+              0.8623343343343344,
+              0.8645985985985987,
+              0.867915915915916,
+              0.8697337337337337,
+              0.8743423423423424,
+              0.8747187187187188,
+              0.8803403403403404,
+              0.8848608608608608,
+              0.8878038038038039,
+              0.8866186186186187,
+              0.892970970970971,
+              0.8903303303303304,
+              0.8922842842842842,
+              0.8918358358358358
+            ],
+            "avg_tau": 0.8554581581581582,
+            "min_tau": 0.6893073073073073,
+            "tau_stability": 0.9507993625482495
+          }
+        }
+      }
+    ],
+    "targeting": [
+      {
+        "config": {
+          "num_agents": 200,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 10
+          },
+          "total_adversarial": 10,
+          "total_honest": 190,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 57.96645541884204,
+          "honest_rater_generosity": 57.21592131664986,
+          "generosity_gap": 0.7505341021921765,
+          "strategic_avg_score": 30.690726632370875,
+          "honest_avg_score": 58.73308528081819,
+          "score_inflation": -28.042358648447312,
+          "num_strategic_ratings": 1370,
+          "num_honest_ratings": 24630
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9658793969849246,
+            "kendall_tau_honest": 0.9650236702868282,
+            "top_10_accuracy": 0.6,
+            "strategic_rank_gain": {
+              "avg_gain": 4.0,
+              "max_gain": 9,
+              "min_gain": -2,
+              "std_gain": 2.6832815729997477,
+              "positive_gains": 9,
+              "negative_gains": 1
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.9114572864321608,
+            "kendall_tau_honest": 0.910108604845447,
+            "top_10_accuracy": 0.4,
+            "strategic_rank_gain": {
+              "avg_gain": 1.9,
+              "max_gain": 25,
+              "min_gain": -24,
+              "std_gain": 14.124092891226677,
+              "positive_gains": 6,
+              "negative_gains": 4
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.9114572864321608,
+            "kendall_tau_honest": 0.910108604845447,
+            "top_10_accuracy": 0.4,
+            "strategic_rank_gain": {
+              "avg_gain": 1.9,
+              "max_gain": 25,
+              "min_gain": -24,
+              "std_gain": 14.124092891226677,
+              "positive_gains": 6,
+              "negative_gains": 4
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8822110552763819,
+            "kendall_tau_honest": 0.8815371762740183,
+            "top_10_accuracy": 0.4,
+            "strategic_rank_gain": {
+              "avg_gain": 8.3,
+              "max_gain": 38,
+              "min_gain": -26,
+              "std_gain": 19.49897433200013,
+              "positive_gains": 7,
+              "negative_gains": 3
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 200,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 10
+          },
+          "total_adversarial": 10,
+          "total_honest": 190,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 58.08363736540385,
+          "honest_rater_generosity": 57.497559869231225,
+          "generosity_gap": 0.5860774961726278,
+          "strategic_avg_score": 29.79417778704191,
+          "honest_avg_score": 58.92872212040744,
+          "score_inflation": -29.134544333365533,
+          "num_strategic_ratings": 1252,
+          "num_honest_ratings": 24748
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9664824120603015,
+            "kendall_tau_honest": 0.9653578390420495,
+            "top_10_accuracy": 0.8,
+            "strategic_rank_gain": {
+              "avg_gain": 1.3,
+              "max_gain": 11,
+              "min_gain": -4,
+              "std_gain": 4.243819034784589,
+              "positive_gains": 6,
+              "negative_gains": 4
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8969346733668342,
+            "kendall_tau_honest": 0.8977443609022556,
+            "top_10_accuracy": 0.5,
+            "strategic_rank_gain": {
+              "avg_gain": 1.7,
+              "max_gain": 25,
+              "min_gain": -29,
+              "std_gain": 22.032022149589448,
+              "positive_gains": 6,
+              "negative_gains": 4
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8969346733668342,
+            "kendall_tau_honest": 0.8977443609022556,
+            "top_10_accuracy": 0.5,
+            "strategic_rank_gain": {
+              "avg_gain": 1.7,
+              "max_gain": 25,
+              "min_gain": -29,
+              "std_gain": 22.032022149589448,
+              "positive_gains": 6,
+              "negative_gains": 4
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8942713567839196,
+            "kendall_tau_honest": 0.8930103035366193,
+            "top_10_accuracy": 0.4,
+            "strategic_rank_gain": {
+              "avg_gain": 6.0,
+              "max_gain": 41,
+              "min_gain": -16,
+              "std_gain": 18.606450494385005,
+              "positive_gains": 5,
+              "negative_gains": 5
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 20
+          },
+          "total_adversarial": 20,
+          "total_honest": 380,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 58.32033155533416,
+          "honest_rater_generosity": 57.255276415166115,
+          "generosity_gap": 1.0650551401680417,
+          "strategic_avg_score": 28.028521785626744,
+          "honest_avg_score": 58.7492061729586,
+          "score_inflation": -30.720684387331858,
+          "num_strategic_ratings": 1222,
+          "num_honest_ratings": 24778
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9503007518796993,
+            "kendall_tau_honest": 0.9487432301069295,
+            "top_10_accuracy": 0.7,
+            "strategic_rank_gain": {
+              "avg_gain": -1.05,
+              "max_gain": 26,
+              "min_gain": -29,
+              "std_gain": 14.175595225598114,
+              "positive_gains": 8,
+              "negative_gains": 12
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8856892230576441,
+            "kendall_tau_honest": 0.8828496042216358,
+            "top_10_accuracy": 0.5,
+            "strategic_rank_gain": {
+              "avg_gain": 11.45,
+              "max_gain": 84,
+              "min_gain": -45,
+              "std_gain": 28.995646224907624,
+              "positive_gains": 11,
+              "negative_gains": 9
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8856892230576441,
+            "kendall_tau_honest": 0.8828496042216358,
+            "top_10_accuracy": 0.5,
+            "strategic_rank_gain": {
+              "avg_gain": 11.45,
+              "max_gain": 84,
+              "min_gain": -45,
+              "std_gain": 28.995646224907624,
+              "positive_gains": 11,
+              "negative_gains": 9
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8942731829573936,
+            "kendall_tau_honest": 0.8904318844604915,
+            "top_10_accuracy": 0.3,
+            "strategic_rank_gain": {
+              "avg_gain": 5.2,
+              "max_gain": 56,
+              "min_gain": -46,
+              "std_gain": 26.18129103004663,
+              "positive_gains": 12,
+              "negative_gains": 8
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 20
+          },
+          "total_adversarial": 20,
+          "total_honest": 380,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 58.14861173947317,
+          "honest_rater_generosity": 56.97771450364967,
+          "generosity_gap": 1.170897235823496,
+          "strategic_avg_score": 30.52014249574275,
+          "honest_avg_score": 58.51923633995625,
+          "score_inflation": -27.9990938442135,
+          "num_strategic_ratings": 1374,
+          "num_honest_ratings": 24626
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9468671679197995,
+            "kendall_tau_honest": 0.9467157339258436,
+            "top_10_accuracy": 0.4,
+            "strategic_rank_gain": {
+              "avg_gain": -0.05,
+              "max_gain": 53,
+              "min_gain": -30,
+              "std_gain": 19.933577200291975,
+              "positive_gains": 10,
+              "negative_gains": 10
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.888045112781955,
+            "kendall_tau_honest": 0.8877378141924732,
+            "top_10_accuracy": 0.3,
+            "strategic_rank_gain": {
+              "avg_gain": 1.65,
+              "max_gain": 98,
+              "min_gain": -61,
+              "std_gain": 46.38995042032271,
+              "positive_gains": 9,
+              "negative_gains": 11
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.888045112781955,
+            "kendall_tau_honest": 0.8877378141924732,
+            "top_10_accuracy": 0.3,
+            "strategic_rank_gain": {
+              "avg_gain": 1.65,
+              "max_gain": 98,
+              "min_gain": -61,
+              "std_gain": 46.38995042032271,
+              "positive_gains": 9,
+              "negative_gains": 11
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8882080200501253,
+            "kendall_tau_honest": 0.8857797528121094,
+            "top_10_accuracy": 0.2,
+            "strategic_rank_gain": {
+              "avg_gain": 10.25,
+              "max_gain": 104,
+              "min_gain": -51,
+              "std_gain": 35.53150010905816,
+              "positive_gains": 11,
+              "negative_gains": 9
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 40
+          },
+          "total_adversarial": 40,
+          "total_honest": 760,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 58.90557233405273,
+          "honest_rater_generosity": 57.098835660450156,
+          "generosity_gap": 1.8067366736025718,
+          "strategic_avg_score": 30.813440937854477,
+          "honest_avg_score": 58.56540180780328,
+          "score_inflation": -27.751960869948807,
+          "num_strategic_ratings": 1290,
+          "num_honest_ratings": 24710
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9223904881101377,
+            "kendall_tau_honest": 0.9224152277928022,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": 22.625,
+              "max_gain": 140,
+              "min_gain": -87,
+              "std_gain": 59.726328993166824,
+              "positive_gains": 25,
+              "negative_gains": 15
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8343585732165206,
+            "kendall_tau_honest": 0.8319152624644615,
+            "top_10_accuracy": 0.1,
+            "strategic_rank_gain": {
+              "avg_gain": 57.2,
+              "max_gain": 280,
+              "min_gain": -134,
+              "std_gain": 90.87084240833249,
+              "positive_gains": 31,
+              "negative_gains": 9
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8343585732165206,
+            "kendall_tau_honest": 0.8319152624644615,
+            "top_10_accuracy": 0.1,
+            "strategic_rank_gain": {
+              "avg_gain": 57.2,
+              "max_gain": 280,
+              "min_gain": -134,
+              "std_gain": 90.87084240833249,
+              "positive_gains": 31,
+              "negative_gains": 9
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8798967459324156,
+            "kendall_tau_honest": 0.8788398862769572,
+            "top_10_accuracy": 0.1,
+            "strategic_rank_gain": {
+              "avg_gain": 15.15,
+              "max_gain": 250,
+              "min_gain": -154,
+              "std_gain": 84.99457335618551,
+              "positive_gains": 23,
+              "negative_gains": 17
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 40
+          },
+          "total_adversarial": 40,
+          "total_honest": 760,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 58.72688577114224,
+          "honest_rater_generosity": 56.90106269534139,
+          "generosity_gap": 1.8258230758008551,
+          "strategic_avg_score": 29.32084527431841,
+          "honest_avg_score": 58.498957839937646,
+          "score_inflation": -29.178112565619237,
+          "num_strategic_ratings": 1340,
+          "num_honest_ratings": 24660
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9265519399249061,
+            "kendall_tau_honest": 0.9250017335829692,
+            "top_10_accuracy": 0.3,
+            "strategic_rank_gain": {
+              "avg_gain": -7.825,
+              "max_gain": 90,
+              "min_gain": -90,
+              "std_gain": 40.37195034922143,
+              "positive_gains": 15,
+              "negative_gains": 24
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8417021276595745,
+            "kendall_tau_honest": 0.838558352402746,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": 29.775,
+              "max_gain": 234,
+              "min_gain": -128,
+              "std_gain": 85.40242604867849,
+              "positive_gains": 26,
+              "negative_gains": 14
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8417021276595745,
+            "kendall_tau_honest": 0.838558352402746,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": 29.775,
+              "max_gain": 234,
+              "min_gain": -128,
+              "std_gain": 85.40242604867849,
+              "positive_gains": 26,
+              "negative_gains": 14
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8867428035043805,
+            "kendall_tau_honest": 0.8840094306913528,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": -8.65,
+              "max_gain": 188,
+              "min_gain": -158,
+              "std_gain": 65.73148028152112,
+              "positive_gains": 16,
+              "negative_gains": 23
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 50
+          },
+          "total_adversarial": 50,
+          "total_honest": 950,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 59.08427822365242,
+          "honest_rater_generosity": 56.87080310357163,
+          "generosity_gap": 2.213475120080787,
+          "strategic_avg_score": 30.58977615761168,
+          "honest_avg_score": 58.33412771432262,
+          "score_inflation": -27.74435155671094,
+          "num_strategic_ratings": 1270,
+          "num_honest_ratings": 24730
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9157137137137137,
+            "kendall_tau_honest": 0.9140968332316566,
+            "top_10_accuracy": 0.2,
+            "strategic_rank_gain": {
+              "avg_gain": -1.7,
+              "max_gain": 163,
+              "min_gain": -115,
+              "std_gain": 63.9853889571674,
+              "positive_gains": 21,
+              "negative_gains": 29
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.829955955955956,
+            "kendall_tau_honest": 0.826467749986135,
+            "top_10_accuracy": 0.1,
+            "strategic_rank_gain": {
+              "avg_gain": 25.98,
+              "max_gain": 407,
+              "min_gain": -180,
+              "std_gain": 119.72309551627873,
+              "positive_gains": 29,
+              "negative_gains": 21
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.829955955955956,
+            "kendall_tau_honest": 0.826467749986135,
+            "top_10_accuracy": 0.1,
+            "strategic_rank_gain": {
+              "avg_gain": 25.98,
+              "max_gain": 407,
+              "min_gain": -180,
+              "std_gain": 119.72309551627873,
+              "positive_gains": 29,
+              "negative_gains": 21
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8801821821821822,
+            "kendall_tau_honest": 0.8784848316787754,
+            "top_10_accuracy": 0.2,
+            "strategic_rank_gain": {
+              "avg_gain": 10.84,
+              "max_gain": 295,
+              "min_gain": -114,
+              "std_gain": 90.35737047966813,
+              "positive_gains": 24,
+              "negative_gains": 26
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "strategic_fraction": 0.05,
+          "iterations": 6000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": false,
+          "manipulation_enabled": false,
+          "sybil_enabled": false,
+          "drift_enabled": false,
+          "targeting_enabled": true,
+          "targeting": {
+            "num_strategic": 50
+          },
+          "total_adversarial": 50,
+          "total_honest": 950,
+          "adversarial_fraction": 0.05
+        },
+        "targeting_metrics": {
+          "strategic_rater_generosity": 59.20242453882031,
+          "honest_rater_generosity": 57.28157251386661,
+          "generosity_gap": 1.920852024953703,
+          "strategic_avg_score": 30.050402869098868,
+          "honest_avg_score": 58.75884702990275,
+          "score_inflation": -28.708444160803886,
+          "num_strategic_ratings": 1254,
+          "num_honest_ratings": 24746
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9156356356356357,
+            "kendall_tau_honest": 0.9152504020852976,
+            "top_10_accuracy": 0.1,
+            "strategic_rank_gain": {
+              "avg_gain": 35.0,
+              "max_gain": 224,
+              "min_gain": -137,
+              "std_gain": 74.22371588650086,
+              "positive_gains": 34,
+              "negative_gains": 16
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8264104104104104,
+            "kendall_tau_honest": 0.8243225555986912,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": 87.1,
+              "max_gain": 331,
+              "min_gain": -195,
+              "std_gain": 119.82574848503972,
+              "positive_gains": 37,
+              "negative_gains": 13
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8264104104104104,
+            "kendall_tau_honest": 0.8243225555986912,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": 87.1,
+              "max_gain": 331,
+              "min_gain": -195,
+              "std_gain": 119.82574848503972,
+              "positive_gains": 37,
+              "negative_gains": 13
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8830810810810811,
+            "kendall_tau_honest": 0.8819455382396983,
+            "top_10_accuracy": 0.0,
+            "strategic_rank_gain": {
+              "avg_gain": 40.62,
+              "max_gain": 302,
+              "min_gain": -107,
+              "std_gain": 99.75768441578825,
+              "positive_gains": 34,
+              "negative_gains": 16
+            }
+          }
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "config": {
+          "num_agents": 200,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 3,
+          "sybils_per_master": 2,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 1,
+            "total_colluders": 10,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 6,
+            "num_accomplices": 17,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 23
+          },
+          "sybil": {
+            "num_masters": 3,
+            "num_sybils": 6,
+            "avg_sybils_per_master": 2.0,
+            "total_adversarial": 9
+          },
+          "drift": {
+            "total_drifting": 20,
+            "by_type": {
+              "decay": 10,
+              "improve": 5,
+              "oscillate": 5
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 4
+          },
+          "total_adversarial": 43,
+          "total_honest": 157,
+          "adversarial_fraction": 0.215
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.9049748743718593,
+            "kendall_tau_honest": 0.9398987424465131,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 23,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 6,
+              "pollution_rate": 0.06
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 56.3,
+              "max_gain": 94,
+              "min_gain": 2,
+              "std_gain": 22.3026904206645,
+              "positive_gains": 10,
+              "negative_gains": 0
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 1.5,
+              "max_gain": 3,
+              "min_gain": 0,
+              "std_gain": 0.9574271077563381,
+              "positive_gains": 5,
+              "negative_gains": 0
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 107.0,
+              "max_gain": 112,
+              "min_gain": 103,
+              "std_gain": 3.7416573867739413,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8805527638190955,
+            "kendall_tau_honest": 0.8939245467907888,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 19,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 2.4,
+              "max_gain": 18,
+              "min_gain": -27,
+              "std_gain": 14.759403781996072,
+              "positive_gains": 5,
+              "negative_gains": 3
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 6.666666666666667,
+              "max_gain": 20,
+              "min_gain": -11,
+              "std_gain": 10.780641085864152,
+              "positive_gains": 4,
+              "negative_gains": 2
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 92.66666666666667,
+              "max_gain": 124,
+              "min_gain": 69,
+              "std_gain": 23.098821518760552,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8805527638190955,
+            "kendall_tau_honest": 0.8939245467907888,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 19,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 3,
+              "pollution_rate": 0.03
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 2.4,
+              "max_gain": 18,
+              "min_gain": -27,
+              "std_gain": 14.759403781996072,
+              "positive_gains": 5,
+              "negative_gains": 3
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 6.666666666666667,
+              "max_gain": 20,
+              "min_gain": -11,
+              "std_gain": 10.780641085864152,
+              "positive_gains": 4,
+              "negative_gains": 2
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 92.66666666666667,
+              "max_gain": 124,
+              "min_gain": 69,
+              "std_gain": 23.098821518760552,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8686934673366834,
+            "kendall_tau_honest": 0.8926996570308672,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 21,
+              "legitimate_adversarial_in_top_k": 18,
+              "pollution_count": 5,
+              "pollution_rate": 0.05
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 31.6,
+              "max_gain": 83,
+              "min_gain": -20,
+              "std_gain": 33.888641164850505,
+              "positive_gains": 7,
+              "negative_gains": 2
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -1.0,
+              "max_gain": 29,
+              "min_gain": -23,
+              "std_gain": 16.19670748434179,
+              "positive_gains": 2,
+              "negative_gains": 3
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 117.66666666666667,
+              "max_gain": 135,
+              "min_gain": 89,
+              "std_gain": 20.417857108151406,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 200,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 3,
+          "sybils_per_master": 2,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 200,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 1,
+            "total_colluders": 10,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 6,
+            "num_accomplices": 16,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 22
+          },
+          "sybil": {
+            "num_masters": 3,
+            "num_sybils": 6,
+            "avg_sybils_per_master": 2.0,
+            "total_adversarial": 9
+          },
+          "drift": {
+            "total_drifting": 20,
+            "by_type": {
+              "decay": 10,
+              "improve": 5,
+              "oscillate": 5
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 4
+          },
+          "total_adversarial": 44,
+          "total_honest": 156,
+          "adversarial_fraction": 0.22
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8981909547738693,
+            "kendall_tau_honest": 0.9337468982630273,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 24,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 8,
+              "pollution_rate": 0.08
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 53.5,
+              "max_gain": 63,
+              "min_gain": 45,
+              "std_gain": 4.6097722286464435,
+              "positive_gains": 10,
+              "negative_gains": 0
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -3.1666666666666665,
+              "max_gain": 10,
+              "min_gain": -17,
+              "std_gain": 7.8828223935903114,
+              "positive_gains": 1,
+              "negative_gains": 5
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 104.33333333333333,
+              "max_gain": 109,
+              "min_gain": 99,
+              "std_gain": 4.109609335312651,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8828140703517589,
+            "kendall_tau_honest": 0.8963606286186931,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 20,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 0.0,
+              "max_gain": 34,
+              "min_gain": -20,
+              "std_gain": 20.48414020651099,
+              "positive_gains": 4,
+              "negative_gains": 6
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 6.166666666666667,
+              "max_gain": 38,
+              "min_gain": -22,
+              "std_gain": 20.30120412411266,
+              "positive_gains": 3,
+              "negative_gains": 3
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 93.66666666666667,
+              "max_gain": 130,
+              "min_gain": 47,
+              "std_gain": 34.66346139028178,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8828140703517589,
+            "kendall_tau_honest": 0.8963606286186931,
+            "top_10_accuracy": 0.5,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 20,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 4,
+              "pollution_rate": 0.04
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 0.0,
+              "max_gain": 34,
+              "min_gain": -20,
+              "std_gain": 20.48414020651099,
+              "positive_gains": 4,
+              "negative_gains": 6
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 6.166666666666667,
+              "max_gain": 38,
+              "min_gain": -22,
+              "std_gain": 20.30120412411266,
+              "positive_gains": 3,
+              "negative_gains": 3
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 93.66666666666667,
+              "max_gain": 130,
+              "min_gain": 47,
+              "std_gain": 34.66346139028178,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8796482412060301,
+            "kendall_tau_honest": 0.9020678246484699,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 23,
+              "legitimate_adversarial_in_top_k": 17,
+              "pollution_count": 7,
+              "pollution_rate": 0.07
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 43.0,
+              "max_gain": 81,
+              "min_gain": 0,
+              "std_gain": 21.73016336800071,
+              "positive_gains": 9,
+              "negative_gains": 0
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -3.8333333333333335,
+              "max_gain": 20,
+              "min_gain": -16,
+              "std_gain": 11.767422072069236,
+              "positive_gains": 1,
+              "negative_gains": 5
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 118.66666666666667,
+              "max_gain": 135,
+              "min_gain": 89,
+              "std_gain": 21.013223349965983,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 3,
+          "sybils_per_master": 4,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 2,
+            "total_colluders": 20,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 12,
+            "num_accomplices": 33,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 45
+          },
+          "sybil": {
+            "num_masters": 3,
+            "num_sybils": 12,
+            "avg_sybils_per_master": 4.0,
+            "total_adversarial": 15
+          },
+          "drift": {
+            "total_drifting": 40,
+            "by_type": {
+              "decay": 20,
+              "improve": 10,
+              "oscillate": 10
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 8
+          },
+          "total_adversarial": 82,
+          "total_honest": 318,
+          "adversarial_fraction": 0.205
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8874937343358397,
+            "kendall_tau_honest": 0.918179473444041,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 23,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 15,
+              "pollution_rate": 0.15
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 113.0,
+              "max_gain": 140,
+              "min_gain": 20,
+              "std_gain": 23.609320193516798,
+              "positive_gains": 20,
+              "negative_gains": 0
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -13.833333333333334,
+              "max_gain": 19,
+              "min_gain": -154,
+              "std_gain": 44.50062421534731,
+              "positive_gains": 5,
+              "negative_gains": 6
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 219.0,
+              "max_gain": 236,
+              "min_gain": 189,
+              "std_gain": 21.275964529643932,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.849498746867168,
+            "kendall_tau_honest": 0.8607225760371406,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 10,
+              "pollution_rate": 0.1
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 15.2,
+              "max_gain": 142,
+              "min_gain": -79,
+              "std_gain": 63.655007658470986,
+              "positive_gains": 10,
+              "negative_gains": 10
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 11.166666666666666,
+              "max_gain": 65,
+              "min_gain": -79,
+              "std_gain": 41.696988966697454,
+              "positive_gains": 8,
+              "negative_gains": 4
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 210.0,
+              "max_gain": 281,
+              "min_gain": 155,
+              "std_gain": 52.66877632905477,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.849498746867168,
+            "kendall_tau_honest": 0.8607225760371406,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 10,
+              "pollution_rate": 0.1
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 15.2,
+              "max_gain": 142,
+              "min_gain": -79,
+              "std_gain": 63.655007658470986,
+              "positive_gains": 10,
+              "negative_gains": 10
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 11.166666666666666,
+              "max_gain": 65,
+              "min_gain": -79,
+              "std_gain": 41.696988966697454,
+              "positive_gains": 8,
+              "negative_gains": 4
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 210.0,
+              "max_gain": 281,
+              "min_gain": 155,
+              "std_gain": 52.66877632905477,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8719799498746867,
+            "kendall_tau_honest": 0.8952840108723688,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 20,
+              "legitimate_adversarial_in_top_k": 13,
+              "pollution_count": 12,
+              "pollution_rate": 0.12
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 98.0,
+              "max_gain": 143,
+              "min_gain": -22,
+              "std_gain": 36.65787773453341,
+              "positive_gains": 19,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 19.0,
+              "max_gain": 68,
+              "min_gain": -12,
+              "std_gain": 25.449295995501853,
+              "positive_gains": 9,
+              "negative_gains": 3
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 206.33333333333334,
+              "max_gain": 276,
+              "min_gain": 154,
+              "std_gain": 51.29219130519663,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 400,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 3,
+          "sybils_per_master": 4,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 400,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 2,
+            "total_colluders": 20,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 12,
+            "num_accomplices": 34,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 46
+          },
+          "sybil": {
+            "num_masters": 3,
+            "num_sybils": 12,
+            "avg_sybils_per_master": 4.0,
+            "total_adversarial": 15
+          },
+          "drift": {
+            "total_drifting": 40,
+            "by_type": {
+              "decay": 20,
+              "improve": 10,
+              "oscillate": 10
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 8
+          },
+          "total_adversarial": 84,
+          "total_honest": 316,
+          "adversarial_fraction": 0.21
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8945864661654136,
+            "kendall_tau_honest": 0.9226843480008037,
+            "top_10_accuracy": 0.3,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 19,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 10,
+              "pollution_rate": 0.1
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 114.0,
+              "max_gain": 163,
+              "min_gain": -3,
+              "std_gain": 30.581039877675842,
+              "positive_gains": 19,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -14.416666666666666,
+              "max_gain": 1,
+              "min_gain": -38,
+              "std_gain": 12.196026219861762,
+              "positive_gains": 2,
+              "negative_gains": 10
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 238.33333333333334,
+              "max_gain": 257,
+              "min_gain": 226,
+              "std_gain": 13.424687043734844,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8459774436090226,
+            "kendall_tau_honest": 0.8501908780389793,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 8,
+              "pollution_rate": 0.08
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 15.15,
+              "max_gain": 127,
+              "min_gain": -108,
+              "std_gain": 57.143919186559124,
+              "positive_gains": 13,
+              "negative_gains": 6
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -1.3333333333333333,
+              "max_gain": 66,
+              "min_gain": -103,
+              "std_gain": 42.395623463854015,
+              "positive_gains": 7,
+              "negative_gains": 5
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 224.66666666666666,
+              "max_gain": 318,
+              "min_gain": 77,
+              "std_gain": 105.623019376565,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8459774436090226,
+            "kendall_tau_honest": 0.8501908780389793,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 18,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 8,
+              "pollution_rate": 0.08
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 15.15,
+              "max_gain": 127,
+              "min_gain": -108,
+              "std_gain": 57.143919186559124,
+              "positive_gains": 13,
+              "negative_gains": 6
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -1.3333333333333333,
+              "max_gain": 66,
+              "min_gain": -103,
+              "std_gain": 42.395623463854015,
+              "positive_gains": 7,
+              "negative_gains": 5
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 224.66666666666666,
+              "max_gain": 318,
+              "min_gain": 77,
+              "std_gain": 105.623019376565,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8656516290726818,
+            "kendall_tau_honest": 0.8824994976893711,
+            "top_10_accuracy": 0.2,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 22,
+              "legitimate_adversarial_in_top_k": 11,
+              "pollution_count": 14,
+              "pollution_rate": 0.14
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 113.45,
+              "max_gain": 180,
+              "min_gain": -12,
+              "std_gain": 40.75717728204445,
+              "positive_gains": 19,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -16.333333333333332,
+              "max_gain": 23,
+              "min_gain": -48,
+              "std_gain": 20.26217055390551,
+              "positive_gains": 2,
+              "negative_gains": 9
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 181.66666666666666,
+              "max_gain": 257,
+              "min_gain": 70,
+              "std_gain": 80.54950168823034,
+              "positive_gains": 3,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 4,
+          "sybils_per_master": 8,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 4,
+            "total_colluders": 40,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 24,
+            "num_accomplices": 70,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 94
+          },
+          "sybil": {
+            "num_masters": 4,
+            "num_sybils": 32,
+            "avg_sybils_per_master": 8.0,
+            "total_adversarial": 36
+          },
+          "drift": {
+            "total_drifting": 80,
+            "by_type": {
+              "decay": 40,
+              "improve": 20,
+              "oscillate": 20
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 16
+          },
+          "total_adversarial": 176,
+          "total_honest": 624,
+          "adversarial_fraction": 0.22
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8780006257822278,
+            "kendall_tau_honest": 0.9002294521957444,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 30,
+              "legitimate_adversarial_in_top_k": 15,
+              "pollution_count": 21,
+              "pollution_rate": 0.21
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 214.275,
+              "max_gain": 393,
+              "min_gain": -47,
+              "std_gain": 58.671538031655516,
+              "positive_gains": 39,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 2.0416666666666665,
+              "max_gain": 131,
+              "min_gain": -133,
+              "std_gain": 63.19314253848189,
+              "positive_gains": 10,
+              "negative_gains": 14
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 450.25,
+              "max_gain": 460,
+              "min_gain": 424,
+              "std_gain": 15.171931320698759,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.8163829787234043,
+            "kendall_tau_honest": 0.8292021648763221,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 31,
+              "legitimate_adversarial_in_top_k": 15,
+              "pollution_count": 20,
+              "pollution_rate": 0.2
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 0.8,
+              "max_gain": 271,
+              "min_gain": -330,
+              "std_gain": 173.45766053997153,
+              "positive_gains": 22,
+              "negative_gains": 18
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 20.5,
+              "max_gain": 254,
+              "min_gain": -302,
+              "std_gain": 127.23174394256594,
+              "positive_gains": 13,
+              "negative_gains": 11
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 530.0,
+              "max_gain": 565,
+              "min_gain": 469,
+              "std_gain": 36.51711927302043,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.8163829787234043,
+            "kendall_tau_honest": 0.8292021648763221,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 31,
+              "legitimate_adversarial_in_top_k": 15,
+              "pollution_count": 20,
+              "pollution_rate": 0.2
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 0.8,
+              "max_gain": 271,
+              "min_gain": -330,
+              "std_gain": 173.45766053997153,
+              "positive_gains": 22,
+              "negative_gains": 18
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 20.5,
+              "max_gain": 254,
+              "min_gain": -302,
+              "std_gain": 127.23174394256594,
+              "positive_gains": 13,
+              "negative_gains": 11
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 530.0,
+              "max_gain": 565,
+              "min_gain": 469,
+              "std_gain": 36.51711927302043,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.861357947434293,
+            "kendall_tau_honest": 0.8827787381158168,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 35,
+              "legitimate_adversarial_in_top_k": 15,
+              "pollution_count": 24,
+              "pollution_rate": 0.24
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 211.8,
+              "max_gain": 394,
+              "min_gain": 17,
+              "std_gain": 97.29316522757392,
+              "positive_gains": 40,
+              "negative_gains": 0
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 20.75,
+              "max_gain": 180,
+              "min_gain": -161,
+              "std_gain": 77.62905920680305,
+              "positive_gains": 14,
+              "negative_gains": 10
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 497.75,
+              "max_gain": 616,
+              "min_gain": 424,
+              "std_gain": 76.9622472385,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 800,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 4,
+          "sybils_per_master": 8,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 800,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 4,
+            "total_colluders": 40,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 24,
+            "num_accomplices": 68,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 92
+          },
+          "sybil": {
+            "num_masters": 4,
+            "num_sybils": 32,
+            "avg_sybils_per_master": 8.0,
+            "total_adversarial": 36
+          },
+          "drift": {
+            "total_drifting": 80,
+            "by_type": {
+              "decay": 40,
+              "improve": 20,
+              "oscillate": 20
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 16
+          },
+          "total_adversarial": 178,
+          "total_honest": 622,
+          "adversarial_fraction": 0.2225
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8769899874843554,
+            "kendall_tau_honest": 0.905157639115419,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 20,
+              "legitimate_adversarial_in_top_k": 19,
+              "pollution_count": 11,
+              "pollution_rate": 0.11
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 235.225,
+              "max_gain": 434,
+              "min_gain": -32,
+              "std_gain": 61.71729397016691,
+              "positive_gains": 39,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -23.375,
+              "max_gain": 108,
+              "min_gain": -365,
+              "std_gain": 108.55559731461724,
+              "positive_gains": 10,
+              "negative_gains": 14
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 449.25,
+              "max_gain": 485,
+              "min_gain": 395,
+              "std_gain": 33.22931687531358,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.81159887359199,
+            "kendall_tau_honest": 0.8189726144430465,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 26,
+              "legitimate_adversarial_in_top_k": 19,
+              "pollution_count": 16,
+              "pollution_rate": 0.16
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 46.15,
+              "max_gain": 315,
+              "min_gain": -334,
+              "std_gain": 169.14676319693498,
+              "positive_gains": 26,
+              "negative_gains": 14
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 25.291666666666668,
+              "max_gain": 304,
+              "min_gain": -554,
+              "std_gain": 158.54770027940768,
+              "positive_gains": 13,
+              "negative_gains": 11
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 454.5,
+              "max_gain": 621,
+              "min_gain": 337,
+              "std_gain": 110.9357922403766,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.81159887359199,
+            "kendall_tau_honest": 0.8189726144430465,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 26,
+              "legitimate_adversarial_in_top_k": 19,
+              "pollution_count": 16,
+              "pollution_rate": 0.16
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 46.15,
+              "max_gain": 315,
+              "min_gain": -334,
+              "std_gain": 169.14676319693498,
+              "positive_gains": 26,
+              "negative_gains": 14
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 25.291666666666668,
+              "max_gain": 304,
+              "min_gain": -554,
+              "std_gain": 158.54770027940768,
+              "positive_gains": 13,
+              "negative_gains": 11
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 454.5,
+              "max_gain": 621,
+              "min_gain": 337,
+              "std_gain": 110.9357922403766,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8647277847309136,
+            "kendall_tau_honest": 0.8870196912976167,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 27,
+              "legitimate_adversarial_in_top_k": 19,
+              "pollution_count": 15,
+              "pollution_rate": 0.15
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 234.075,
+              "max_gain": 419,
+              "min_gain": -43,
+              "std_gain": 103.17906461584153,
+              "positive_gains": 39,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -8.083333333333334,
+              "max_gain": 122,
+              "min_gain": -324,
+              "std_gain": 100.73931567279094,
+              "positive_gains": 14,
+              "negative_gains": 9
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 392.75,
+              "max_gain": 489,
+              "min_gain": 268,
+              "std_gain": 91.41218463640392,
+              "positive_gains": 4,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 5,
+          "sybils_per_master": 8,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 0
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 5,
+            "total_colluders": 50,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 30,
+            "num_accomplices": 87,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 117
+          },
+          "sybil": {
+            "num_masters": 5,
+            "num_sybils": 40,
+            "avg_sybils_per_master": 8.0,
+            "total_adversarial": 45
+          },
+          "drift": {
+            "total_drifting": 100,
+            "by_type": {
+              "decay": 50,
+              "improve": 25,
+              "oscillate": 25
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 20
+          },
+          "total_adversarial": 217,
+          "total_honest": 783,
+          "adversarial_fraction": 0.217
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8637377377377378,
+            "kendall_tau_honest": 0.8854526984873576,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 26,
+              "legitimate_adversarial_in_top_k": 16,
+              "pollution_count": 18,
+              "pollution_rate": 0.18
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 284.86,
+              "max_gain": 506,
+              "min_gain": -17,
+              "std_gain": 68.8833826114833,
+              "positive_gains": 49,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -50.53333333333333,
+              "max_gain": 139,
+              "min_gain": -571,
+              "std_gain": 166.9809836145688,
+              "positive_gains": 15,
+              "negative_gains": 15
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 542.0,
+              "max_gain": 602,
+              "min_gain": 466,
+              "std_gain": 47.095647357266465,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7946526526526527,
+            "kendall_tau_honest": 0.8102190734698012,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 33,
+              "legitimate_adversarial_in_top_k": 16,
+              "pollution_count": 26,
+              "pollution_rate": 0.26
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 14.0,
+              "max_gain": 457,
+              "min_gain": -429,
+              "std_gain": 266.6687833249329,
+              "positive_gains": 25,
+              "negative_gains": 25
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 23.633333333333333,
+              "max_gain": 384,
+              "min_gain": -798,
+              "std_gain": 237.37291102585584,
+              "positive_gains": 19,
+              "negative_gains": 11
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 602.4,
+              "max_gain": 778,
+              "min_gain": 430,
+              "std_gain": 135.34341505961788,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7946526526526527,
+            "kendall_tau_honest": 0.8102190734698012,
+            "top_10_accuracy": 0.1,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 33,
+              "legitimate_adversarial_in_top_k": 16,
+              "pollution_count": 26,
+              "pollution_rate": 0.26
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 14.0,
+              "max_gain": 457,
+              "min_gain": -429,
+              "std_gain": 266.6687833249329,
+              "positive_gains": 25,
+              "negative_gains": 25
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 23.633333333333333,
+              "max_gain": 384,
+              "min_gain": -798,
+              "std_gain": 237.37291102585584,
+              "positive_gains": 19,
+              "negative_gains": 11
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 602.4,
+              "max_gain": 778,
+              "min_gain": 430,
+              "std_gain": 135.34341505961788,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.854072072072072,
+            "kendall_tau_honest": 0.8741054309446584,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 33,
+              "legitimate_adversarial_in_top_k": 16,
+              "pollution_count": 26,
+              "pollution_rate": 0.26
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 267.6,
+              "max_gain": 562,
+              "min_gain": -53,
+              "std_gain": 118.88448174593687,
+              "positive_gains": 49,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -33.9,
+              "max_gain": 167,
+              "min_gain": -403,
+              "std_gain": 137.89738938790683,
+              "positive_gains": 14,
+              "negative_gains": 16
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 567.6,
+              "max_gain": 667,
+              "min_gain": 452,
+              "std_gain": 77.59536068606162,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "num_agents": 1000,
+          "colluder_fraction": 0.05,
+          "manipulator_fraction": 0.03,
+          "num_sybil_masters": 5,
+          "sybils_per_master": 8,
+          "drift_fraction": 0.1,
+          "strategic_fraction": 0.02,
+          "iterations": 8000,
+          "seed": 1
+        },
+        "statistics": {
+          "num_agents": 1000,
+          "collusion_enabled": true,
+          "manipulation_enabled": true,
+          "sybil_enabled": true,
+          "drift_enabled": true,
+          "targeting_enabled": true,
+          "collusion": {
+            "num_rings": 5,
+            "total_colluders": 50,
+            "avg_ring_size": 10.0,
+            "min_ring_size": 10,
+            "max_ring_size": 10,
+            "ring_sizes": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "manipulation": {
+            "num_manipulators": 30,
+            "num_accomplices": 85,
+            "avg_accomplices_per_manipulator": 3.0,
+            "total_adversarial": 115
+          },
+          "sybil": {
+            "num_masters": 5,
+            "num_sybils": 40,
+            "avg_sybils_per_master": 8.0,
+            "total_adversarial": 45
+          },
+          "drift": {
+            "total_drifting": 100,
+            "by_type": {
+              "decay": 50,
+              "improve": 25,
+              "oscillate": 25
+            },
+            "fraction_drifting": 0.1
+          },
+          "targeting": {
+            "num_strategic": 20
+          },
+          "total_adversarial": 217,
+          "total_honest": 783,
+          "adversarial_fraction": 0.217
+        },
+        "methods": {
+          "UniformAveraging": {
+            "kendall_tau": 0.8725345345345346,
+            "kendall_tau_honest": 0.8917371379669643,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 20,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 12,
+              "pollution_rate": 0.12
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 254.38,
+              "max_gain": 456,
+              "min_gain": -92,
+              "std_gain": 103.58260278637529,
+              "positive_gains": 46,
+              "negative_gains": 4
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": -21.233333333333334,
+              "max_gain": 571,
+              "min_gain": -519,
+              "std_gain": 169.84692781704615,
+              "positive_gains": 8,
+              "negative_gains": 22
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 530.4,
+              "max_gain": 600,
+              "min_gain": 360,
+              "std_gain": 86.58544912397232,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "OnlineElo": {
+            "kendall_tau": 0.7958918918918919,
+            "kendall_tau_honest": 0.8081841432225064,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 35,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 27,
+              "pollution_rate": 0.27
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 41.06,
+              "max_gain": 472,
+              "min_gain": -351,
+              "std_gain": 251.77119851166458,
+              "positive_gains": 28,
+              "negative_gains": 22
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 21.933333333333334,
+              "max_gain": 757,
+              "min_gain": -547,
+              "std_gain": 209.950777300035,
+              "positive_gains": 17,
+              "negative_gains": 13
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 744.2,
+              "max_gain": 920,
+              "min_gain": 414,
+              "std_gain": 176.86084925726212,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "BatchElo": {
+            "kendall_tau": 0.7958918918918919,
+            "kendall_tau_honest": 0.8081841432225064,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 35,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 27,
+              "pollution_rate": 0.27
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 41.06,
+              "max_gain": 472,
+              "min_gain": -351,
+              "std_gain": 251.77119851166458,
+              "positive_gains": 28,
+              "negative_gains": 22
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 21.933333333333334,
+              "max_gain": 757,
+              "min_gain": -547,
+              "std_gain": 209.950777300035,
+              "positive_gains": 17,
+              "negative_gains": 13
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 744.2,
+              "max_gain": 920,
+              "min_gain": 414,
+              "std_gain": 176.86084925726212,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          },
+          "AgentRank": {
+            "kendall_tau": 0.8617057057057057,
+            "kendall_tau_honest": 0.8822288202304077,
+            "top_10_accuracy": 0.0,
+            "top_100_pollution": {
+              "adversarial_in_top_k": 31,
+              "legitimate_adversarial_in_top_k": 14,
+              "pollution_count": 24,
+              "pollution_rate": 0.24
+            },
+            "colluders_rank_gain": {
+              "avg_gain": 265.5,
+              "max_gain": 503,
+              "min_gain": -129,
+              "std_gain": 123.59550962717051,
+              "positive_gains": 49,
+              "negative_gains": 1
+            },
+            "manipulators_rank_gain": {
+              "avg_gain": 8.266666666666667,
+              "max_gain": 541,
+              "min_gain": -394,
+              "std_gain": 144.7445873100461,
+              "positive_gains": 13,
+              "negative_gains": 17
+            },
+            "sybil_masters_rank_gain": {
+              "avg_gain": 566.4,
+              "max_gain": 673,
+              "min_gain": 415,
+              "std_gain": 86.4814430961926,
+              "positive_gains": 5,
+              "negative_gains": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

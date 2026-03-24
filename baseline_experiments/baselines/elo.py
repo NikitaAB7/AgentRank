@@ -78,6 +78,14 @@ class OnlineElo(EloRanking):
             self.update_match(i, j)
         else:
             self.update_match(j, i)
+    
+    def update_with_scores(self, i: int, j: int, score_i: float, score_j: float):
+        """Update from pairwise scores (winner determined by higher score)."""
+        if score_i > score_j:
+            self.update_match(i, j)
+        elif score_j > score_i:
+            self.update_match(j, i)
+        # If tied, no update
 
 
 class BatchElo(EloRanking):
@@ -133,3 +141,12 @@ class BatchElo(EloRanking):
         i = np.random.randint(self.num_agents)
         j = np.random.choice([x for x in range(self.num_agents) if x != i])
         return i, j
+    
+    def update_with_scores(self, i: int, j: int, score_i: float, score_j: float):
+        """Update from pairwise scores (winner determined by higher score)."""
+        if score_i > score_j:
+            self.add_match(i, j)
+        elif score_j > score_i:
+            self.add_match(j, i)
+        # Apply after every update for compatibility
+        self.update_batch()
