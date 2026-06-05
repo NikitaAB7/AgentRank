@@ -1,9 +1,9 @@
 """Evaluation algorithms for AgentRank."""
 
-from .copeland_agentrank_v2 import CopelandRank, compute_copeland_rank, compute_copeland_rank_tuned
+from .agentrank_v2 import compute_agentrank_v2
+from .pagerank_baseline import run_weighted_pagerank
 
 __all__ = [
-    'CopelandRank',
-    'compute_copeland_rank',
-    'compute_copeland_rank_tuned',
+    'compute_agentrank_v2',
+    'run_weighted_pagerank',
 ]

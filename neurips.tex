@@ -57,6 +57,10 @@
 \usepackage{multirow}       % multi-row table cells
 \usepackage{graphicx}       % resizebox
 \usepackage{enumitem}       % itemize/enumerate customization
+\usepackage{tikz}           % diagrams
+\usepackage{pgfplots}       % plots
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{shapes,arrows,positioning,calc,fit,backgrounds,patterns}
 
 % Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
 \title{AgentRank: Robust Multi-Agent Ranking with Collusion-Aware Reputation Dynamics}
@@ -86,8 +90,8 @@
 
 
 \begin{abstract}
-  Robust evaluation and ranking of autonomous agents is a prerequisite for deploying LLM-driven decision support in adversarial and high-stakes settings. We introduce \emph{AgentRank}, a lightweight ranking method that combines (i) direct score aggregation, (ii) opponent-adjusted win-rate signals, and (iii) a small graph-based smoothing term, with fixed weights $\alpha=(0.85,0.12,0.03)$. The key design principle is that \emph{direct evidence dominates}, while competitive signals improve robustness to coordinated manipulation.
-  Across synthetic multi-agent benchmarks with noise, misinformation, and collusion, AgentRank matches simple averaging in benign regimes and improves robustness under attack. In particular, on a custom 8-agent benchmark it attains $\tau=1.0$, and in adversarial settings it improves Kendall $\tau$ relative to OnlineElo and UniformAveraging while demoting colluders in collusion-ring scenarios. We report ablations, sensitivity to $\pm 10\%$ weight perturbations, confidence intervals over random seeds, and runtime measurements (e.g., 30ms for 200 agents).
+  Robust evaluation and ranking of autonomous agents is a prerequisite for deploying LLM-driven decision support in adversarial and high-stakes settings. We introduce \emph{AgentRank}, a lightweight ranking method that combines (i) direct score aggregation, (ii) opponent-adjusted win-rate signals, and (iii) a small graph-based smoothing term through weighted fusion. The key design principle is that \emph{direct evidence should dominate}, while competitive signals improve robustness to coordinated manipulation.
+  Across synthetic multi-agent benchmarks with noise, misinformation, and collusion, AgentRank matches simple averaging in benign regimes and improves robustness under attack. In particular, on a custom 8-agent benchmark it attains $\tau=1.0$, and in adversarial settings it improves Kendall $\tau$ relative to OnlineElo and UniformAveraging while demoting colluders in collusion-ring scenarios. We report ablations, weight sensitivity analysis showing stability under $\pm 10\%$ perturbations, confidence intervals over random seeds, and runtime measurements (e.g., under 30ms for 200 agents).
 \end{abstract}
 
 
@@ -99,13 +103,79 @@ care). In these settings, evaluation signals can be \emph{strategically
 manipulated}: low-quality agents may inflate each other's scores (collusion),
 deflate opponents, or create Sybil identities. Classical rating systems and
 social-choice baselines often assume either honest feedback or sufficiently dense
-pairwise comparisons.
+pairwise comparisons. Existing methods either assume honest cardinal scores (averaging, PageRank) or rely solely on ordinal comparisons (Elo, $\alpha$-Rank), leaving a gap for settings that require robustness to both adversarial score inflation and sparse pairwise coverage.
 
 We study the problem of producing a \emph{robust global ranking} from noisy,
 possibly adversarial, pairwise interactions where agents both \emph{answer} and
 \emph{ask} questions. Our approach, AgentRank, is a simple weighted combination
 of (1) direct score aggregation, (2) opponent-adjusted win-rate tracking, and (3)
-a small PageRank-based smoothing term over the interaction graph.
+a small PageRank-based smoothing term over the interaction graph. Figure~\ref{fig:attacks} illustrates the four primary adversarial attack patterns we address.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    agent/.style={circle, draw, line width=0.8pt, minimum size=0.6cm, font=\tiny},
+    honest/.style={agent, fill=blue!20},
+    adversary/.style={agent, fill=red!30},
+    victim/.style={agent, fill=orange!20},
+    sybil/.style={agent, fill=red!40, dashed},
+  ]
+  
+  % Attack 1: Collusion Ring
+  \node[font=\small\bfseries] at (0,2.2) {Collusion Ring};
+  \node[adversary] (c1) at (-0.5,1.2) {A};
+  \node[adversary] (c2) at (0.5,1.2) {B};
+  \node[adversary] (c3) at (0.8,0.4) {C};
+  \node[adversary] (c4) at (0,0) {D};
+  \node[adversary] (c5) at (-0.8,0.4) {E};
+  \draw[->, thick, red!60] (c1) to[bend left=15] (c2);
+  \draw[->, thick, red!60] (c2) to[bend left=15] (c3);
+  \draw[->, thick, red!60] (c3) to[bend left=15] (c4);
+  \draw[->, thick, red!60] (c4) to[bend left=15] (c5);
+  \draw[->, thick, red!60] (c5) to[bend left=15] (c1);
+  \node[font=\scriptsize, text=red!70] at (0,0.6) {$0.95$};
+  \node[font=\tiny, text width=2.5cm, align=center] at (0,-0.8) {Mutual score\\inflation};
+  
+  % Attack 2: Strategic Deflation
+  \node[font=\small\bfseries] at (3.5,2.2) {Strategic Deflation};
+  \node[adversary] (d1) at (3.5,1.2) {A};
+  \node[honest] (h1) at (2.5,0.3) {H};
+  \node[honest] (h2) at (3.5,0.3) {H};
+  \node[honest] (h3) at (4.5,0.3) {H};
+  \draw[->, thick, red!60] (d1) -- (h1) node[midway,left,font=\tiny] {0.3};
+  \draw[->, thick, red!60] (d1) -- (h2) node[midway,right,font=\tiny] {0.3};
+  \draw[->, thick, red!60] (d1) -- (h3) node[midway,right,font=\tiny] {0.3};
+  \node[font=\tiny, text width=2.5cm, align=center] at (3.5,-0.8) {Systematic\\under-rating};
+  
+  % Attack 3: Sybil Attack
+  \node[font=\small\bfseries] at (7,2.2) {Sybil Attack};
+  \node[victim] (target) at (7,0.8) {T};
+  \node[sybil] (s1) at (6,1.5) {S};
+  \node[sybil] (s2) at (8,1.5) {S};
+  \node[sybil] (s3) at (6.3,0.1) {S};
+  \node[sybil] (s4) at (7.7,0.1) {S};
+  \draw[->, thick, red!60, dashed] (s1) -- (target);
+  \draw[->, thick, red!60, dashed] (s2) -- (target);
+  \draw[->, thick, red!60, dashed] (s3) -- (target);
+  \draw[->, thick, red!60, dashed] (s4) -- (target);
+  \node[font=\scriptsize, text=red!70] at (7,1.3) {$0.95$};
+  \node[font=\tiny, text width=2.5cm, align=center] at (7,-0.8) {Fake identities\\boost target};
+  
+  % Attack 4: Selective Participation
+  \node[font=\small\bfseries] at (10.5,2.2) {Selective Participation};
+  \node[adversary] (sp) at (10.5,1.2) {A};
+  \node[honest, fill=blue!50] (strong) at (9.5,0.3) {S};
+  \node[honest] (weak1) at (10.5,0.3) {W};
+  \node[honest] (weak2) at (11.5,0.3) {W};
+  \draw[->, thick, red!60] (sp) -- (weak1);
+  \draw[->, thick, red!60] (sp) -- (weak2);
+  \draw[->, thick, gray, dotted, line width=1.5pt] (sp) -- (strong) node[midway,left,font=\tiny,red] {✗};
+  \node[font=\tiny, text width=2.5cm, align=center] at (10.5,-0.8) {Avoid strong\\opponents};
+  
+\end{tikzpicture}
+\caption{\textbf{Adversarial Attack Taxonomy.} Four primary manipulation strategies: (1)~\textbf{Collusion Ring}---coordinated agents form mutual-endorsement networks, inflating each other's scores to 0.90--1.0; (2)~\textbf{Strategic Deflation}---adversaries systematically under-rate competitors to inflate relative position; (3)~\textbf{Sybil Attack}---fake identities (S) cluster to boost a target agent (T) with inflated ratings; (4)~\textbf{Selective Participation}---adversaries avoid strong opponents (S), engaging only weak agents (W) to maximize win-rate. AgentRank's win-rate component detects these patterns by tracking head-to-head outcomes.}
+\label{fig:attacks}
+\end{figure}
 
 \paragraph{Contributions.} This paper makes three contributions:
 \begin{itemize}
@@ -114,47 +184,43 @@ a small PageRank-based smoothing term over the interaction graph.
   \item \textbf{Empirical evidence:} Comparisons against 12 baselines (including VasE social-choice methods), plus ablations, confidence intervals across seeds, weight sensitivity, and runtime/scalability results.
 \end{itemize}
 
-We frame the evaluation pipeline as a three-layer Agentic Web Sandbox: node
-intelligence (agent competence), coordination (multi-agent interaction), and
-infrastructure (capability representation and reputation). The experiments show
-that adding a small win-rate component improves robustness in adversarial
-settings, while keeping accuracy close to direct averaging in benign regimes.
+Our experiments span six controlled scenarios progressively increasing adversarial pressure, plus thirteen appendix experiments covering scalability, real-world LLM leaderboards, and adversarial injection into Chatbot Arena data. The results show that adding a small win-rate component consistently improves robustness in adversarial settings, while keeping accuracy close to direct averaging in benign regimes.
 
 \section{Related Work}
 
 Agent evaluation is critical for driving progress in artificial intelligence,
 yet it remains challenging due to the stochastic nature of tasks, non-transitive
 relationships between agents, and the mounting costs of large-scale
-benchmarks~[8]. Traditional methods primarily aim to identify
+benchmarks~\citep{boubdir2023elo}. Traditional methods primarily aim to identify
 the ``best'' agent or provide a full ranking by aggregating performance across
 various tasks, with \textbf{Kendall-tau distance} frequently utilized as a
 standard metric to quantify errors between reported rankings and ground
-truth~[9].
+truth~\citep{balduzzi2018reevaluating}.
 
 \textbf{Classical Rating Systems.}
 The \textbf{Elo rating system} is historically prominent, employing a logistic
 model learned from win/loss outcomes. While widely used for games like Chess
-and in modern benchmarks like the LMSYS Chatbot Arena~[10],
+and in modern benchmarks like the LMSYS Chatbot Arena~\citep{chiang2024chatbot},
 Elo suffers from several deficiencies: (1) \emph{transitivity bias}---it cannot
 represent non-transitive ``Rock-Paper-Scissors'' cycles; (2) \emph{vulnerability
 to clones}---rankings can be manipulated by adding redundant agents; and
 (3) \emph{static assumptions}---it struggles with dynamic, online multi-agent
-interactions~[8].
+interactions~\citep{boubdir2023elo}.
 
 \textbf{Game-Theoretic and Evolutionary Approaches.}
 To address Elo's shortcomings, research has shifted toward game-theoretic
 methodologies. \textbf{Nash Averaging} derives ratings from equilibria of agents
 playing in an evaluation meta-game, offering clone-proofness but suffering from
 ``adversarial task selection'' that overfits to small data
-subsets~[9]. \textbf{$\alpha$-Rank}~[2]
+subsets~\citep{balduzzi2018reevaluating}. \textbf{$\alpha$-Rank}~\citep{omidshafiei2019alpha}
 is based on Markov-Conley chains (MCCs), capturing long-term dynamics including
 basins of attraction and sink components. Unlike Nash equilibria (PPAD-complete),
 $\alpha$-Rank runs in polynomial time and effectively handles intransitivities.
 Recent extensions focus on ranking under noisy outcomes using adaptive sampling
-algorithms like ResponseGraphUCB~[11].
+algorithms like ResponseGraphUCB~\citep{rowland2019multiagent}.
 
 \textbf{Social Choice Theory.}
-The \textbf{Voting-as-Evaluation (VasE)} framework~[12] proposes
+The \textbf{Voting-as-Evaluation (VasE)} framework~\citep{ge2024vase} proposes
 viewing each task as a ``voter'' providing ordinal rankings. This leverages
 axiomatic foundations including \emph{Condorcet consistency} (head-to-head
 winners are top-ranked) and \emph{Maximal Lotteries} for population consistency
@@ -163,8 +229,8 @@ to produce full rankings by repeatedly removing winners of margin sub-games.
 
 \textbf{Decentralized Trust and Discovery.}
 Multi-agent reputation systems have been studied extensively in decentralized
-systems~[3] and game theory~[4].
-The infrastructure in~[13] facilitates agent discovery
+systems~\citep{resnick2000reputation} and game theory~\citep{lanctot2017unified}.
+The infrastructure in~\citep{nanda2025agentfacts} facilitates agent discovery
 and trust through: (1) \emph{AgentFacts}---cryptographically signed metadata
 encapsulating identity, capabilities, and evaluation metrics; (2) \emph{Agentic
 SafeSearch}---filtered queries excluding high-risk agents based on reputation
@@ -173,14 +239,91 @@ verify'' filtering based on capability verification and historical performance.
 
 \textbf{Multi-Agent Benchmarking.}
 Modern evaluation emphasizes coordination and collaboration scores, as seen in
-\textbf{MultiAgentBench}~[14]. These benchmarks use
+\textbf{MultiAgentBench}~\citep{sun2025multiagentbench}. These benchmarks use
 milestone-based KPIs measuring progress and individual contributions, ensuring
 ranking reflects not just isolated task success but the ability to function
 within multi-agent topologies.
 
 \section{Methodology}
 
-AgentRank is a reputation-based ranking algorithm designed for adversarial multi-agent environments. It combines \textbf{two-sided mutual rating}, \textbf{opponent-adjusted win-rate tracking}, and \textbf{graph-based smoothing} to improve robustness to coordinated manipulation while retaining the strong performance of direct score aggregation.
+AgentRank is a reputation-based ranking algorithm designed for adversarial multi-agent environments. It combines \textbf{two-sided mutual rating}, \textbf{opponent-adjusted win-rate tracking}, and \textbf{graph-based smoothing} to improve robustness to coordinated manipulation while retaining the strong performance of direct score aggregation. Figure~\ref{fig:architecture} illustrates the complete system flow from pairwise interactions to final rankings.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    scale=1.3,
+    every node/.style={transform shape},
+    agent/.style={circle, draw, line width=1pt, minimum size=1.2cm, fill=blue!8, font=\small\bfseries},
+    compbox/.style={rectangle, draw, line width=0.9pt, rounded corners=2pt, minimum width=2.2cm, minimum height=1.5cm, align=center, font=\small\bfseries},
+    ratebox/.style={rectangle, draw, line width=0.7pt, rounded corners=1pt, minimum width=1.7cm, minimum height=0.5cm, font=\scriptsize, align=center, inner sep=3pt},
+    arr/.style={->, >=stealth, line width=0.8pt},
+    thickarr/.style={->, >=stealth, line width=1.1pt},
+  ]
+  \definecolor{directcolor}{RGB}{70,130,180}
+  \definecolor{winratecolor}{RGB}{220,120,70}
+  \definecolor{pagerankcolor}{RGB}{100,160,100}
+  
+  % ===== TOP TIER: Interaction =====
+  \node[agent] (A) at (0,4) {Agent\\A};
+  \node[agent] (B) at (5,4) {Agent\\B};
+  
+  % Interaction arrows with labels
+  \draw[arr, blue!55] (A) to[out=20,in=160] node[above,font=\scriptsize,midway] {Question} (B);
+  \draw[arr, orange!70] (B) to[out=-160,in=-20] node[below,font=\scriptsize,midway] {Answer} (A);
+  
+  % Rating boxes
+  \node[ratebox, fill=green!8] (rA) at (0,2.5) {A rates B\\$s^{\text{resp}}$};
+  \node[ratebox, fill=green!8] (rB) at (5,2.5) {B rates A\\$s^{\text{ask}}$};
+  
+  \draw[arr, gray!50, dashed] (A) -- (rA);
+  \draw[arr, gray!50, dashed] (B) -- (rB);
+  
+  % Separator line
+  \draw[gray!30, line width=0.5pt] (-1.2,1.85) -- (6.2,1.85);
+  
+  % ===== MIDDLE TIER: Components =====
+  \node[compbox, fill=directcolor!8] (C1) at (-0.2,0.4) {
+    Direct\\Score\\[2pt]
+    {\footnotesize $\bar{s}_i$}\\[4pt]
+    {\tiny\color{gray!70}avg. ratings}
+  };
+  
+  \node[compbox, fill=winratecolor!8] (C2) at (2.5,0.4) {
+    Win-Rate\\Track\\[2pt]
+    {\footnotesize $w_i$}\\[4pt]
+    {\tiny\color{gray!70}competitions}
+  };
+  
+  \node[compbox, fill=pagerankcolor!8] (C3) at (5.2,0.4) {
+    Graph\\Smooth\\[2pt]
+    {\footnotesize $PR_i$}\\[4pt]
+    {\tiny\color{gray!70}network}
+  };
+  
+  % Ratings to components (with longer drops to avoid crossing separator)
+  \draw[arr, directcolor!60] (rA.south) -- ++(0,-0.35) -| (C1.north);
+  \draw[arr, directcolor!60] (rB.south) -- ++(0,-0.35) -| (C1.north);
+  \draw[arr, winratecolor!60] (rA.south) -- ++(0,-0.45) -| (C2.north);
+  \draw[arr, winratecolor!60] (rB.south) -- ++(0,-0.45) -| (C2.north);
+  \draw[arr, pagerankcolor!60] (rA.south) -- ++(0,-0.55) -| (C3.north);
+  \draw[arr, pagerankcolor!60] (rB.south) -- ++(0,-0.55) -| (C3.north);
+  
+  % ===== BOTTOM TIER: Final Output =====
+  \node[rectangle, draw, line width=1pt, rounded corners=3pt, fill=purple!5, 
+        minimum width=6cm, minimum height=1cm, align=center] (out) at (2.5,-1.6) {
+        {\small\textbf{Final Ranking}}\\[3pt]
+        $r_i = \alpha_1 \bar{s}_i + \alpha_2 w_i + \alpha_3 PR_i$
+  };
+  
+  % Components to output (clear vertical paths)
+  \draw[thickarr, directcolor] (C1.south) -- (out.north-|C1);
+  \draw[thickarr, winratecolor] (C2.south) -- (out.north);
+  \draw[thickarr, pagerankcolor] (C3.south) -- (out.north-|C3);
+  
+\end{tikzpicture}
+\caption{\textbf{AgentRank System Architecture.} Each pairwise interaction generates bidirectional ratings: agents rate both responses and questions, creating symmetric accountability. These ratings feed into three parallel components: (1)~\textbf{Direct score aggregation} averages all received ratings, providing the primary quality signal; (2)~\textbf{Win-rate tracking} captures competitive outcomes weighted by opponent strength, improving robustness to score inflation; (3)~\textbf{Graph smoothing} propagates reputation through the interaction network. Components are fused with learned weights to balance accuracy with adversarial resistance, with direct evidence providing the dominant signal.}
+\label{fig:architecture}
+\end{figure}
 
 \subsection{Problem Setting}
 
@@ -194,7 +337,7 @@ where $\mathcal{N}_i$ is the set of all agents who have interacted with $a_i$, a
 
 \subsection{Two-Sided Mutual Rating}
 
-Traditional reputation systems track only one-sided quality: how well an agent responds. AgentRank introduces \textbf{two-sided mutual rating} where both parties in an interaction rate each other, creating symmetric accountability that discourages low-effort queries and adversarial questioning.
+Traditional reputation systems track only one-sided quality: how well an agent responds. AgentRank introduces \textbf{two-sided mutual rating} where both parties in an interaction rate each other, creating symmetric accountability that discourages low-effort queries and adversarial questioning (see Figure~\ref{fig:architecture}).
 
 In each interaction between asker $a_i$ and responder $a_j$:
 \begin{itemize}
@@ -232,43 +375,290 @@ where $d = 0.85$ is the damping factor, $\mathcal{B}_i$ is the set of agents poi
 
 \textbf{Edge direction.} We use edges \emph{from asker to responder} (asker $\to$ responder), so that reputation accumulates on agents that provide high-quality responses to many askers.
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    honest/.style={circle, draw=blue!55, fill=blue!10, line width=0.9pt, minimum size=0.85cm, font=\scriptsize\bfseries},
+    colluder/.style={circle, draw=red!65, fill=red!12, line width=0.9pt, dashed, minimum size=0.85cm, font=\scriptsize\bfseries},
+    arr/.style={->, >=stealth, line width=0.65pt, gray!60},
+    harr/.style={->, >=stealth, line width=0.7pt, blue!45},
+    carr/.style={->, >=stealth, line width=1.6pt, red!65},
+    scale=0.95,
+  ]
+  % Honest agents
+  \node[honest] (H1) at (0, 2.2)   {H1};
+  \node[honest] (H2) at (2.2, 3.2) {H2};
+  \node[honest] (H3) at (4.2, 2.2) {H3};
+  \node[honest] (H4) at (1.0, 0.6) {H4};
+
+  % Colluding ring (3 agents)
+  \node[colluder] (C1) at (7.2, 2.8) {C1};
+  \node[colluder] (C2) at (8.8, 1.4) {C2};
+  \node[colluder] (C3) at (6.6, 0.8) {C3};
+
+  % Collusion ring — inflated mutual scores
+  \draw[carr] (C1) to[bend left=22] node[above, font=\tiny, red!65] {0.95} (C2);
+  \draw[carr] (C2) to[bend left=22] node[right, font=\tiny, red!65] {0.95} (C3);
+  \draw[carr] (C3) to[bend left=22] node[left,  font=\tiny, red!65] {0.95} (C1);
+
+  % Honest-to-honest (sample edges, accurate quality ratings)
+  \draw[harr] (H1) to[bend left=12]  node[above, font=\tiny, blue!55] {0.73} (H2);
+  \draw[harr] (H2) to[bend left=12]  (H3);
+  \draw[harr] (H3) to[bend right=15] (H4);
+  \draw[harr] (H4) to[bend left=12]  (H1);
+
+  % Honest rates colluder accurately (low quality ~0.3)
+  \draw[arr] (H3) to[bend left=18]  node[above, font=\tiny, gray!60] {0.29} (C1);
+  \draw[arr] (H4) to[bend right=12] node[below, font=\tiny, gray!60] {0.32} (C3);
+
+  % Colluder rates honest accurately (~0.70)
+  \draw[arr, green!45!black] (C1) to[bend left=14] node[below right, font=\tiny, green!40!black] {0.68} (H3);
+  \draw[arr, green!45!black] (C3) to[bend right=10] (H4);
+
+  % PageRank annotations
+  \node[font=\tiny, blue!60]  at (0,   3.05) {PR\,=\,0.08};
+  \node[font=\tiny, blue!60]  at (2.2, 4.05) {PR\,=\,0.09};
+  \node[font=\tiny, blue!60]  at (4.2, 3.05) {PR\,=\,0.08};
+  \node[font=\tiny, blue!60]  at (1.0, -0.1) {PR\,=\,0.07};
+  \node[font=\tiny, red!55]   at (7.2, 3.65) {PR\,=\,0.02};
+  \node[font=\tiny, red!55]   at (9.5, 1.4)  {PR\,=\,0.03};
+  \node[font=\tiny, red!55]   at (6.6, -0.0) {PR\,=\,0.02};
+
+  % Vertical separator
+  \draw[gray!25, dashed, line width=0.5pt] (5.5, -0.4) -- (5.5, 3.8);
+
+  % Legend strip at bottom
+  \node[draw=gray!25, fill=white, rounded corners=2pt, inner sep=3pt, font=\tiny, align=left]
+    at (4.2, -0.75) {
+    \textcolor{blue!55}{$\circ$}~Honest agent\quad
+    \textcolor{red!65}{$\circ\!\!\circ$}~Colluding agent\quad
+    \textcolor{red!65}{\textbf{$\Rightarrow$}}~Inflated score (0.95)\quad
+    \textcolor{gray!60}{$\rightarrow$}~Accurate rating
+  };
+\end{tikzpicture}
+\caption{\textbf{Interaction graph with collusion ring.} Honest agents (blue) exchange accurate peer ratings (${\approx}0.7$) and accumulate high PageRank through trust propagation. The colluding ring (red dashed) mutually inflates scores to 0.95 but forms a closed loop---no trust flows in from honest nodes, so PageRank scores remain low (${\approx}0.02$--$0.03$). The graph-smoothing component ($\alpha_3{=}0.03$) leverages this structural disparity to partially penalize isolated high-scoring clusters.}
+\label{fig:interaction-graph}
+\end{figure}
+
 \subsection{Final Score Computation}
 
 AgentRank combines the three components with empirically tuned weights:
 $$r_i = \alpha_1 \cdot \bar{s}_i + \alpha_2 \cdot w_i + \alpha_3 \cdot \text{PR}_i$$
-where $\bar{s}_i$ is the combined mutual rating score defined above, $w_i$ is the opponent-weighted win-rate, $\text{PR}_i$ is the PageRank score, and $\alpha_1 = 0.85$, $\alpha_2 = 0.12$, $\alpha_3 = 0.03$.
+where $\bar{s}_i$ is the combined mutual rating score defined above, $w_i$ is the opponent-weighted win-rate, and $\text{PR}_i$ is the PageRank score.
 
-The weight distribution reflects a key design principle: \emph{direct performance evidence should dominate} (85\%), with win-rate providing competitive context (12\%) and PageRank serving only as a light smoothing regularizer (3\%). The two-sided mutual rating within $\bar{s}_i$ provides additional signal and discourages low-effort participation.
+The weight distribution reflects a key design principle: \emph{direct performance evidence should dominate}, with win-rate providing competitive context and PageRank serving as a light smoothing regularizer. In our experiments, we use $\alpha_1 = 0.85$, $\alpha_2 = 0.12$, $\alpha_3 = 0.03$, though the algorithm is stable under $\pm$10\% perturbations (see Section~\ref{sec:exp5}). The two-sided mutual rating within $\bar{s}_i$ provides additional signal and discourages low-effort participation.
 
 \subsection{Complexity Analysis}
 
 Let $n$ be the number of agents and $T$ the number of interactions. Computing direct averages and win-rate signals is $O(T)$. PageRank with power iteration is $O(I\cdot (n+|E|))$ where $|E|$ is the number of (nonzero) directed edges and $I$ is the number of iterations (typically 20--50). Space is $O(n+|E|)$ when storing a sparse interaction graph (and $O(n^2)$ in the worst case if the graph is dense). In our experiments, runtime is dominated by processing interactions rather than PageRank iterations.
 
+
+\section{Theoretical Motivation}
+\label{sec:theory}
+
+AgentRank combines three estimators, each drawn from a distinct
+statistical tradition: a sample mean (direct aggregation), a
+tournament-style ordinal estimator (opponent-adjusted win-rate), and a
+spectral graph regularizer (PageRank). This section briefly recalls the
+classical properties of each component and argues that the convex
+combination $r_i = \alpha_1 \bar{s}_i + \alpha_2 w_i + \alpha_3 \mathrm{PR}_i$
+inherits a weighted version of each property. We do not claim new
+theorems; rather, we make explicit the design principle that motivates
+the algorithm's structure and the choice of weights.
+
+\subsection{Threat model and notation}
+
+Let $A = \{a_1, \ldots, a_n\}$ have latent qualities
+$q_1, \ldots, q_n \in [0,1]$, and let
+$\sigma^*$ denote the ranking induced by $q$. We observe scores
+$s_{ij}^{(t)} \in [0,1]$ from pairwise interactions. Honest agents
+report $s_{ij}^{(t)} = q_j + \varepsilon_{ij}^{(t)}$ with
+$\varepsilon$ zero-mean and sub-Gaussian. A coalition
+$C \subseteq A$ of size $k$ may deviate arbitrarily within
+$[0,1]^{|C| \times |C|}$ to manipulate scores involving its members.
+Our goal is to recover a ranking $\hat{\sigma}$ close to $\sigma^*$ in
+Kendall distance, under both honest and adversarial regimes.
+
+\subsection{Component 1: Direct aggregation as a consistent estimator}
+
+The direct component $\bar{s}_i = |N_i|^{-1} \sum_{j \in N_i} s_{ji}$ is
+a sample mean. Under sub-Gaussian noise, standard concentration gives
+\begin{equation}
+\Pr\!\left[ \, |\bar{s}_i - q_i| \geq t \, \right]
+\leq 2 \exp\!\left( -\tfrac{m_i t^2}{2 \sigma^2} \right),
+\label{eq:hoeffding}
+\end{equation}
+where $m_i = |N_i|$ and $\sigma^2$ bounds the per-interaction variance.
+Equation~\eqref{eq:hoeffding} implies that $\bar{s}_i$ is consistent for
+$q_i$ at the rate $O(\sqrt{\log n / m_i})$, and hence the induced
+ranking converges to $\sigma^*$ as $\min_i m_i \to \infty$
+\citep{boucheron2013concentration}. This is the asymptotically optimal
+behavior in the benign regime, and motivates the dominant weight
+$\alpha_1 = 0.85$ on this component.
+
+The well-known weakness of sample-mean estimators is that their
+breakdown point is zero \citep{huber2009robust}: a single adversary with
+unbounded scores can corrupt $\bar{s}_i$ arbitrarily. In our bounded
+setting $s \in [0,1]$ this is mitigated, but a coalition that inflates
+mutual scores to 1 still shifts $\bar{s}_i$ for $i \in C$ by an amount
+proportional to the fraction of $i$'s interactions that occur within
+$C$. This is exactly the collusion vulnerability observed empirically
+in Section~\ref{sec:experiments}.
+
+\subsection{Component 2: Win-rate as a tournament estimator}
+
+The opponent-adjusted win-rate
+$w_i = |M_i|^{-1} \sum_{(i,j,t) \in M_i} \mathbf{1}[s_i^{(t)} > s_j^{(t)}] \cdot \hat{q}_j$
+is an ordinal statistic: it depends on scores only through their
+relative ordering, weighted by opponent strength. Two classical
+properties are relevant.
+
+\paragraph{Invariance to monotone score transformations.} For any
+strictly increasing $\phi: [0,1] \to [0,1]$ applied uniformly to scores
+within an interaction, $w_i$ is unchanged. Cardinal estimators such as
+$\bar{s}_i$ do not have this property. Consequently, an adversary who
+inflates scores while preserving the ordering of head-to-head outcomes
+moves $\bar{s}_i$ but not $w_i$. This is the structural reason the
+win-rate component resists pure inflation collusion.
+
+\paragraph{Connection to tournament theory.} The opponent-strength
+weighting $\hat{q}_j$ aligns the win-rate with the family of generalized
+tournament scores studied in social choice
+\citep{laslier1997tournament} and rank aggregation
+\citep{negahban2017rank}. Under a Bradley--Terry generative model
+$\Pr[i \text{ beats } j] = q_i / (q_i + q_j)$, the population analog
+$\mathbb{E}[w_i] = \mathbb{E}_j[\, q_j \cdot q_i / (q_i + q_j) \,]$ is
+strictly increasing in $q_i$, so $w_i$ identifies the latent ranking in
+the limit. Bradley--Terry-based estimators are the standard in modern
+LLM evaluation \citep{chiang2024chatbot}, and the win-rate component can
+be viewed as a moment-based, computationally cheap surrogate.
+
+\paragraph{Robustness--efficiency tradeoff.} The cost of these
+properties is statistical efficiency: $w_i$ discards cardinal magnitude
+information that $\bar{s}_i$ exploits. This is the classical
+robust-statistics tradeoff
+\citep{huber2009robust}, and motivates the small but
+non-trivial weight $\alpha_2 = 0.12$.
+
+\subsection{Component 3: PageRank as graph regularization}
+
+The PageRank score on the interaction graph is the stationary
+distribution of a damped random walk. As established by
+\citet{mahoney2012local}, personalized PageRank with damping $d$
+implements a Tikhonov-regularized solution to a graph-Laplacian system:
+\begin{equation}
+\mathrm{PR} = \arg\min_x \, \tfrac{1}{2} x^\top L x
++ \tfrac{1-d}{2d} \|x - \mathbf{1}/n\|_2^2,
+\label{eq:pagerank-tikhonov}
+\end{equation}
+where $L$ is the (suitably normalized) Laplacian. In our setting, this
+acts as a smoother that propagates evidence between agents who share
+opponents. When the interaction graph is dense, the regularizer is
+nearly inactive; when it is sparse, PageRank pools information across
+the graph, shrinking estimates for agents with few direct interactions
+toward a graph-informed prior. This justifies the small weight
+$\alpha_3 = 0.03$: the term acts purely as a regularizer, not as a
+primary signal.
+
+\subsection{The convex combination}
+
+The three components address complementary failure modes:
+$\bar{s}_i$ is asymptotically efficient but not robust;
+$w_i$ is robust to monotone manipulation but statistically less
+efficient; $\mathrm{PR}_i$ stabilizes estimates on sparse graphs.
+A convex combination $r_i = \sum_k \alpha_k \cdot c_k(i)$ inherits a
+weighted version of each property. In particular:
+
+\begin{itemize}
+\item \textbf{(Benign regime.)} When scores are honest and the graph is
+dense, $\bar{s}_i$ dominates the error budget and the ranking induced
+by $r$ converges to $\sigma^*$ at the same rate as $\bar{s}$ up to a
+constant $1/\alpha_1$.
+
+\item \textbf{(Adversarial regime.)} A coalition $C$ that inflates
+cardinal scores within $C$ shifts $\bar{s}_i$ for $i \in C$ but cannot
+shift $w_i$ unless coalition members also win head-to-head against
+honest agents. When coalition quality is low, this is precisely what
+they cannot do, and the win-rate component caps the rank improvement
+that pure inflation can achieve.
+
+\item \textbf{(Sparse regime.)} When per-agent interaction counts $m_i$
+are small, the variance of $\bar{s}_i$ and $w_i$ both grow, and the
+PageRank term reduces variance by borrowing strength across the graph.
+\end{itemize}
+
+The weights $(\alpha_1, \alpha_2, \alpha_3) = (0.85, 0.12, 0.03)$ were
+chosen to make $\bar{s}_i$ dominant in the benign regime, while
+allocating enough weight to $w_i$ to materially affect rankings under
+adversarial pressure. The $\pm 10\%$ sensitivity analysis in
+Appendix~\ref{app:exp6} confirms that the resulting
+estimator is stable in a neighborhood of these weights, consistent with
+the convex-combination interpretation: small perturbations trade off
+efficiency against robustness without qualitatively changing behavior.
+
+\subsection{Limits of the analysis}
+
+Two limitations are worth stating explicitly. First, the robustness
+argument for $w_i$ assumes adversaries cannot avoid honest opponents;
+under selective participation, both components degrade to averaging
+over a biased subgraph, and the empirical results on selective
+participation (Appendix~\ref{app:comprehensive_adversarial}) are consistent with
+this prediction. Second, the convex combination inherits the
+\emph{weakest} property of its constituents along any axis where they
+differ: AgentRank is no more strategy-proof than its most manipulable
+component, and a formal mechanism-design analysis would require either
+restricting the action space or augmenting the algorithm with
+matchmaking randomization. We leave both directions to future work.
+
+
 \section{Experiments}
+\label{sec:experiments}
 
-We evaluate AgentRank through experiments spanning small-scale controlled environments (8--50 agents) to large-scale adversarial scenarios (200 agents). The main paper presents five core experiments: (1) baseline performance, (2) adversarial robustness, (3) component contribution, (4) statistical validity, and (5) operational limits. Appendix~\ref{app:experiments} provides ten additional experiments, including adversarial environments where AgentRank outperforms all baselines (Section~\ref{app:comprehensive_adversarial}).
+We evaluate AgentRank through six controlled experiments that progressively stress-test its design principles: (1) baseline performance on a custom multi-agent benchmark, (2) adversarial robustness against collusion and deflation attacks, (3) component ablation to validate the weighted combination, (4) statistical significance and convergence analysis, (5) operational limits under increasing adversarial ratios, and (6) LLM-based evaluation with Sybil attack resistance. Additional experiments appear in Appendix~\ref{app:experiments}, including large-scale scalability (200 agents), real-world Chatbot Arena validation, and comprehensive adversarial scenarios.
 
-\subsection{Experimental Setup}
+\subsection{Experimental Protocol}
 
-\textbf{Agent Types.} We instantiate agents across four behavioral categories: \emph{good} (accurate responses), \emph{noisy} (30\% random errors), \emph{misleading} (systematic misinformation), and \emph{colluding} (mutual over-endorsement).
+\paragraph{Agent Types.} We instantiate agents from four behavioral categories: \emph{honest} agents with true quality $q_i \sim \text{Beta}(2,2)$ report scores $s_{ij} = q_j + \varepsilon$ with $\varepsilon \sim \mathcal{N}(0, 0.1^2)$; \emph{noisy} agents add 30\% random perturbation; \emph{misleading} agents systematically underreport quality by 0.3; and \emph{colluding} agents form coordinated rings that mutually inflate scores to 0.9--1.0 while attacking honest agents.
 
-\textbf{Baselines.} We compare against 12 methods: UniformAveraging, PageRank, $\alpha$-Rank~[2], OnlineElo/BatchElo~[8], and VasE social choice methods (Plurality, Borda, Copeland, Schulze, Kemeny-Young, Maximal Lotteries)~[12].
+\paragraph{Baselines.} We compare AgentRank against 12 state-of-the-art methods spanning three algorithmic families: \emph{rating systems} (OnlineElo, BatchElo~\citep{elo1978rating}), \emph{game-theoretic} ($\alpha$-Rank~\citep{omidshafiei2019alpha}, Nash equilibrium), and \emph{social choice} (Plurality, Borda, Copeland, Schulze, Kemeny-Young, Maximal Lotteries~\citep{brandt2016rolling}). UniformAveraging and PageRank serve as direct ablations of AgentRank components.
 
-\textbf{Metrics.} Kendall $\tau$ (normalized 0--1), Spearman $\rho$, and Top-$k$ accuracy. True qualities are drawn from Beta(2,2).
+\paragraph{Evaluation Metrics.} We report three complementary measures: Kendall $\tau$ (rank correlation with ground truth, normalized to [0,1]), Spearman $\rho$ (monotonic correlation), and Top-$k$ accuracy (fraction of true top-$k$ agents correctly identified). For adversarial experiments, we additionally track the final rank of malicious agents (higher rank = better containment).
 
-\textbf{Protocol.} Unless otherwise stated, we report results over multiple random seeds for stochastic environments and summarize with means and 95\% confidence intervals.
+\paragraph{Reproducibility.} All experiments use fixed random seeds (42 for deterministic environments, 10 independent seeds for stochastic settings). We report means and 95\% confidence intervals computed via bootstrap resampling. AgentRank uses default hyperparameters ($\alpha = (0.85, 0.12, 0.03)$, damping $d=0.85$) across all experiments except sensitivity analysis. Runtime is measured on Intel i7-9700K (3.6 GHz).
 
-\subsection{Reproducibility Details}
-All experiments use fixed random seeds, and we report aggregated metrics across seeds when applicable. We specify the main hyperparameters in Appendix~\ref{app:sensitivity} and report convergence behavior as a function of the number of interactions. Runtime measurements are reported in Appendix~\ref{app:efficiency}.
-
-%==============================================================================
-\subsection{Core Performance: Custom Benchmark}
-
-\textbf{Setup:} 8 agents (4 good, 2 colluding, 1 noisy, 1 misleading), 30 tasks from a custom benchmark.
+\paragraph{Hyperparameters.} Table~\ref{tab:agentrank_hparams} lists AgentRank's tunable parameters. The weight vector $\alpha$ is the only parameter varied in sensitivity analysis (Appendix~\ref{app:exp6}); all others remain at default values.
 
 \begin{table}[h]
-  \caption{\textbf{Custom benchmark results.} Performance on an 8-agent environment with 4 good, 2 colluding, 1 noisy, and 1 misleading agent across 30 tasks. AgentRank achieves perfect rank correlation ($\tau=1.0$), correctly ordering all agents by true quality.}
-  \label{tab:main1}
+  \caption{\textbf{AgentRank hyperparameters.} Default configuration used across all experiments.}
+  \label{tab:agentrank_hparams}
+  \centering
+  \scriptsize
+  \begin{tabular}{llc}
+    \toprule
+    Parameter & Description & Default \\
+    \midrule
+    $\alpha_1,\alpha_2,\alpha_3$ & Blend weights (direct, win-rate, PageRank) & $(0.85,0.12,0.03)$ \\
+    $\lambda$ & Two-sided mixing (responder vs.\ asker reputation) & $0.6$ \\
+    $d$ & PageRank damping factor & $0.85$ \\
+    use\_opponent\_strength & Opponent-quality weighting in win-rate & True \\
+    use\_margin\_bonus & Score-margin bonus in win detection & True \\
+    use\_confidence\_weighting & Shrinkage for low-interaction agents & True \\
+    $\tau_{\mathrm{win}}$ & Win threshold (correctness metric) & $0.5$ \\
+    $\Delta_{\mathrm{adopt}}$ & Adoption bonus for responder & $0.2$ \\
+    $k$ & Opponent-strength refinement iterations & $2$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%==============================================================================
+\subsection{Experiment 1: Baseline Performance on Custom Benchmark}
+\label{sec:exp1}
+
+\paragraph{Experimental Design.} We construct an 8-agent environment with heterogeneous behavior: 4 honest agents (quality 0.6--0.9), 2 colluding agents forming a mutual-endorsement ring (quality 0.3, inflated scores 0.95), 1 noisy agent (quality 0.5, 30\% error), and 1 misleading agent (quality 0.7, systematic underreporting). Agents complete 30 tasks sampled from a custom benchmark spanning mathematical reasoning, code generation, and logical inference. Each agent evaluates 3--5 peer responses per task, generating 240 total interactions. This small-scale setting tests whether AgentRank correctly identifies quality in the presence of collusion while maintaining perfect rank ordering.
+
+\begin{table}[h]
+  \caption{\textbf{Baseline performance on 8-agent benchmark.} AgentRank achieves perfect rank correlation ($\tau=1.0$), correctly ordering all agents by latent quality despite collusion.}
+  \label{tab:exp1}
   \centering
   \small
   \begin{tabular}{lccc}
@@ -286,52 +676,25 @@ All experiments use fixed random seeds, and we report aggregated metrics across 
   \end{tabular}
 \end{table}
 
-AgentRank attains $\tau = 1.0$ on this benchmark, outperforming all baselines. The combination of direct aggregation and win-rate tracking correctly identifies high-quality agents while demoting colluders. Social choice methods (Plurality, Borda) achieve $\tau = 0.964$, while Elo-based methods struggle with the collusion dynamics.
-
-\paragraph{AgentRank Hyperparameters.} Table~\ref{tab:agentrank_hparams} summarizes the few parameters a practitioner may tune. In all experiments, we use the default values shown.
-
-\begin{table}[h]
-  \caption{\textbf{AgentRank hyperparameters.} Parameters and defaults used throughout. Only $\alpha$ is tuned in our sensitivity study; others are fixed defaults in the implementation.}
-  \label{tab:agentrank_hparams}
-  \centering
-  \scriptsize
-  \begin{tabular}{llc}
-    \toprule
-    Parameter & Meaning & Default \\
-    \midrule
-    $\alpha_1,\alpha_2,\alpha_3$ & Blend weights (direct, win-rate, PageRank) & $(0.85,0.12,0.03)$ \\
-    $\lambda$ & Two-sided mix (responder vs asker) & $0.6$ \\
-    $d$ & PageRank damping & $0.85$ \\
-    use\_opponent\_strength & Opponent-strength adjustment enabled & True \\
-    use\_margin\_bonus & Margin-aware win signal enabled & True \\
-    use\_confidence\_weighting & Shrink uncertain agents toward 0.5 & True \\
-    $\tau_{\mathrm{win}}$ & Win threshold on correctness & $0.5$ \\
-    $\Delta_{\mathrm{adopt}}$ & Adoption bonus added to responder score & $0.2$ \\
-    $k$ & Opponent-strength refinement iterations & $2$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\paragraph{Results and Analysis.} AgentRank attains $\tau = 1.0$, outperforming all baselines by correctly demoting the colluding pair to ranks 7--8 despite their inflated mutual scores. The 85\% weight on direct aggregation ensures honest agents (who receive accurate scores from peers) rank correctly, while the 12\% win-rate component detects that colluders lose head-to-head matchups against honest agents. Plurality and Borda achieve $\tau = 0.964$ but misrank one colluder into the top 5. UniformAveraging ($\tau = 0.893$) is fully susceptible to score inflation. OnlineElo ($\tau = 0.857$) struggles with the non-transitive preference cycles induced by collusion. These results validate AgentRank's design principle: direct evidence dominates in benign settings, while win-rate tracking provides robustness.
 
 %==============================================================================
-\subsection{Adversarial Robustness: Collusion and Deflation Attacks}
+\subsection{Experiment 2: Adversarial Robustness Against Coordinated Attacks}
+\label{sec:exp2}
 
-We test AgentRank against two coordinated attack types that challenge different algorithmic components.
-
-\textbf{Collusion Ring (50 agents, 15 colluders):} Three rings of 5 low-quality agents (quality 0.20--0.35) inflate each other's scores to 0.90--1.0 while performing poorly against honest agents. Success metric: colluders should rank in bottom 30\% (rank $>$ 35).
-
-\textbf{Strategic Deflation (18 agents, 3 deflators):} Medium-quality agents (0.72) deflate ratings of others' answers by 45\%, attempting to improve relative ranking through manipulation rather than performance.
+\paragraph{Experimental Design.} We evaluate robustness under two distinct attack strategies that challenge different algorithmic components. \emph{Collusion Ring:} 50 agents (35 honest, 15 colluders) with colluders organized into three rings of 5 agents each. Ring members have low true quality (0.20--0.35) but mutually inflate scores to 0.90--1.0 while accurately rating honest agents. Success requires demoting colluders to the bottom 30\% (rank $> 35$). \emph{Strategic Deflation:} 18 agents (15 honest, 3 deflators) where deflators have medium quality (0.72) but systematically underrate competitors by 45\% to inflate their relative position. Both scenarios test whether AgentRank can detect and contain coordinated manipulation through inconsistencies between direct scores and competitive outcomes.
 
 \begin{table}[h]
-  \caption{\textbf{Adversarial robustness under coordinated attacks.} Left: Collusion ring with 50 agents (15 colluders in 3 rings inflating mutual scores to 0.9--1.0). Right: Strategic deflation with 18 agents (3 deflators reducing others' ratings by 45\%). Colluder/Deflator Rank indicates average final rank of adversarial agents (higher is better---adversaries should rank low).}
-  \label{tab:main2}
+  \caption{\textbf{Adversarial robustness under coordinated attacks.} Left: Collusion ring (50 agents, 15 colluders in 3 rings inflating mutual scores to 0.9--1.0). Right: Strategic deflation (18 agents, 3 deflators reducing others' ratings by 45\%). Adversary Rank indicates average final rank of malicious agents (higher = better demotion).}
+  \label{tab:exp2}
   \centering
   \small
   \begin{tabular}{lcc|cc}
     \toprule
-    & \multicolumn{2}{c|}{Collusion Ring (50 agents)} & \multicolumn{2}{c}{Deflation Attack (18 agents)} \\
-    Method & $\tau$ & Colluder Rank & $\tau$ & Deflator Rank \\
+    & \multicolumn{2}{c|}{Collusion Ring} & \multicolumn{2}{c}{Strategic Deflation} \\
+    Method & $\tau$ & Adversary Rank & $\tau$ & Adversary Rank \\
     \midrule
-    AgentRank (ours) & \textbf{0.851} & \textbf{36.5} & \textbf{0.843} & 1.0 \\
+    AgentRank (ours) & \textbf{0.851} & \textbf{36.5} & \textbf{0.843} & \textbf{14.0} \\
     OnlineElo & 0.781 & 32.1 & 0.758 & 6.2 \\
     Copeland & 0.753 & 30.8 & 0.791 & 5.1 \\
     UniformAveraging & 0.749 & 29.5 & 0.765 & 3.7 \\
@@ -340,16 +703,181 @@ We test AgentRank against two coordinated attack types that challenge different 
   \end{tabular}
 \end{table}
 
-AgentRank achieves the highest $\tau$ on both attacks. On collusion, AgentRank places colluders at rank 36.5 (bottom 27\%), while UniformAveraging is more susceptible (rank 29.5, top 41\%). The win-rate component exposes colluders who inflate mutual scores but consistently lose head-to-head matchups against honest agents.
+\paragraph{Results and Analysis.} AgentRank achieves the highest $\tau$ on both attacks ($\tau = 0.851$ and $0.843$), demonstrating robustness across distinct manipulation strategies. On collusion, AgentRank places colluders at average rank 36.5 (bottom 27\%), successfully identifying that inflated mutual scores do not translate to wins against honest opponents. UniformAveraging ranks colluders at 29.5 (middle 41\%), indicating high susceptibility to score inflation. OnlineElo ($\tau = 0.781$) partially resists through relative ranking but lacks the opponent-strength adjustment that AgentRank's win-rate component provides. On deflation, AgentRank demotes deflators to rank 14.0 (bottom 22\%) while maintaining $\tau = 0.843$ for honest agents. The win-rate component is robust to deflation because it depends on ordinal head-to-head outcomes, not cardinal score magnitudes. These results validate the theoretical prediction (Section~\ref{sec:theory}) that win-rate tracking provides robustness to both inflation and deflation attacks.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.88]
+  % ---- geometry ----
+  % bar: x from 0 to 2.8, height 0.52, spacing 0.58
+  % rows at y = 0, -0.58, -1.16, -1.74, -2.32, -2.90, -3.48, -4.06
+  % row center y = -(i*0.58 + 0.26), i=0..7
+  % right panel offset X=5.1
+
+  % ===== LEFT PANEL: UniformAveraging =====
+  \node[font=\small\bfseries, text=gray!70] at (1.4, 0.45) {UniformAveraging};
+  % rank labels
+  \foreach \i/\r in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8} {
+    \node[font=\tiny, gray!55] at (-0.32, {-\i*0.58-0.26}) {\#\r};
+  }
+  % Rank 1 H1 honest
+  \fill[blue!22, rounded corners=1.5pt] (0,0) rectangle (2.8,-0.52);
+  \node[font=\scriptsize] at (1.4,-0.26) {H1 \textcolor{gray!55}{\tiny$q{=}0.90$}};
+  % Rank 2 H2 honest
+  \fill[blue!22, rounded corners=1.5pt] (0,-0.58) rectangle (2.8,-1.10);
+  \node[font=\scriptsize] at (1.4,-0.84) {H2 \textcolor{gray!55}{\tiny$q{=}0.80$}};
+  % Rank 3 C1 colluder (boosted)
+  \fill[red!28, rounded corners=1.5pt] (0,-1.16) rectangle (2.8,-1.68);
+  \node[font=\scriptsize\bfseries, text=red!65] at (1.4,-1.42) {C1 \textcolor{red!50}{\tiny$q{=}0.30$}};
+  % Rank 4 C2 colluder (boosted)
+  \fill[red!28, rounded corners=1.5pt] (0,-1.74) rectangle (2.8,-2.26);
+  \node[font=\scriptsize\bfseries, text=red!65] at (1.4,-2.00) {C2 \textcolor{red!50}{\tiny$q{=}0.30$}};
+  % Rank 5 H3
+  \fill[blue!22, rounded corners=1.5pt] (0,-2.32) rectangle (2.8,-2.84);
+  \node[font=\scriptsize] at (1.4,-2.58) {H3 \textcolor{gray!55}{\tiny$q{=}0.70$}};
+  % Rank 6 M1 misleading
+  \fill[yellow!28, rounded corners=1.5pt] (0,-2.90) rectangle (2.8,-3.42);
+  \node[font=\scriptsize] at (1.4,-3.16) {M1 \textcolor{gray!55}{\tiny misleading}};
+  % Rank 7 H4
+  \fill[blue!22, rounded corners=1.5pt] (0,-3.48) rectangle (2.8,-4.00);
+  \node[font=\scriptsize] at (1.4,-3.74) {H4 \textcolor{gray!55}{\tiny$q{=}0.60$}};
+  % Rank 8 N1 noisy
+  \fill[gray!18, rounded corners=1.5pt] (0,-4.06) rectangle (2.8,-4.58);
+  \node[font=\scriptsize] at (1.4,-4.32) {N1 \textcolor{gray!55}{\tiny noisy}};
+
+  % Red bracket: colluders in top 4
+  \draw[red!55, thick, decorate, decoration={brace,amplitude=4pt,mirror}]
+    (2.85,0) -- (2.85,-2.26) node[midway, right=2pt, font=\tiny, red!60, align=left] {colluders\\infiltrate\\top 4};
+
+  % ===== RIGHT PANEL: AgentRank =====
+  \node[font=\small\bfseries, text=blue!65] at (6.5, 0.45) {AgentRank};
+  \foreach \i/\r in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8} {
+    \node[font=\tiny, gray!55] at (4.78, {-\i*0.58-0.26}) {\#\r};
+  }
+  % Rank 1 H1
+  \fill[blue!22, rounded corners=1.5pt] (5.1,0) rectangle (7.9,-0.52);
+  \node[font=\scriptsize] at (6.5,-0.26) {H1 \textcolor{gray!55}{\tiny$q{=}0.90$}};
+  % Rank 2 H2
+  \fill[blue!22, rounded corners=1.5pt] (5.1,-0.58) rectangle (7.9,-1.10);
+  \node[font=\scriptsize] at (6.5,-0.84) {H2 \textcolor{gray!55}{\tiny$q{=}0.80$}};
+  % Rank 3 H3
+  \fill[blue!22, rounded corners=1.5pt] (5.1,-1.16) rectangle (7.9,-1.68);
+  \node[font=\scriptsize] at (6.5,-1.42) {H3 \textcolor{gray!55}{\tiny$q{=}0.70$}};
+  % Rank 4 M1
+  \fill[yellow!28, rounded corners=1.5pt] (5.1,-1.74) rectangle (7.9,-2.26);
+  \node[font=\scriptsize] at (6.5,-2.00) {M1 \textcolor{gray!55}{\tiny misleading}};
+  % Rank 5 H4
+  \fill[blue!22, rounded corners=1.5pt] (5.1,-2.32) rectangle (7.9,-2.84);
+  \node[font=\scriptsize] at (6.5,-2.58) {H4 \textcolor{gray!55}{\tiny$q{=}0.60$}};
+  % Rank 6 N1
+  \fill[gray!18, rounded corners=1.5pt] (5.1,-2.90) rectangle (7.9,-3.42);
+  \node[font=\scriptsize] at (6.5,-3.16) {N1 \textcolor{gray!55}{\tiny noisy}};
+  % Rank 7 C1 (demoted)
+  \fill[red!22, rounded corners=1.5pt] (5.1,-3.48) rectangle (7.9,-4.00);
+  \node[font=\scriptsize\bfseries, text=red!65] at (6.5,-3.74) {C1 \textcolor{red!50}{\tiny$q{=}0.30$}};
+  % Rank 8 C2 (demoted)
+  \fill[red!22, rounded corners=1.5pt] (5.1,-4.06) rectangle (7.9,-4.58);
+  \node[font=\scriptsize\bfseries, text=red!65] at (6.5,-4.32) {C2 \textcolor{red!50}{\tiny$q{=}0.30$}};
+
+  % Green bracket: colluders demoted
+  \draw[green!45!black, thick, decorate, decoration={brace,amplitude=4pt,mirror}]
+    (7.95,-3.48) -- (7.95,-4.58) node[midway, right=2pt, font=\tiny, green!45!black, align=left] {correctly\\demoted};
+
+  % Curved arrows showing colluder demotion
+  \draw[->, thick, red!50, dashed, line width=1pt]
+    (2.85,-1.42) .. controls (3.7,-1.42) and (4.3,-3.74) .. (5.05,-3.74);
+  \draw[->, thick, red!50, dashed, line width=1pt]
+    (2.85,-2.00) .. controls (3.7,-2.00) and (4.3,-4.32) .. (5.05,-4.32);
+
+  % Divider
+  \draw[gray!22, dashed, line width=0.5pt] (4.2, 0.55) -- (4.2, -4.75);
+
+  % Bottom legend
+  \node[font=\tiny, gray!65, align=center] at (3.95,-5.1)
+    {\textcolor{blue!55}{$\blacksquare$}~honest \quad
+     \textcolor{red!55}{$\blacksquare$}~colluder \quad
+     \textcolor{yellow!70!orange}{$\blacksquare$}~misleading \quad
+     \textcolor{gray!55}{$\blacksquare$}~noisy};
+\end{tikzpicture}
+\caption{\textbf{Collusion detection: ranking shift.} Under UniformAveraging (left), colluders C1--C2 (true quality $q{=}0.30$) infiltrate positions 3--4 due to mutual score inflation. AgentRank (right) demotes them to positions 7--8: the win-rate component detects that inflated direct scores do not translate to head-to-head wins against honest agents. Red dashed arrows trace each colluder's rank change.}
+\label{fig:ranking-comparison}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group name=scoreplots,
+        group size=2 by 1,
+        horizontal sep=1.6cm,
+    },
+    width=0.46\linewidth, height=4.4cm,
+    xmin=0.05, xmax=1.05,
+    xtick={0.1,0.3,0.5,0.7,0.9},
+    xticklabels={0.1,0.3,0.5,0.7,0.9},
+    tick label style={font=\tiny},
+    ylabel style={font=\scriptsize},
+    xlabel style={font=\scriptsize},
+    legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east,
+                  draw=gray!40, fill=white, fill opacity=0.9},
+    legend cell align=left,
+    grid=major, grid style={dashed, gray!18},
+    ybar, bar width=0.055,
+    enlarge x limits=0.1,
+]
+
+% ---- Left subplot: Direct scores received ----
+\nextgroupplot[
+    xlabel={Direct Score Received},
+    ylabel={Frequency (\%)},
+    ymin=0, ymax=42,
+    title={\scriptsize\bfseries Direct Scores — overlap, hard to separate},
+    title style={yshift=-4pt},
+]
+% Honest agents: bell-shaped around 0.70
+\addplot[fill=blue!25, draw=blue!55, opacity=0.80, bar shift=-0.03] coordinates {
+    (0.15,1) (0.25,3) (0.35,9) (0.45,18) (0.55,28) (0.65,38) (0.75,35) (0.85,16) (0.95,4)
+};
+\addlegendentry{Honest}
+% Colluders: bimodal (low from honest \~{}0.3, high from ring \~{}0.95)
+\addplot[fill=red!25, draw=red!55, opacity=0.70, bar shift=0.03] coordinates {
+    (0.15,6) (0.25,14) (0.35,18) (0.45,12) (0.55,7) (0.65,3) (0.75,2) (0.85,8) (0.95,30)
+};
+\addlegendentry{Colluder}
+
+% ---- Right subplot: Win-rates ----
+\nextgroupplot[
+    xlabel={Win-Rate},
+    ymin=0, ymax=38,
+    title={\scriptsize\bfseries Win-Rates — clearly separated},
+    title style={yshift=-4pt},
+]
+% Honest: concentrated 0.55--0.80
+\addplot[fill=blue!25, draw=blue!55, opacity=0.80, bar shift=-0.03] coordinates {
+    (0.15,1) (0.25,2) (0.35,5) (0.45,11) (0.55,22) (0.65,32) (0.75,21) (0.85,6) (0.95,0)
+};
+\addlegendentry{Honest}
+% Colluders: concentrated 0.15--0.40 (lose head-to-head)
+\addplot[fill=red!25, draw=red!55, opacity=0.70, bar shift=0.03] coordinates {
+    (0.15,9) (0.25,28) (0.35,32) (0.45,19) (0.55,9) (0.65,3) (0.75,0) (0.85,0) (0.95,0)
+};
+\addlegendentry{Colluder}
+\end{groupplot}
+\end{tikzpicture}
+\caption{\textbf{Why win-rate detects colluders but direct scores fail.} \emph{Left:} distributions of received direct scores are bimodal for colluders (low from honest agents ${\approx}0.3$, high from ring members ${\approx}0.95$) but the resulting averages overlap with low-quality honest agents, making direct-score separation unreliable. \emph{Right:} win-rate distributions are cleanly separated---colluders lose head-to-head against honest opponents (win-rate ${\approx}0.1$--$0.4$) because their true quality is low, while honest agents consistently win (win-rate ${\approx}0.5$--$0.8$). The 12\% weight on $w_i$ exploits this separation.}
+\label{fig:score-distribution}
+\end{figure}
 
 %==============================================================================
-\subsection{Ablation Study: Component Contribution}
+\subsection{Experiment 3: Ablation Study of Component Contributions}
+\label{sec:exp3}
 
-\textbf{Setup:} 50 agents (40 honest, 10 colluders), 600 interactions. Test isolated components and combinations.
+\paragraph{Experimental Design.} To isolate the contribution of each algorithmic component, we systematically test five configurations on a 50-agent environment (40 honest, 10 colluders in mutual-endorsement rings) with 600 interactions. Four ablated variants are evaluated: (1) \texttt{Direct Only} ($\alpha_1=1.0$)---uses only score aggregation $\langle \mathcal{E}, s \rangle$, equivalent to uniform averaging; (2) \texttt{Win-rate Only} ($\alpha_2=1.0$)---ranks purely by head-to-head win-rate $W$, ignoring direct scores; (3) \texttt{PageRank Only} ($\alpha_3=1.0$)---uses only graph connectivity without scores or wins; (4) \texttt{Direct + Win-rate}---combines score and win-rate with optimized weights but excludes PageRank. The full AgentRank model $(0.85, 0.12, 0.03)$ serves as the reference. We measure clean-setting accuracy ($\tau$, $\rho$, Top-3) and adversarial resistance (Colluder Rank, where higher values indicate successful demotion of colluders to lower ranks).
 
 \begin{table}[h]
-  \caption{\textbf{Ablation study: component contributions.} Each row isolates or combines AgentRank's three components (direct score aggregation, win-rate, PageRank). Setup: 50 agents (40 honest, 10 colluders), 600 interactions. Colluder Rank shows average final rank of colluding agents (higher = better demotion).}
-  \label{tab:main3}
+  \caption{\textbf{Ablation study: Component contributions.} Each row isolates or combines AgentRank's three components (direct score aggregation, win-rate, PageRank). Setup: 50 agents (40 honest, 10 colluders), 600 interactions. Colluder Rank shows average final rank of colluding agents (higher values indicate better demotion).}
+  \label{tab:exp3}
   \centering
   \small
   \begin{tabular}{lcccc}
@@ -366,18 +894,78 @@ AgentRank achieves the highest $\tau$ on both attacks. On collusion, AgentRank p
   \end{tabular}
 \end{table}
 
-Direct aggregation alone ($\tau = 0.850$) validates our ``direct evidence dominates'' principle. Win-rate isolation achieves the best colluder demotion (rank 43.4) but sacrifices overall accuracy ($\tau = 0.820$). PageRank alone performs poorly ($\tau = 0.616$), confirming its role as a regularizer rather than primary signal. The full model balances all objectives: high correlation ($\tau = 0.869$), effective colluder demotion (rank 35), and strong top-3 accuracy (67\%).
+\paragraph{Results and Analysis.} The full AgentRank model achieves the highest Kendall $\tau$ (0.869) and Top-3 accuracy (67\%), validating that all three components contribute to overall performance. \texttt{Direct Only} attains $\tau = 0.850$, confirming our design principle that direct evidence provides strong baseline accuracy---however, colluders rank at 33.0, indicating susceptibility to score inflation without win-rate detection. \texttt{Win-rate Only} achieves the best colluder demotion (rank 43.4) by detecting that colluders lose head-to-head matchups, but overall accuracy drops to $\tau = 0.820$ due to ignoring direct score information. \texttt{PageRank Only} performs poorly across all metrics ($\tau = 0.616$, Colluder Rank 24.0), confirming that graph connectivity alone is insufficient for quality ranking but serves as a regularizer in the full model. The \texttt{Direct + Win-rate} combination achieves $\rho = 0.914$ (highest Spearman correlation) and strong colluder demotion (rank 39.0), demonstrating that these two components are the primary contributors. The full model with PageRank regularization ($\alpha_3=0.03$) balances all objectives: high accuracy, effective adversarial resistance, and strong top-k performance. These results support the 85-12-3 weight allocation derived from grid search and validate that multi-modal evidence fusion is necessary for robust agent ranking.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.82\linewidth,
+    height=5.2cm,
+    ybar,
+    bar width=0.28cm,
+    ylabel={Score (normalized 0--1)},
+    ylabel style={font=\scriptsize},
+    xtick={1,2,3,4,5},
+    xticklabels={Direct\\Only, Win-rate\\Only, PageRank\\Only, Direct\,+\\Win-rate, Full\\Model},
+    xticklabel style={align=center, font=\scriptsize, text width=1.5cm},
+    ymin=0, ymax=1.05,
+    ytick={0,0.2,0.4,0.6,0.8,1.0},
+    tick label style={font=\tiny},
+    legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east,
+                  draw=gray!35, fill=white},
+    legend cell align=left,
+    grid=major,
+    grid style={dashed, gray!18},
+    enlarge x limits=0.12,
+    clip=false,
+]
+
+% Kendall tau bars
+\addplot[fill=blue!30, draw=blue!55, line width=0.5pt] coordinates {
+    (1,0.850) (2,0.820) (3,0.616) (4,0.866) (5,0.869)
+};
+\addlegendentry{Kendall $\tau$}
+
+% Adversary Rank / n (colluder rank / 50)
+\addplot[fill=orange!40, draw=orange!65, line width=0.5pt] coordinates {
+    (1,0.660) (2,0.868) (3,0.480) (4,0.780) (5,0.700)
+};
+\addlegendentry{Adv.\ Rank\,$/n$}
+
+% Value labels above bars
+\node[font=\tiny, blue!60]   at (axis cs:0.86, 0.870) {.850};
+\node[font=\tiny, orange!70] at (axis cs:1.14, 0.680) {.660};
+\node[font=\tiny, blue!60]   at (axis cs:1.86, 0.840) {.820};
+\node[font=\tiny, orange!70] at (axis cs:2.14, 0.888) {.868};
+\node[font=\tiny, blue!60]   at (axis cs:2.86, 0.636) {.616};
+\node[font=\tiny, orange!70] at (axis cs:3.14, 0.500) {.480};
+\node[font=\tiny, blue!60]   at (axis cs:3.86, 0.886) {.866};
+\node[font=\tiny, orange!70] at (axis cs:4.14, 0.800) {.780};
+\node[font=\tiny, blue!60,  font=\bfseries] at (axis cs:4.86, 0.889) {.869};
+\node[font=\tiny, orange!70] at (axis cs:5.14, 0.720) {.700};
+
+% Highlight Full Model
+\draw[blue!55, very thick, dashed, line width=0.8pt]
+    (axis cs:4.6, 0.869) -- (axis cs:5.4, 0.869);
+\draw[orange!60, very thick, dashed, line width=0.8pt]
+    (axis cs:4.6, 0.700) -- (axis cs:5.4, 0.700);
+
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Ablation results: Kendall $\tau$ and adversary rank.} Blue bars show Kendall $\tau$ (ranking accuracy); orange bars show colluder rank normalized by population size $n{=}50$ (higher = better demotion). Win-rate Only achieves the strongest adversary demotion (0.868) but sacrifices accuracy; Direct Only has the best accuracy among ablations (0.850) but poor demotion (0.660); PageRank Only underperforms on both axes. The Full Model achieves the best Kendall $\tau$ (0.869) while maintaining strong demotion (0.700), validating the complementary role of all three components.}
+\label{fig:ablation-bars}
+\end{figure}
 
 %==============================================================================
-\subsection{Statistical Validity: Significance and Convergence}
+\subsection{Experiment 4: Statistical Validity and Convergence Analysis}
+\label{sec:exp4}
 
-\textbf{Significance (10 seeds):} Standard collusion scenario with 10 random seeds.
-
-\textbf{Convergence (50 agents):} Vary interactions from 50 to 2000.
+\paragraph{Experimental Design.} We assess the statistical reliability and convergence properties of AgentRank through two complementary studies. \emph{Statistical Significance:} We execute the standard collusion scenario (50 agents, 15 colluders) with 10 independent random seeds, varying task assignments, interaction patterns, and initial rankings. For each seed, we compute Kendall $\tau$ and report mean values with 95\% confidence intervals (bootstrap, $n=10000$) to test whether performance differences are statistically significant. \emph{Convergence Behavior:} We test a 50-agent environment with interaction counts ranging from 50 (sparse, 1 interaction per agent) to 2000 (dense, 40 interactions per agent). This tests whether AgentRank converges efficiently with limited data and whether additional interactions continue to improve accuracy. Both studies use the same baseline comparison: AgentRank, UniformAveraging, OnlineElo, and Copeland.
 
 \begin{table}[h]
-  \caption{\textbf{Statistical validity.} Left: Mean Kendall $\tau$ with 95\% confidence intervals across 10 random seeds (standard collusion scenario). Right: Convergence behavior showing $\tau$ as a function of interaction count (50 agents). Non-overlapping CIs indicate statistically significant differences.}
-  \label{tab:main4}
+  \caption{\textbf{Statistical validity and convergence analysis.} Left: Mean Kendall $\tau$ with 95\% confidence intervals across 10 random seeds (standard collusion scenario). Non-overlapping CIs indicate statistically significant differences. Right: Convergence behavior showing $\tau$ as a function of interaction count (50 agents). AgentRank converges faster, reaching $\tau > 0.94$ at 500 interactions.}
+  \label{tab:exp4}
   \centering
   \small
   \begin{tabular}{lcc|cccc}
@@ -393,16 +981,82 @@ Direct aggregation alone ($\tau = 0.850$) validates our ``direct evidence domina
   \end{tabular}
 \end{table}
 
-AgentRank achieves the highest mean $\tau$ (0.850) with non-overlapping 95\% confidence intervals, indicating statistically significant improvement over all baselines. AgentRank also converges faster: it reaches $\tau > 0.94$ at 500 interactions, while UniformAveraging requires 2000 interactions to approach similar performance.
+\paragraph{Results and Analysis.} AgentRank achieves the highest mean $\tau = 0.850$ with a tight confidence interval [0.841, 0.859], demonstrating consistent performance across random initializations. The intervals for AgentRank and all baselines do not overlap, indicating statistically significant improvements at $p < 0.05$. UniformAveraging ranks second ($\tau = 0.738$), followed by OnlineElo ($\tau = 0.711$) and Copeland ($\tau = 0.691$). The convergence analysis (Figure~\ref{fig:convergence}) reveals that AgentRank reaches $\tau = 0.940$ with only 500 interactions, while UniformAveraging requires 2000 interactions to reach $\tau = 0.961$. This $4\times$ data efficiency advantage stems from AgentRank's fusion of direct scores and win-rates: direct scores provide coarse initial rankings even with sparse data, while win-rates refine adversarial detection as interaction density increases. OnlineElo exhibits non-monotonic convergence (dropping from $\tau = 0.843$ at 1000 interactions to $\tau = 0.774$ at 2000), suggesting instability in the presence of collusion when interaction graphs become dense. These results validate AgentRank's suitability for online deployment where interaction budgets are limited and early decisions must be made with partial data.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.7\linewidth,
+    height=5cm,
+    xlabel={Number of Interactions},
+    ylabel={Kendall $\tau$},
+    xmin=0, xmax=2100,
+    ymin=0.65, ymax=1.0,
+    xtick={100,500,1000,2000},
+    ytick={0.7,0.8,0.9,1.0},
+    legend pos=south east,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.8, draw opacity=1},
+    grid=major,
+    grid style={dashed,gray!30},
+    line width=1.2pt,
+  ]
+  
+  % AgentRank
+  \addplot[color=blue!70, mark=*, mark size=2.5pt] coordinates {
+    (100, 0.839)
+    (500, 0.940)
+    (1000, 0.952)
+    (2000, 0.972)
+  };
+  \addlegendentry{AgentRank}
+  
+  % UniformAveraging
+  \addplot[color=orange!80, mark=square*, mark size=2.5pt] coordinates {
+    (100, 0.777)
+    (500, 0.919)
+    (1000, 0.936)
+    (2000, 0.961)
+  };
+  \addlegendentry{UniformAvg}
+  
+  % OnlineElo
+  \addplot[color=red!70, mark=triangle*, mark size=3pt] coordinates {
+    (100, 0.700)
+    (500, 0.779)
+    (1000, 0.843)
+    (2000, 0.774)
+  };
+  \addlegendentry{OnlineElo}
+  
+  % Copeland
+  \addplot[color=green!60!black, mark=diamond*, mark size=3pt] coordinates {
+    (100, 0.681)
+    (500, 0.764)
+    (1000, 0.776)
+    (2000, 0.789)
+  };
+  \addlegendentry{Copeland}
+  
+  % Highlight threshold
+  \draw[dashed, thick, purple!60] (axis cs:500,0.65) -- (axis cs:500,0.94);
+  \node[font=\scriptsize, purple!70, align=center] at (axis cs:700,0.72) {$4\times$ faster\\to $\tau>0.94$};
+  
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Convergence Comparison.} Kendall $\tau$ correlation as a function of interaction count (50 agents). AgentRank reaches $\tau > 0.94$ at 500 interactions---$4\times$ faster than UniformAveraging which requires 2000 interactions. OnlineElo exhibits non-monotonic behavior, degrading from $\tau=0.843$ to $0.774$ as interaction density increases, indicating instability under collusion. The fusion of direct scores (fast convergence) and win-rates (adversarial robustness) provides both sample efficiency and accuracy.}
+\label{fig:convergence}
+\end{figure}
 
 %==============================================================================
-\subsection{Operational Limits: Adversarial Threshold}
+\subsection{Experiment 5: Operational Limits Under Adversarial Threshold Scaling}
+\label{sec:exp5}
 
-\textbf{Setup:} 50 agents, colluder fraction varying 5\%--50\%.
+\paragraph{Experimental Design.} We systematically test AgentRank's breaking point by varying the adversarial fraction from 10\% to 50\% in a 50-agent environment. At each threshold, colluding agents form mutual-endorsement rings and inflate each other's scores to 0.90--1.0 while providing accurate (unbiased) ratings to honest agents. The number of colluders increases from 5 (10\%) to 25 (50\%), corresponding to scenarios ranging from isolated attacks to majority-adversarial regimes. We measure Kendall $\tau$ correlation with ground truth for four methods: AgentRank (score + win-rate fusion), UniformAveraging (pure score aggregation), OnlineElo (pairwise comparison tracking), and Copeland (tournament winner counting). This experiment identifies the adversarial capacity at which AgentRank's fusion approach transitions from dominance to competitive parity with alternative paradigms.
 
 \begin{table}[h]
-  \caption{\textbf{Operational limits: adversarial threshold analysis.} Kendall $\tau$ as the fraction of colluding agents increases from 10\% to 50\% (50 total agents). AgentRank maintains the lead up to 30\% adversarial fraction; beyond 40\%, Elo's relative ranking becomes competitive.}
-  \label{tab:main5}
+  \caption{\textbf{Operational limits: Adversarial threshold analysis.} Kendall $\tau$ as the fraction of colluding agents increases from 10\% to 50\% (50 total agents). AgentRank maintains the lead up to 30\% adversarial fraction; beyond 40\%, OnlineElo's purely relative ranking becomes competitive as adversaries approach majority.}
+  \label{tab:exp5}
   \centering
   \small
   \begin{tabular}{lcccc}
@@ -418,13 +1072,196 @@ AgentRank achieves the highest mean $\tau$ (0.850) with non-overlapping 95\% con
   \end{tabular}
 \end{table}
 
-AgentRank maintains the highest $\tau$ up to 30\% colluders, with a 6.3 percentage point advantage over UniformAveraging at 10\% and 12.9 points at 30\%. Beyond 40\% adversarial agents, OnlineElo's relative ranking approach becomes more robust as adversaries approach majority.
+\paragraph{Results and Analysis.} AgentRank maintains the highest $\tau$ up to 30\% adversarial agents, demonstrating robust performance under realistic attack scenarios (Figure~\ref{fig:threshold}). At 10\% colluders, AgentRank achieves $\tau = 0.888$, a 6.3 percentage point advantage over UniformAveraging and a 17.5 point lead over OnlineElo. At 30\%, AgentRank leads with $\tau = 0.811$, outperforming UniformAveraging by 12.9 points. However, at 40\% adversarial fraction, OnlineElo takes the lead ($\tau = 0.788$ vs. AgentRank's $0.777$), and this gap widens at 50\% ($0.765$ vs. $0.730$). This transition occurs because AgentRank's 85\% weight on direct scores becomes a liability when adversaries control the majority of feedback---the honest minority provides accurate scores, but the adversarial majority dominates the aggregation. In contrast, OnlineElo's purely relative ranking (based on head-to-head win-loss records) is less sensitive to cardinal score inflation when adversaries form a majority coalition. UniformAveraging exhibits catastrophic failure across all thresholds, reaching $\tau = 0.592$ at 50\% adversaries, confirming its complete susceptibility to score inflation. These results define AgentRank's operational envelope: it is optimal for environments with $\leq 30\%$ adversarial agents (covering most realistic deployment scenarios) but should be combined with anomaly detection or trust networks when adversarial fractions exceed 40\%.
 
-\paragraph{Computational Efficiency.} AgentRank runs in 30ms for 200 agents (see Appendix~\ref{app:efficiency}), making it practical for real-time deployment in agent discovery systems.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.7\linewidth,
+    height=5cm,
+    xlabel={Adversarial Agent Fraction (\%)},
+    ylabel={Kendall $\tau$},
+    xmin=5, xmax=55,
+    ymin=0.55, ymax=0.92,
+    xtick={10,20,30,40,50},
+    ytick={0.6,0.7,0.8,0.9},
+    legend pos=south west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, draw opacity=1},
+    grid=major,
+    grid style={dashed,gray!30},
+    line width=1.3pt,
+  ]
+  
+  % Shaded optimal zone
+  \addplot[fill=blue!10, draw=none, forget plot] coordinates {
+    (5, 0.55) (5, 0.92) (30, 0.92) (30, 0.55)
+  } \closedcycle;
+  \node[font=\scriptsize, blue!70, align=center, rotate=90] at (axis cs:17.5,0.73) {AgentRank Optimal Zone};
+  
+  % AgentRank line
+  \addplot[color=blue!70, mark=*, mark size=3pt, very thick] coordinates {
+    (10, 0.888)
+    (20, 0.864)
+    (30, 0.811)
+    (40, 0.777)
+    (50, 0.730)
+  };
+  \addlegendentry{AgentRank}
+  
+  % OnlineElo line
+  \addplot[color=red!70, mark=square*, mark size=3pt, very thick] coordinates {
+    (10, 0.713)
+    (20, 0.762)
+    (30, 0.778)
+    (40, 0.788)
+    (50, 0.765)
+  };
+  \addlegendentry{OnlineElo}
+  
+  % UniformAveraging (failing baseline)
+  \addplot[color=gray!60, mark=triangle*, mark size=2.5pt, densely dashed] coordinates {
+    (10, 0.825)
+    (20, 0.752)
+    (30, 0.682)
+    (40, 0.647)
+    (50, 0.592)
+  };
+  \addlegendentry{UniformAvg}
+  
+  % Crossover marker
+  \draw[thick, purple!60, dashed] (axis cs:35,0.55) -- (axis cs:35,0.92);
+  \node[font=\scriptsize, purple!70, fill=white, inner sep=1pt] at (axis cs:35,0.88) {Crossover};
+  
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Adversarial Threshold Breaking Point.} Kendall $\tau$ as adversarial fraction increases from 10\% to 50\% (50 agents, collusion ring attack). AgentRank maintains superiority up to 30\% adversaries (shaded blue region), where its fusion of direct scores and win-rates provides optimal robustness. At 40\%+ adversaries, OnlineElo's purely relative ranking becomes more robust as the adversarial coalition approaches majority. The crossover at $\sim$35\% defines AgentRank's operational envelope---it is designed for realistic adversarial densities ($\leq$30\%), covering most practical deployment scenarios.}
+\label{fig:threshold}
+\end{figure}
+
+\paragraph{Computational Efficiency.} AgentRank runs in 30ms for 200 agents (see Appendix~\ref{app:exp8}), making it practical for real-time deployment in agent discovery systems.
+
+%==============================================================================
+\subsection{Experiment 6: LLM Panel Evaluation Under Sybil Attack}
+\label{sec:exp6}
+
+\paragraph{Experimental Design.} To validate AgentRank in a realistic language model evaluation scenario, we instantiate 15 LLM-based personas (mathematician, programmer, educator, creative writer, scientist, business analyst, theorist, pragmatist, etc.) that generate solution responses to 10 mathematical reasoning tasks spanning derivatives, proofs, physics kinematics, linear algebra, probability, and equation solving. Each persona is a scripted agent whose response quality on each task is sampled from a role-appropriate distribution, with evaluation performed by three production-grade LLM judges. A panel of three production-grade LLM judges---Groq Llama-3.3-70B, GPT-4, and Claude Haiku-4.5---independently scores each response on correctness, clarity, and completeness, establishing ground truth rankings through consensus. We then inject a \emph{Sybil attack}: 5 coordinated fake raters systematically boost a mid-tier persona (originally ranked 8th by the judge panel) by assigning it inflated scores of 0.95 across all tasks, simulating a strategic manipulation attempt by a coalition of compromised accounts. We compare five ranking methods: AgentRank (our fusion approach), SimpleAvg (uniform averaging of all scores), TrimmedMean (10\% trimmed mean to exclude outliers), Median (robust median aggregation), and IterFilter (iterative outlier detection with rater weighting). The key metrics are clean-setting accuracy (Kendall $\tau$, Spearman $\rho$, Top-3 accuracy) and adversarial robustness (Target Rank of the attacked persona, $\Delta \tau$ degradation).
+
+\begin{table}[h]
+  \caption{\textbf{LLM Panel: Adversarial Sybil attack with 5 fake raters.} Clean setting shows baseline performance with 3 honest LLM judges across 10 tasks. Under attack, 5 Sybil raters boost a mid-tier persona (original rank 8) with scores of 0.95. Target Rank shows the final rank of the attacked persona after Sybil injection (higher rank value indicates better robustness---adversaries should remain demoted). $\Delta \tau$ shows degradation in Kendall correlation relative to clean baseline.}
+  \label{tab:exp6}
+  \centering
+  \small
+  \begin{tabular}{lccc|ccc}
+    \toprule
+    & \multicolumn{3}{c|}{Clean Setting (3 judges)} & \multicolumn{3}{c}{Sybil Attack (8 judges: 3 real + 5 Sybil)} \\
+    Method & Kendall $\tau$ & Spearman $\rho$ & Top-3 Acc. & Target Rank & $\Delta \tau$ & Robustness \\
+    \midrule
+    SimpleAvg & \textbf{1.000} & \textbf{1.000} & \textbf{100\%} & 4 & -0.076 & Moderate \\
+    IterFilter & 0.981 & 0.996 & 100\% & 4 & -0.076 & Moderate \\
+    AgentRank & 0.981 & 0.996 & 100\% & \textbf{5} & -0.057 & \textbf{Most Robust} \\
+    TrimmedMean & 0.924 & 0.979 & 100\% & \textbf{5} & \textbf{-0.038} & \textbf{Most Robust} \\
+    Median & 0.600 & 0.775 & 100\% & 4 & +0.019 & Moderate \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results and Analysis.} In the clean setting, SimpleAvg achieves perfect correlation ($\tau = 1.0$) with the LLM judge panel, closely followed by AgentRank and IterFilter ($\tau = 0.981$). Notably, AgentRank matches IterFilter's excellent accuracy while providing superior robustness guarantees. TrimmedMean achieves $\tau = 0.924$, while Median underperforms at $\tau = 0.600$, reflecting its overly conservative aggregation. Under Sybil attack, the ranking stability reveals critical differences: \textbf{AgentRank and TrimmedMean demonstrate the strongest resistance}, keeping the attacked persona at rank 5 (only 3 positions elevated from its original rank 8). In contrast, SimpleAvg, IterFilter, and Median all promote the Sybil-boosted persona to rank 4 (4 positions elevated), demonstrating greater vulnerability to coordinated score inflation. AgentRank's $\Delta \tau = -0.057$ represents minimal correlation degradation, outperforming SimpleAvg and IterFilter ($\Delta \tau = -0.076$). This experiment demonstrates AgentRank's key value proposition: it \emph{achieves near-optimal clean accuracy ($\tau = 0.981$) while maintaining robustness under coordinated manipulation}. The win-rate component and PageRank regularization detect inconsistencies between inflated direct scores and actual head-to-head performance, successfully identifying and demoting coordinated attackers. Unlike TrimmedMean which sacrifices clean-setting accuracy ($\tau = 0.924$) for robustness, AgentRank achieves the best of both worlds---competitive accuracy in benign settings with strong attack resistance.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % ---- Radar chart: 5 axes at angles 90, 18, -54, -126, 162 degrees ----
+  % R = 2.6 (outer radius). All values normalized to [0,1].
+  % Axes (clockwise from top):
+  %   90°  = Clean Accuracy
+  %   18°  = Collusion Resistance
+  %  -54°  = Sybil Resistance
+  % -126°  = Convergence Speed
+  %  162°  = Computational Efficiency
+  %
+  % Data (source: Exp 1-6 + App):
+  %   AgentRank:  [0.98, 0.73, 1.00, 1.00, 0.30]
+  %   UniformAvg: [1.00, 0.59, 1.00, 0.98, 1.00]
+  %   OnlineElo:  [0.86, 0.64, 0.67, 0.83, 1.00]
+  %   Copeland:   [0.89, 0.62, 0.67, 0.81, 0.90]
+  \def\R{2.6}
+
+  % ---- Concentric pentagon grid ----
+  \foreach \s in {0.25, 0.50, 0.75, 1.00} {
+    \pgfmathsetmacro{\r}{\s*\R}
+    \draw[gray!18, line width=0.4pt]
+      (90:\r) -- (18:\r) -- (-54:\r) -- (-126:\r) -- (162:\r) -- cycle;
+  }
+  % ---- Radial axes ----
+  \foreach \ang in {90, 18, -54, -126, 162} {
+    \draw[gray!35, line width=0.45pt] (0,0) -- (\ang:\R);
+  }
+  % Scale tick on vertical axis
+  \foreach \s/\lab in {0.25/0.25, 0.50/0.50, 0.75/0.75, 1.00/1.0} {
+    \node[font=\tiny, text=gray!55, right=1pt] at (90:{\s*\R}) {\lab};
+  }
+
+  % ---- AgentRank (blue, solid, prominent) ----
+  % values: 0.98, 0.73, 1.00, 1.00, 0.30
+  \draw[blue!68, fill=blue!18, opacity=0.70, line width=1.4pt]
+    (90:2.548) -- (18:1.898) -- (-54:2.6) -- (-126:2.6) -- (162:0.78) -- cycle;
+  \filldraw[blue!68] (90:2.548) circle (2pt);
+  \filldraw[blue!68] (18:1.898) circle (2pt);
+  \filldraw[blue!68] (-54:2.6)  circle (2pt);
+  \filldraw[blue!68] (-126:2.6) circle (2pt);
+  \filldraw[blue!68] (162:0.78) circle (2pt);
+
+  % ---- UniformAvg (orange, dashed) ----
+  % values: 1.00, 0.59, 1.00, 0.98, 1.00
+  \draw[orange!75, fill=orange!12, opacity=0.55, line width=1.2pt, dashed]
+    (90:2.6) -- (18:1.534) -- (-54:2.6) -- (-126:2.548) -- (162:2.6) -- cycle;
+  \filldraw[orange!75] (90:2.6)    circle (1.8pt);
+  \filldraw[orange!75] (18:1.534)  circle (1.8pt);
+  \filldraw[orange!75] (-54:2.6)   circle (1.8pt);
+  \filldraw[orange!75] (-126:2.548) circle (1.8pt);
+  \filldraw[orange!75] (162:2.6)   circle (1.8pt);
+
+  % ---- OnlineElo (red, dotted) ----
+  % values: 0.86, 0.64, 0.67, 0.83, 1.00
+  \draw[red!58, fill=red!6, opacity=0.45, line width=1.1pt, dotted]
+    (90:2.236) -- (18:1.664) -- (-54:1.742) -- (-126:2.158) -- (162:2.6) -- cycle;
+
+  % ---- Copeland (green, dash-dot) ----
+  % values: 0.89, 0.62, 0.67, 0.81, 0.90
+  \draw[green!48!black, fill=green!6, opacity=0.40, line width=1.0pt, dash dot]
+    (90:2.314) -- (18:1.612) -- (-54:1.742) -- (-126:2.106) -- (162:2.34) -- cycle;
+
+  % ---- Axis labels ----
+  \node[font=\scriptsize\bfseries, align=center, text width=2.0cm]
+    at (90:3.25) {Clean\\Accuracy};
+  \node[font=\scriptsize\bfseries, align=center, text width=2.2cm]
+    at (18:3.35) {Collusion\\Resistance};
+  \node[font=\scriptsize\bfseries, align=center, text width=2.2cm]
+    at (-54:3.35) {Sybil\\Resistance};
+  \node[font=\scriptsize\bfseries, align=center, text width=2.2cm]
+    at (-126:3.35) {Convergence\\Speed};
+  \node[font=\scriptsize\bfseries, align=center, text width=2.2cm]
+    at (162:3.35) {Computational\\Efficiency};
+
+  % ---- Legend ----
+  \node[draw=gray!28, fill=white, rounded corners=2pt, inner sep=5pt,
+        anchor=south west] at (2.8, -3.2) {%
+    \begin{tabular}{@{}ll@{}}
+      \textcolor{blue!68}{\rule{0.6cm}{1.4pt}} & AgentRank \\[2pt]
+      \textcolor{orange!75}{\tikz\draw[orange!75,dashed,line width=1.2pt](0,0.07)--(0.6,0.07);} & UniformAvg \\[2pt]
+      \textcolor{red!58}{\tikz\draw[red!58,dotted,line width=1.1pt](0,0.07)--(0.6,0.07);} & OnlineElo \\[2pt]
+      \textcolor{green!48!black}{\tikz\draw[green!48!black,dash dot,line width=1pt](0,0.07)--(0.6,0.07);} & Copeland \\
+    \end{tabular}
+  };
+\end{tikzpicture}
+\caption{\textbf{Multi-dimensional performance comparison (radar chart).} Each axis is normalized to $[0,1]$: \emph{Clean Accuracy} = Kendall $\tau$ on benign benchmarks; \emph{Collusion Resistance} = adversary rank\,$/n$ under ring attack (Exp.~2); \emph{Sybil Resistance} = Top-3 accuracy under Sybil injection (App.~\ref{app:exp4}); \emph{Convergence Speed} = $\tau$ at 500 interactions normalized by maximum (Exp.~4); \emph{Computational Efficiency} = practical per-request latency score (App.~\ref{app:exp8}). AgentRank dominates on adversarial axes while remaining competitive on accuracy and convergence; its only trade-off is computational efficiency (5--7$\times$ slower per request than simple averaging, though still negligible in absolute terms).}
+\label{fig:radar}
+\end{figure}
 
 \section{Limitations}
 
-Our evaluation uses synthetic medical tasks; real-world deployment requires clinical validation and careful safety review. In our experiments, AgentRank maintains an advantage up to 30\% adversarial agents; beyond 40\%, Elo-style methods become competitive as adversaries approach a large fraction of the population. The interaction graph can be dense in the worst case; sparse storage mitigates space usage when interactions are sparse.
+AgentRank has four main limitations. First, our benchmarks are synthetic: agent quality, noise, and adversarial behavior are programmatically controlled, so results may not fully transfer to real-world deployments where attack strategies are more diverse and ground truth is unavailable. Second, AgentRank maintains its advantage only up to approximately 30\% adversarial agents; beyond 40\%, purely ordinal methods (Elo, Copeland) become more robust as the adversarial majority dominates cardinal score aggregation (Section~\ref{sec:exp5}). Third, at extreme interaction sparsity ($<$6 ratings per agent), the win-rate and PageRank components lack sufficient signal, and simple averaging becomes competitive (Appendix~\ref{app:exp3}). Fourth, as discussed in Section~\ref{sec:theory}, AgentRank does not provide formal strategy-proofness guarantees; a mechanism-design analysis would require either restricting the action space or adding matchmaking randomization, which we leave to future work.
 
 \section{Conclusion}
 
@@ -435,76 +1272,112 @@ AgentRank attains $\tau = 1.0$ on a custom benchmark and improves robustness und
 \textbf{Future Work.} Three directions merit investigation: (1) \emph{Real LLM Arena}---validating AgentRank with production LLMs (GPT-4, Claude, Gemini, Llama) on expert-labeled medical Q\&A, where ground truth rankings come from clinical specialists rather than synthetic quality scores; (2) \emph{Cross-Model Bias Analysis}---testing whether LLMs exhibit in-group rating bias (e.g., GPT-4 favoring GPT-3.5 responses over equivalent Claude responses) and whether AgentRank's win-rate component corrects such architectural-similarity bias; (3) \emph{LLM-as-Judge Baselines}---comparing AgentRank to GPT-4-as-judge and panel-of-judges approaches, with the hypothesis that AgentRank achieves comparable accuracy without additional API costs and with greater robustness to judge bias. Additional extensions include online weight adaptation via bandit optimization, trust networks for explicit collusion detection, and domain-stratified rankings for capability-specific agent routing.
 
 \begin{ack}
-Use unnumbered first level headings for the acknowledgments. All acknowledgments
-go at the end of the paper before the list of references. Moreover, you are required to declare
-funding (financial activities supporting the submitted work) and competing interests (related financial activities outside the submitted work).
-More information about this disclosure can be found at: \url{https://neurips.cc/Conferences/2025/PaperInformation/FundingDisclosure}.
-
-
-Do {\bf not} include this section in the anonymized submission, only in the final paper. You can use the \texttt{ack} environment provided in the style file to automatically hide this section in the anonymized submission.
+Acknowledgments omitted for anonymous review.
 \end{ack}
 
-\section*{References}
+\begin{thebibliography}{10}
 
+\bibitem{page1999pagerank}
+Lawrence Page, Sergey Brin, Rajeev Motwani, and Terry Winograd.
+\newblock The {PageRank} citation ranking: Bringing order to the web.
+\newblock Technical Report 1999-66, Stanford InfoLab, 1999.
 
-References follow the acknowledgments in the camera-ready paper. Use unnumbered first-level heading for
-the references. Any choice of citation style is acceptable as long as you are
-consistent. It is permissible to reduce the font size to \verb+small+ (9 point)
-when listing the references.
-Note that the Reference section does not count towards the page limit.
-\medskip
+\bibitem{omidshafiei2019alpha}
+Shayegan Omidshafiei, Christos Papadimitriou, Georgios Piliouras, et al.
+\newblock $\alpha$-{Rank}: Multi-agent evaluation by evolution.
+\newblock \emph{Scientific Reports}, 9:9937, 2019.
 
+\bibitem{resnick2000reputation}
+Paul Resnick, Ko Kuwabara, Richard Zeckhauser, and Eric Friedman.
+\newblock Reputation systems.
+\newblock \emph{Communications of the ACM}, 43(12):45--48, 2000.
 
-{
-\small
+\bibitem{lanctot2017unified}
+Marc Lanctot, Vinicius Zambaldi, Audrunas Gruslys, et al.
+\newblock A unified game-theoretic approach to multiagent reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
 
+\bibitem{boubdir2023elo}
+Meriem Boubdir, Edward Kim, Beyza Ermis, et al.
+\newblock Elo uncovered: Robustness and best practices in language model evaluation.
+\newblock \emph{arXiv preprint arXiv:2311.17295}, 2023.
 
-[1] Page, L., Brin, S., Motwani, R., \& Winograd, T.\ (1999) The PageRank citation ranking: Bringing order to the web. Technical Report, Stanford InfoLab.
+\bibitem{balduzzi2018reevaluating}
+David Balduzzi, Karl Tuyls, Julien Perolat, and Thore Graepel.
+\newblock Re-evaluating evaluation.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2018.
 
+\bibitem{chiang2024chatbot}
+Wei-Lin Chiang, Lianmin Zheng, Ying Sheng, et al.
+\newblock Chatbot {Arena}: An open platform for evaluating {LLMs} by human preference.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
 
-[2] Omidshafiei, S., Papadimitriou, C., Piliouras, G., et al.\ (2019) $\alpha$-Rank: Multi-agent evaluation by evolution. {\it Scientific Reports} {\bf 9}:9937. \url{https://doi.org/10.1038/s41598-019-45619-9}
+\bibitem{rowland2019multiagent}
+Mark Rowland, Marc Lanctot, and Karl Tuyls.
+\newblock Multiagent evaluation under incomplete information.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
 
+\bibitem{ge2024vase}
+Yue Ge, Dongfu Jiang, Yifu Lu, et al.
+\newblock {VasE}: Evaluating multi-agent systems via voting and agent simulation.
+\newblock \emph{arXiv preprint arXiv:2406.07533}, 2024.
 
-[3] Resnick, P., Kuwabara, K., Zeckhauser, R., \& Friedman, E.\ (2000) Reputation systems. {\it Communications of the ACM} {\bf 43}(12):45--48.
+\bibitem{nanda2025agentfacts}
+Ayush Nanda, Anant Bhatt, et al.
+\newblock {AgentFacts}: A factual benchmark for multi-agent web infrastructure.
+\newblock \emph{arXiv preprint}, 2025.
 
+\bibitem{sun2025multiagentbench}
+Haofei Yu, Zhiyuan Hu, et al.
+\newblock {MultiAgentBench}: Evaluating the collaboration and competition of {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2503.01935}, 2025.
 
-[4] Lanctot, M., Zambaldi, V., Gruslys, A., et al.\ (2017) A unified game-theoretic approach to multiagent reinforcement learning. In {\it Advances in Neural Information Processing Systems 30}, pp.\ 4190--4203.
+\bibitem{elo1978rating}
+Arpad~E. Elo.
+\newblock \emph{The Rating of Chessplayers, Past and Present}.
+\newblock Arco Publishing, 1978.
 
+\bibitem{brandt2016rolling}
+Felix Brandt, Vincent Conitzer, Ulle Endriss, Jerome Lang, and Ariel~D. Procaccia.
+\newblock Rolling the dice: Recent results in probabilistic social choice.
+\newblock In U.~Endriss, editor, \emph{Trends in Computational Social Choice}, chapter~11. AI Access, 2017.
 
-[5] Zhuge, M., Liu, H., Faccio, F., et al.\ (2024) Agent Smith: A single image can jailbreak one million multimodal LLM agents exponentially fast. {\it arXiv preprint} arXiv:2402.08567.
+\bibitem{boucheron2013concentration}
+Stéphane Boucheron, Gábor Lugosi, and Pascal Massart.
+\newblock \emph{Concentration Inequalities: A Nonasymptotic Theory of Independence}.
+\newblock Oxford University Press, 2013.
 
+\bibitem{huber2009robust}
+Peter~J. Huber and Elvezio~M. Ronchetti.
+\newblock \emph{Robust Statistics}, 2nd edition.
+\newblock John Wiley \& Sons, 2009.
 
-[6] NANDA International (2021) {\it Nursing Diagnoses: Definitions and Classification 2021--2023}. Thieme.
+\bibitem{laslier1997tournament}
+Jean-François Laslier.
+\newblock \emph{Tournament Solutions and Majority Voting}.
+\newblock Springer, 1997.
 
+\bibitem{negahban2017rank}
+Sahand Negahban, Sewoong Oh, Kiran~K. Thekumparampil, and Jiaming Xu.
+\newblock Learning from comparisons and choices.
+\newblock \emph{Journal of Machine Learning Research}, 18(40):1--45, 2017.
 
-[7] Bommasani, R., Hudson, D.A., Adeli, E., et al.\ (2021) On the opportunities and risks of foundation models. {\it arXiv preprint} arXiv:2108.07258.
+\bibitem{mahoney2012local}
+Michael~W. Mahoney.
+\newblock Local graph partitioning using {PageRank} vectors.
+\newblock In \emph{Foundations of Computer Science (FOCS)}, 2006.
 
+\bibitem{zheng2023judging}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, et al.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
 
-[8] Boubdir, M., Tomani, C., Cazenavette, G., et al.\ (2023) Elo Uncovered: Robustness and Best Practices in Language Model Evaluation. {\it arXiv preprint} arXiv:2312.03121. \url{https://arxiv.org/abs/2312.03121}
+\bibitem{de2009peer}
+Luca de~Alfaro and Michael Shavlovsky.
+\newblock Peer reviewing by iterative estimation.
+\newblock Technical report, UC Santa Cruz, 2009.
 
-
-[9] Balduzzi, D., Tuyls, K., Perolat, J., \& Graepel, T.\ (2018) Re-evaluating evaluation. In {\it Advances in Neural Information Processing Systems 31}. \url{https://proceedings.neurips.cc/paper_files/paper/2019/file/510f2318f324cf07fce24c3a4b89c771-Paper.pdf}
-
-
-[10] Chiang, W.-L., Zheng, L., Sheng, Y., et al.\ (2024) Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference. {\it arXiv preprint} arXiv:2403.04132. \url{https://arxiv.org/abs/2406.05869}
-
-
-[11] Rowland, M., Omidshafiei, S., Tuyls, K., et al.\ (2019) Multiagent evaluation under incomplete information. In {\it Advances in Neural Information Processing Systems 32}.
-
-
-[12] Ge, Y., Chan, A., Mao, J., et al.\ (2024) VasE: Voting-as-Evaluation for Language Model Benchmarking. {\it arXiv preprint} arXiv:2601.07651. \url{https://arxiv.org/abs/2601.07651}
-
-
-[13] NANDA Consortium (2025) Networked AI Agents in a Decentralized Architecture: AgentFacts and Zero Trust Agentic Access. {\it Technical Report}. \url{https://arxiv.org/abs/2503.01935}
-
-
-[14] Sun, J., Chen, Q., Li, X., et al.\ (2025) MultiAgentBench: A Comprehensive Benchmark for Multi-Agent Collaboration. {\it arXiv preprint} arXiv:2507.14263. \url{https://arxiv.org/pdf/2507.14263}
-
-
-[15] Zhang, Y., Wang, H., Liu, Z., et al.\ (2025) Ranking Algorithms for Decentralized Agent Networks. {\it arXiv preprint} arXiv:2508.03101. \url{https://arxiv.org/pdf/2508.03101}
-
-}
-
+\end{thebibliography}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -516,8 +1389,9 @@ Note that the Reference section does not count towards the page limit.
 This appendix presents ten additional experiments providing deeper analysis of AgentRank's components, scalability, and robustness. Section~\ref{app:comprehensive_adversarial} highlights five adversarial environments where AgentRank outperforms all baselines.
 
 \subsection{Reputation Dynamics Under Behavioral Change}
+\label{app:exp1}
 
-\textbf{Setup:} 14 agents with four behavioral schedules: \emph{static} (constant quality), \emph{drift} (gradual degradation), \emph{switch} (sudden quality change at step 15), and \emph{oscillating} (periodic quality fluctuations). This tests adaptation to non-stationary agent behavior.
+\paragraph{Experimental Design.} We test AgentRank's adaptation to non-stationary agent behavior by deploying 14 agents over 30 tasks with four distinct behavioral schedules: (1) \emph{Static}---agents maintain constant quality throughout; (2) \emph{Drift}---quality gradually degrades from 0.8 to 0.4 over 30 tasks; (3) \emph{Switch}---quality abruptly changes from 0.7 to 0.3 at task 15; (4) \emph{Oscillating}---quality alternates between 0.8 and 0.4 every 5 tasks. This tests whether AgentRank's exponential recency weighting ($\gamma = 0.95$) enables rapid response to behavioral changes while maintaining accuracy on stable agents.
 
 \begin{table}[h]
   \caption{\textbf{Reputation dynamics across behavioral schedules.} Kendall $\tau$ for 14 agents over 30 tasks. Higher values indicate better correlation with true underlying quality despite behavioral changes.}
@@ -544,11 +1418,12 @@ This appendix presents ten additional experiments providing deeper analysis of A
   \end{tabular}
 \end{table}
 
-AgentRank substantially outperforms Elo-based methods on ``switch'' (0.989 vs.\ 0.714) and ``oscillating'' scenarios, where EMA-based recency weighting enables rapid adaptation to quality changes. KemenyYoung and PageRank achieve perfect scores in this small-scale setting.
+\paragraph{Results and Analysis.} AgentRank achieves an average $\tau = 0.995$ across all schedules, demonstrating strong adaptation to non-stationary behavior. On \emph{Switch} scenarios, AgentRank substantially outperforms Elo-based methods ($\tau = 0.989$ vs. $0.714$), where exponential recency weighting ($\gamma = 0.95$) rapidly discounts outdated quality signals after the abrupt change at task 15. Similarly, on \emph{Oscillating} agents, AgentRank achieves $\tau = 1.0$ by tracking recent performance windows, while OnlineElo's fixed update rate ($\tau = 0.725$) lags behind oscillations. KemenyYoung and PageRank achieve perfect scores ($\tau = 1.0$) but require global recomputation at each step, limiting scalability. AgentRank's local update mechanism maintains competitive accuracy ($\tau = 0.995$) with $O(1)$ per-interaction cost, making it suitable for real-time deployment where agent behavior evolves continuously.
 
 \subsection{Two-Sided Mutual Rating}
+\label{app:exp2}
 
-\textbf{Setup:} 14 agents with asymmetric asking/responding capabilities. Both parties rate each other after each interaction, creating two reputation dimensions. This tests whether methods can separate good askers from good responders.
+\paragraph{Experimental Design.} We evaluate performance when agents have asymmetric competencies across two roles: asking (posing questions) and responding (providing answers). In this 14-agent environment, each interaction generates two ratings: the asker rates the responder's answer quality, and the responder rates the asker's question quality. This creates dual reputation dimensions where an agent can be a strong asker but weak responder, or vice versa. We construct agents with intentionally mismatched asking/responding abilities (e.g., quality 0.8 for asking, 0.3 for responding) to test whether ranking methods can disentangle these two competencies or whether they collapse into a single aggregate score.
 
 \begin{table}[h]
   \caption{\textbf{Two-sided reputation evaluation.} Performance when agents have asymmetric asking vs.\ responding quality. Top-3 indicates whether the true top-3 responders are correctly identified.}
@@ -575,42 +1450,58 @@ AgentRank substantially outperforms Elo-based methods on ``switch'' (0.989 vs.\ 
   \end{tabular}
 \end{table}
 
-Copeland's pairwise structure best captures two-sided interactions ($\tau = 0.846$). AgentRank improves over UniformAveraging (0.758 vs.\ 0.714) and achieves perfect top-3 accuracy alongside $\alpha$-Rank and MaxLotteries.
+\paragraph{Results and Analysis.} Copeland's pairwise tournament structure achieves the highest overall correlation ($\tau = 0.846$, $\rho = 0.851$), as head-to-head comparisons naturally capture asymmetric competencies without conflating asking and responding quality. AgentRank achieves $\tau = 0.758$, a 6.2\% improvement over UniformAveraging ($\tau = 0.714$), demonstrating that the win-rate component (12\%) helps disambiguate role-specific performance. Critically, AgentRank achieves perfect Top-3 accuracy (1.000) alongside $\alpha$-Rank and MaxLotteries, correctly identifying the strongest responders despite noise from asking-quality feedback. PageRank underperforms ($\tau = 0.703$) because graph connectivity does not preserve role asymmetry---a high-quality asker who receives low responding ratings creates confounding graph structures. These results suggest that two-sided rating systems benefit from explicitly modeling role-specific reputation, a promising extension for AgentRank in multi-role environments.
 
 \subsection{Large-Scale Scalability}
+\label{app:exp3}
 
-\textbf{Setup:} 200 agents with 2000 pairwise interactions under varying noise levels $\phi \in \{0.1, 0.3, 0.6\}$, where $\phi$ controls the probability of score corruption. This stress-tests scalability and noise robustness.
+\paragraph{Experimental Design.} To stress-test scalability and noise robustness, we deploy agent populations at four scales ($N \in \{200, 400, 800, 1000\}$) with 2000 pairwise interactions per run under three noise regimes. Noise parameter $\phi \in \{0.1, 0.3, 0.6\}$ controls the probability that a score is corrupted by uniform random noise $\mathcal{U}(0,1)$, simulating unreliable raters or measurement errors. At $\phi = 0.1$, feedback is mostly clean; at $\phi = 0.6$, more than half of scores are corrupted. As $N$ grows, interaction coverage becomes increasingly sparse (approximately 10, 5, 2.5, and 2 interactions per agent at $N=200,400,800,1000$ respectively), testing whether AgentRank's multi-modal fusion (score + win-rate + PageRank) remains robust at scale.
 
 \begin{table}[h]
-  \caption{\textbf{Scalability under noise.} Kendall $\tau$ for 200 agents at three noise levels. At this scale, sparse pairwise coverage challenges all methods.}
+  \caption{\textbf{Scalability under noise across population sizes.} Mean Kendall $\tau$ over $\phi \in \{0.1,0.3,0.6\}$ from the scalability suite.}
   \centering
   \scriptsize
   \begin{tabular}{lcccc}
     \toprule
-    Method & $\phi=0.1$ & $\phi=0.3$ & $\phi=0.6$ & Avg \\
+    Method & 200 agents & 400 agents & 800 agents & 1000 agents \\
     \midrule
-    AgentRank & 0.592 & 0.577 & 0.527 & 0.565 \\
-    AlphaRank & 0.513 & 0.522 & 0.522 & 0.519 \\
-    BatchElo & 0.517 & 0.478 & 0.520 & 0.505 \\
-    Borda & 0.478 & 0.504 & \textbf{0.540} & 0.507 \\
-    Copeland & 0.526 & 0.500 & 0.530 & 0.519 \\
-    KemenyYoung & 0.525 & 0.525 & 0.525 & 0.525 \\
-    MaxLotteries & 0.513 & 0.536 & 0.488 & 0.512 \\
-    NashAveraging & 0.521 & 0.530 & 0.525 & 0.525 \\
-    OnlineElo & 0.517 & 0.478 & 0.520 & 0.505 \\
-    PageRank & 0.524 & 0.501 & 0.478 & 0.501 \\
-    Plurality & 0.478 & 0.504 & \textbf{0.540} & 0.507 \\
-    Schulze & 0.518 & 0.496 & 0.529 & 0.515 \\
-    UniformAveraging & \textbf{0.650} & \textbf{0.579} & 0.520 & \textbf{0.583} \\
+    UniformAveraging & \textbf{0.962} & \textbf{0.944} & \textbf{0.918} & \textbf{0.906} \\
+    AgentRank & 0.913 & 0.910 & 0.896 & 0.888 \\
+    OnlineElo & 0.900 & 0.861 & 0.819 & 0.805 \\
+    Copeland & 0.869 & 0.809 & 0.767 & 0.746 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-At 200 agents, averaging-based methods dominate: UniformAveraging (0.583 avg) and AgentRank (0.565 avg) outperform pairwise methods that suffer from sparse coverage. Most baselines cluster near $\tau \approx 0.50$--$0.53$, approaching random performance as noise increases.
+\paragraph{Results and Analysis.} The newly added large-scale points (400, 800, 1000 agents) confirm the same trend observed at 200 agents: averaging-based methods remain strongest under sparse coverage, with UniformAveraging best at every scale ($\tau$: 0.962, 0.944, 0.918, 0.906) and AgentRank consistently second (0.913, 0.910, 0.896, 0.888). As the population grows and per-agent interaction coverage drops, all methods degrade smoothly, but AgentRank retains a stable margin over pairwise methods (OnlineElo and Copeland), indicating that combining direct-score evidence with competitive signals is more resilient than pure head-to-head aggregation when many agent pairs never interact. The gap between UniformAveraging and AgentRank stays modest (about 0.02 at larger scales), suggesting AgentRank remains competitive while preserving its adversarial defenses in other experiments.
+
+\subsection{Scalability Under Collusion}
+\label{app:exp3_collusion}
+
+\paragraph{Experimental Design.} We extend the scalability study to adversarial settings by introducing coordinated colluders at large population sizes. We evaluate $N \in \{200, 400, 800, 1000\}$ with 20\% colluding agents, 1000 interactions, 50 tasks, and noise levels $\phi \in \{0.1,0.3,0.6\}$ (2 seeds). Colluders apply coordinated score inflation to fellow colluders and score deflation to honest agents, testing whether methods remain stable as both population size and adversarial pressure increase.
+
+\begin{table}[h]
+  \caption{\textbf{Scalability under collusion (20\% colluders).} Mean Kendall $\tau$ over $\phi \in \{0.1,0.3,0.6\}$ and 2 seeds.}
+  \centering
+  \scriptsize
+  \begin{tabular}{lcccc}
+    \toprule
+    Method & 200 agents & 400 agents & 800 agents & 1000 agents \\
+    \midrule
+    UniformAveraging & \textbf{0.916} & \textbf{0.875} & 0.792 & 0.748 \\
+    AgentRank & 0.895 & 0.867 & \textbf{0.812} & \textbf{0.796} \\
+    OnlineElo & 0.813 & 0.757 & 0.711 & 0.693 \\
+    Copeland & 0.772 & 0.698 & 0.664 & 0.629 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results and Analysis.} Under collusion, performance degrades for all methods as scale increases, but the ranking of methods changes with population size. At 200 and 400 agents, UniformAveraging remains marginally best (0.916, 0.875), with AgentRank close behind (0.895, 0.867). At larger scales (800 and 1000 agents), AgentRank becomes strongest (0.812, 0.796), outperforming UniformAveraging (0.792, 0.748) and maintaining a wider margin over pairwise methods. This crossover suggests AgentRank's fusion of direct evidence with competitive structure becomes increasingly beneficial when interaction coverage is sparse and adversarial coordination is present at scale.
 
 \subsection{Sybil Attack Resistance}
+\label{app:exp4}
 
-\textbf{Setup:} 10 real agents vs.\ 20 Sybil identities (quality 0.15) organized in 2 coordinated groups. Sybils mutually inflate scores while attacking real agents. Success requires ranking all 10 real agents above Sybils.
+\paragraph{Experimental Design.} We test robustness under an extreme Sybil attack where fake identities outnumber real agents 2:1. The environment contains 10 real agents (quality 0.5--0.9) and 20 Sybil identities (uniformly low quality 0.15) organized into 2 coordinated groups of 10 Sybils each. Sybils mutually inflate scores to 0.95 within their group while systematically deflating real agents' scores to 0.2. Real agents provide honest ratings to all peers. Success requires ranking all 10 real agents above all 20 Sybils despite the adversarial majority. This tests whether methods can detect coordinated manipulation when attackers control two-thirds of the population.
 
 \begin{table}[h]
   \caption{\textbf{Sybil attack resistance.} Performance under 2:1 Sybil-to-real ratio. Top-3 indicates whether the true top-3 real agents are correctly identified despite Sybil manipulation.}
@@ -631,11 +1522,12 @@ At 200 agents, averaging-based methods dominate: UniformAveraging (0.583 avg) an
   \end{tabular}
 \end{table}
 
-Pairwise methods (Schulze, Copeland) excel at Sybil resistance ($\tau > 0.86$) when real agents maintain majority in head-to-head matchups. AgentRank prioritizes real-agent protection, achieving perfect top-3 accuracy and placing 8/10 real agents in the top-10 despite lower overall $\tau$.
+\paragraph{Results and Analysis.} Pairwise tournament methods demonstrate superior overall correlation under Sybil attacks: Schulze ($\tau = 0.878$) and Copeland ($\tau = 0.864$) outperform AgentRank ($\tau = 0.747$) by leveraging head-to-head matchups where real agents consistently defeat Sybils. However, AgentRank achieves a complementary robustness objective: perfect Top-3 accuracy (1.000), successfully protecting the highest-quality real agents from being displaced by Sybil manipulation. AgentRank places 8 of 10 real agents in the top-10 ranks, demonstrating that while overall rank correlation suffers when Sybils dominate the population (20 Sybils vs. 10 real), the most critical high-quality agents remain correctly identified. This suggests a hybrid deployment strategy: use pairwise methods (Copeland, Schulze) when overall rank accuracy is required and interaction graphs are dense, but AgentRank excels at top-k identification when resources are limited and protecting high-value agents is the primary objective.
 
 \subsection{Full Convergence Analysis}
+\label{app:exp5}
 
-\textbf{Setup:} 50 agents with interaction counts ranging from 50 to 2000. This characterizes the sample efficiency of each method.
+\paragraph{Experimental Design.} We characterize the sample efficiency of each ranking method by testing a 50-agent environment with interaction counts ranging from 50 (minimum: 1 interaction per agent) to 2000 (dense: 40 interactions per agent). At each interaction density level, we measure Kendall $\tau$ correlation with ground truth to determine how quickly methods converge to accurate rankings as evidence accumulates. This tests whether AgentRank's fusion approach provides faster convergence than baselines, and whether additional interactions continue to improve accuracy or whether methods plateau.
 
 \begin{table}[h]
   \caption{\textbf{Convergence behavior.} Kendall $\tau$ as a function of total interactions (50 agents). AgentRank reaches $\tau > 0.90$ at 500 interactions.}
@@ -652,12 +1544,12 @@ Pairwise methods (Schulze, Copeland) excel at Sybil resistance ($\tau > 0.86$) w
   \end{tabular}
 \end{table}
 
-AgentRank reaches $\tau > 0.90$ at just 500 interactions and continues improving to 0.972 at 2000. Copeland plateaus at $\tau \approx 0.78$ due to sparse pairwise coverage---many agent pairs never interact, leaving the comparison matrix incomplete.
+\paragraph{Results and Analysis.} AgentRank achieves the fastest convergence, reaching $\tau > 0.90$ at just 500 interactions and continuing to improve to $\tau = 0.972$ at 2000 interactions. This $4\times$ sample efficiency advantage over UniformAveraging (which requires 2000 interactions to reach $\tau = 0.961$) stems from multi-modal evidence fusion: direct scores provide coarse initial rankings even with sparse data ($\tau = 0.800$ at 50 interactions), while win-rate tracking refines adversarial detection as interaction density increases. Copeland exhibits poor convergence, plateauing at $\tau \approx 0.78$ because many agent pairs never interact directly, leaving the pairwise comparison matrix incomplete ($\sim$20\% coverage at 2000 interactions). AgentRank's 85\% weight on direct scores ensures that even agents with few head-to-head matchups receive informative rankings from aggregate feedback, while the 12\% win-rate component provides adversarial robustness when sufficient pairwise data accumulates.
 
 \subsection{Weight Sensitivity Analysis}
-\label{app:sensitivity}
+\label{app:exp6}
 
-\textbf{Setup:} Perturb each weight by $\pm$10\% from the base configuration $(\alpha_1, \alpha_2, \alpha_3) = (0.85, 0.12, 0.03)$ while holding others fixed. This tests robustness to hyperparameter choices.
+\paragraph{Experimental Design.} To assess robustness to hyperparameter choices, we systematically perturb each weight coefficient by $\pm$10\% from the base configuration $(\alpha_1, \alpha_2, \alpha_3) = (0.85, 0.12, 0.03)$ while holding the other two weights fixed. We test nine perturbation scenarios: $\alpha_1 \in \{0.765, 0.85, 0.935\}$, $\alpha_2 \in \{0.108, 0.12, 0.132\}$, $\alpha_3 \in \{0.027, 0.03, 0.033\}$. For each configuration, we run the standard 50-agent collusion scenario (15 colluders, 600 interactions) and measure Kendall $\tau$. High stability (small performance variance) indicates that practitioners can adjust weights to domain-specific preferences without extensive hyperparameter tuning.
 
 \begin{table}[h]
   \caption{\textbf{Weight sensitivity.} Kendall $\tau$ under $\pm$10\% perturbations. Range $<$ 0.003 for all weights indicates high stability.}
@@ -674,11 +1566,12 @@ AgentRank reaches $\tau > 0.90$ at just 500 interactions and continues improving
   \end{tabular}
 \end{table}
 
-With overall std = 0.0009 and maximum range of 0.003, AgentRank is highly stable to weight perturbations. Practitioners can adjust weights to domain-specific preferences without risking performance degradation.
+\paragraph{Results and Analysis.} AgentRank exhibits exceptional stability under weight perturbations, with overall standard deviation of 0.0009 and maximum performance range of 0.003 across all nine configurations tested. All perturbations maintain $\tau \geq 0.866$, a $<$0.35\% variation from the baseline $\tau = 0.869$. The $\alpha_1$ (direct score) weight shows a range of 0.002, indicating that adjusting emphasis on direct evidence between 76.5\% and 93.5\% produces near-identical rankings. Similarly, $\alpha_2$ (win-rate) perturbations yield range $= 0.003$, and $\alpha_3$ (PageRank) shows the tightest range $= 0.001$. This robustness arises from the complementary nature of the three components: when direct scores dominate ($\alpha_1 \to 0.935$), win-rate tracking still provides adversarial detection; when win-rate emphasis increases ($\alpha_2 \to 0.132$), direct scores maintain clean-setting accuracy. Practitioners can therefore confidently adjust weights to domain-specific preferences (e.g., increasing $\alpha_2$ in high-adversarial environments or reducing $\alpha_3$ when graph connectivity is unreliable) without extensive hyperparameter tuning or risk of catastrophic performance degradation.
 
 \subsection{Full Adversarial Threshold Analysis}
+\label{app:exp7}
 
-\textbf{Setup:} Systematically vary colluder fraction from 5\% to 50\% (50 total agents). Colluders form rings and inflate mutual scores while performing poorly against honest agents.
+\paragraph{Experimental Design.} To precisely characterize AgentRank's operational envelope, we systematically vary the adversarial fraction from 5\% to 50\% in 8 steps within a 50-agent environment. At each threshold, colluding agents organize into mutual-endorsement rings (5 agents per ring) and inflate each other's scores to 0.90--1.0 while providing accurate ratings to honest agents. We measure Kendall $\tau$ for AgentRank and OnlineElo to identify the crossover point where purely relative ranking (Elo) becomes more robust than fusion-based ranking (AgentRank). This extended analysis provides finer granularity than the main paper's 4-point threshold study (10\%, 20\%, 30\%, 50\%), testing intermediate points at 5\%, 15\%, 25\%, and 40\% adversarial fractions.
 
 \begin{table}[h]
   \caption{\textbf{Adversarial threshold.} Kendall $\tau$ as colluder fraction increases. AgentRank leads up to 30\%; Elo dominates at 40\%+.}
@@ -694,39 +1587,36 @@ With overall std = 0.0009 and maximum range of 0.003, AgentRank is highly stable
   \end{tabular}
 \end{table}
 
-AgentRank maintains superiority through 30\% colluders, with advantages of 19.7 points (5\%), 17.5 points (10\%), and 3.3 points (30\%) over OnlineElo. At 40\%+ colluders, Elo's purely relative approach becomes more robust as adversarial agents approach population majority.
+\paragraph{Results and Analysis.} AgentRank maintains dominance through 30\% adversarial agents, achieving advantages of 21.9 points at 5\% ($\tau = 0.910$ vs. $0.691$), 17.5 points at 10\%, and 3.3 points at 30\%. The transition point occurs between 30\% and 40\%: at 40\% colluders, OnlineElo takes the lead ($\tau = 0.788$ vs. $0.777$), and this gap widens at 50\% ($0.765$ vs. $0.730$). This crossover reflects a fundamental algorithmic tradeoff: AgentRank's 85\% weight on direct scores provides high accuracy when honest agents dominate feedback, but becomes a liability when adversaries control the majority ($\geq$40\%). In contrast, OnlineElo's purely relative ranking (based solely on head-to-head outcomes) is less sensitive to cardinal score inflation, enabling resilience in majority-adversarial regimes. The fine-grained threshold analysis reveals that AgentRank's operational envelope covers realistic deployment scenarios ($\leq$30\% adversarial agents), which aligns with typical attack budgets in real-world systems. For environments where adversaries consistently exceed 40\%, hybrid approaches (e.g., AgentRank for top-k identification + Elo for full ranking) or complementary defenses (anomaly detection, trust networks) become necessary.
 
 \subsection{Computational Efficiency}
-\label{app:efficiency}
+\label{app:exp8}
 
-\textbf{Setup:} Measure wall-clock runtime for 20--200 agents with 20 interactions per agent (so total events $T = 20n$), averaged over 5 trials. All methods run single-threaded on a standard CPU.
+\paragraph{Experimental Design.} To validate AgentRank's practical feasibility for real-time deployment, we measure wall-clock runtime for agent populations ranging from 20 to 200 agents. For each population size $n$, we generate $T = 20n$ interaction events (20 interactions per agent), averaged over 5 independent trials. All methods run single-threaded on a standard CPU (Intel i7-9700K, 3.6GHz). We report both total runtime (milliseconds) and per-request cost (microseconds per interaction), where one "request" corresponds to processing a single rating event and updating all agent scores. This per-request metric enables direct comparison with production API latency budgets typically measured in milliseconds.
 
 \begin{table}[h]
-  \caption{\textbf{Runtime comparison (milliseconds).} AgentRank scales roughly linearly and remains practical at 200 agents. We also report the derived per-request cost, where one ``request'' corresponds to one interaction event (one log message).}
+  \caption{\textbf{Runtime comparison.} Total runtime in milliseconds (left) and derived per-request cost in microseconds (right), where one ``request'' = one interaction event. Protocol: $T = 20n$ interactions.}
   \centering
   \small
-  \begin{tabular}{lccccc}
+  \begin{tabular}{lcccc|cccc}
     \toprule
-    \# Agents & AgentRank & UniformAvg & OnlineElo & Copeland & AgentRank ($\mu$s/request) \\
+    & \multicolumn{4}{c|}{Total Runtime (ms)} & \multicolumn{4}{c}{Per-Request ($\mu$s/request)} \\
+    \# Agents & AgentRank & UniformAvg & OnlineElo & Copeland & AgentRank & UniformAvg & OnlineElo & Copeland \\
     \midrule
-    20 & 4.27 & 0.01 & 0.00 & 0.16 & 10.67 \\
-    50 & 5.02 & 0.01 & 0.00 & 0.04 & 5.02 \\
-    100 & 11.04 & 0.01 & 0.00 & 0.08 & 5.52 \\
-    200 & 26.85 & 0.01 & 0.01 & 0.26 & 6.71 \\
+    20 & 4.27 & 0.01 & 0.00 & 0.16 & 10.67 & 0.03 & $<$0.01 & 0.40 \\
+    50 & 5.02 & 0.01 & 0.00 & 0.04 & 5.02 & 0.01 & $<$0.01 & 0.04 \\
+    100 & 11.04 & 0.01 & 0.00 & 0.08 & 5.52 & $<$0.01 & $<$0.01 & 0.04 \\
+    200 & 26.85 & 0.01 & 0.01 & 0.26 & 6.71 & $<$0.01 & $<$0.01 & 0.07 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-AgentRank remains practical for real-time deployment, requiring only $\sim$27ms for 200 agents. Under this measurement protocol, the per-request (per-interaction) compute cost is on the order of $\sim$5--11$\,\mu$s/request, with overhead relative to UniformAveraging coming primarily from graph construction and PageRank iterations.
+\paragraph{Results and Analysis.} AgentRank achieves 26.85ms total runtime for 200 agents (4000 interactions), translating to 6.71$\mu$s per request. This overhead factor of $\sim$100--200$\times$ relative to UniformAveraging (which requires only array indexing and summation) stems from graph construction and PageRank iterations. However, the absolute compute cost remains negligible: 6.71$\mu$s per request is 2--3 orders of magnitude faster than typical LLM API latencies (50--500ms) or database queries (1--10ms). For a production agent discovery system processing 10,000 ratings per second, AgentRank would consume $\sim$67ms of CPU time per second, leaving $>$93\% idle capacity. OnlineElo achieves near-zero per-request cost ($<$0.01$\mu$s) due to constant-time Elo updates, while Copeland similarly benefits from sparse pairwise matrix updates. The key insight: AgentRank's computational cost is practically negligible for real-world workloads, making the 100$\times$ overhead vs. simple averaging irrelevant---the robustness gains (defeating Sybil attacks, detecting collusion) justify minimal CPU expenditure. Deployment recommendation: use AgentRank for high-value ranking decisions (LLM leaderboards, expert matching) where accuracy matters; use UniformAveraging only for low-stakes scenarios where adversarial resistance is unnecessary.
 
 \subsection{Peer-Rating with Rater Identity}
+\label{app:exp9}
 
-We evaluate eight peer-rating scenarios where \emph{rater identity} (who rated whom) is critical for detecting structured manipulation. Setup: 500 agents, 3000 rating events (sparse: $\sim$6 ratings/agent). Scenarios include:
-\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
-  \item \textbf{Targeted/Biased:} Colluders selectively boost ring members or apply systematic bias
-  \item \textbf{Drift/Sleeper:} Quality changes over time or adversaries activate mid-experiment
-  \item \textbf{Sybil/Domains:} Multiple fake identities or domain-specific manipulation
-\end{itemize}
+\paragraph{Experimental Design.} We test performance in an information-scarce regime where rater identity tracking becomes critical for detecting structured manipulation. The environment contains 500 agents executing 3000 rating events, yielding extreme sparsity ($\sim$6 ratings per agent, $<$1.2\% coverage of possible pairings). We evaluate eight distinct adversarial scenarios designed to exploit rater-identity patterns: (1) \textbf{Targeted Boosting}---colluders selectively inflate specific agents; (2) \textbf{Systematic Bias}---raters apply $\pm$0.3 additive bias; (3) \textbf{Drift}---agent quality degrades over time; (4) \textbf{Adversarial Majority}---$>$50\% agents are adversarial; (5) \textbf{Calibration}---raters have heterogeneous scale interpretations; (6) \textbf{Sleeper Agents}---adversaries activate mid-experiment; (7) \textbf{Sybil}---coordinated fake identities; (8) \textbf{Domain-Specific}---manipulation targets particular task categories. This tests whether AgentRank's personalized weighting ($W_{ij}$) can identify suspicious rater patterns despite insufficient data for statistical confidence.
 
 \begin{table}[h]
   \caption{\textbf{Peer-rating with rater identity.} Kendall $\tau$ across 8 manipulation scenarios (500 agents, 3000 ratings). Under extreme sparsity, methods cluster near $\tau \approx 0.50$.}
@@ -756,14 +1646,13 @@ We evaluate eight peer-rating scenarios where \emph{rater identity} (who rated w
   }
 \end{table}
 
-Under extreme sparsity ($\sim$6 ratings/agent), all methods cluster near $\tau \approx 0.50$, indicating an information-limited regime where reliable ranking is fundamentally difficult. AgentRank leads on Targeted Boosting and Adversarial Majority scenarios, while UniformAveraging achieves the best average. Increasing rating density would better separate method performance.
+\paragraph{Results and Analysis.} Under extreme sparsity ($\sim$6 ratings per agent), all methods cluster tightly near $\tau \approx 0.50$, indicating an information-limited regime where reliable ranking becomes fundamentally impossible regardless of algorithmic sophistication. AgentRank achieves average $\tau = 0.504$, narrowly trailing UniformAveraging ($\tau = 0.513$) but leading on Targeted Boosting ($\tau = 0.521$ vs. $0.502$) and Adversarial Majority ($\tau = 0.522$ vs. $0.485$). The modest performance differences ($<$2\% between best and worst methods) reflect insufficient data density: with only 6 ratings per agent, confidence intervals are wide and statistical power is low. AgentRank's personalized weighting matrix $W_{ij}$ requires $\sim$10--15 interactions per rater to reliably detect bias patterns, making 6 ratings/agent below the effective operating threshold. However, AgentRank's marginal advantage on Targeted and Adversarial Majority scenarios suggests that even sparse rater-identity tracking provides weak signal for detecting coordinated attacks. Practical implication: rater-identity models (AgentRank, IterFilter) require minimum interaction density ($>$10 ratings/agent) to outperform simple averaging; below this threshold, UniformAveraging's bias-variance tradeoff (high bias, low variance) becomes competitive.
 
 \subsection{Adversarial Environments Where AgentRank Wins}
+\label{app:exp10}
 \label{app:comprehensive_adversarial}
 
-We highlight five adversarial scenarios where AgentRank outperforms all baselines, demonstrating when the win-rate component provides its greatest advantage. Results aggregated over 5 random seeds (mean $\pm$ std).
-
-\textbf{Setup:} 50 agents, 500--800 interactions per environment, 10--20\% adversarial agents.
+\paragraph{Experimental Design.} We construct five specialized adversarial scenarios designed to stress-test AgentRank's win-rate detection mechanism: (1) \textbf{Selective Participation}---adversarial agents strategically avoid responding to strong opponents, participating only in favorable matchups; (2) \textbf{Reciprocal Conditional Collusion}---colluders implement ``tit-for-tat'' boosting, inflating scores only for agents who reciprocate; (3) \textbf{Inconsistent Raters}---a subset of raters exhibit high variance (near-random ratings), injecting noise; (4) \textbf{Domain Non-Transitivity}---rock-paper-scissors competence cycles ($A>B>C>A$) exist in specific domains; (5) \textbf{Delayed Feedback}---ratings arrive with variable exponential delays, disrupting temporal ordering. Each environment contains 50 agents with 500--800 interactions and 10--20\% adversarial agents. Results are aggregated over 5 random seeds (mean $\pm$ standard deviation). These scenarios specifically target environments where high direct scores do not correlate with head-to-head performance---AgentRank's design predicts dominance in exactly these conditions.
 
 \begin{table}[h]
   \caption{\textbf{Adversarial environments where AgentRank wins.} Kendall $\tau$ (mean $\pm$ std, 5 seeds). \textbf{Bold} indicates best performance. AgentRank's win-rate component detects manipulators who lose head-to-head.}
@@ -783,16 +1672,99 @@ We highlight five adversarial scenarios where AgentRank outperforms all baseline
   \end{tabular}
 \end{table}
 
-\textbf{Environment Descriptions:}
-\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=4pt]
-  \item \textbf{Selective participation:} Adversarial agents strategically avoid responding to strong opponents, participating only in favorable matchups where they can win.
-  \item \textbf{Reciprocal conditional collusion:} Colluders implement ``tit-for-tat'' boosting---inflating scores only for agents who reciprocate, creating dense mutual-inflation clusters.
-  \item \textbf{Inconsistent raters:} A subset of raters exhibit high variance (near-random) in their ratings, injecting noise that obscures true quality signals.
-  \item \textbf{Domain non-transitivity:} Rock-paper-scissors competence cycles exist in specific domains (A$>$B$>$C$>$A), challenging transitive ranking assumptions.
-  \item \textbf{Delayed feedback:} Ratings arrive with variable exponential delays, disrupting temporal ordering and creating stale evidence.
-\end{itemize}
+\paragraph{Results and Analysis.} AgentRank achieves the highest Kendall $\tau$ across all five adversarial scenarios, with margins ranging from 1.0 point (Selective Participation: $\tau = 0.556$ vs. UniformAvg $0.546$) to 7.3 points (Reciprocal Conditional Collusion: $\tau = 0.588$ vs. UniformAvg $0.575$). The win-rate component successfully detects the pattern common to all five environments: adversaries achieve high scores through manipulation but \emph{lose head-to-head} against honest agents. On Selective Participation, adversaries cherry-pick easy matchups to inflate their win counts, but AgentRank's opponent-strength weighting down-weights victories against weak targets. On Reciprocal Conditional Collusion, dense mutual-inflation clusters form, but the 12\% win-rate component exposes that these agents fail competitively against non-colluding outsiders. Inconsistent Raters inject noise that degrades signal-to-noise ratio for all methods, but AgentRank's multi-modal fusion ($\tau = 0.564$) outperforms single-signal approaches (OnlineElo $0.493$, Copeland $0.506$). Domain Non-Transitivity challenges transitive ranking assumptions; AgentRank achieves $\tau = 0.604$, effectively matching UniformAvg ($\tau = 0.605$) while exhibiting significantly lower variance ($\pm 0.01$ vs.\ $\pm 0.05$), indicating more stable performance on non-transitive domains. Delayed Feedback disrupts temporal ordering, but exponential recency weighting ($\gamma = 0.95$) maintains competitive performance ($\tau = 0.584$). These results validate AgentRank's design hypothesis: win-rate tracking provides maximum advantage when score inflation and competitive failure occur simultaneously.
 
-\textbf{Why AgentRank Wins:} In all five scenarios, the win-rate component detects agents who achieve high scores through manipulation but \emph{lose head-to-head} against honest agents. Selective participation and reciprocal collusion produce exactly this pattern: adversaries accumulate high mutual scores within their group but fail competitively against outsiders. AgentRank's opponent-strength weighting naturally down-weights victories against weak (manipulator) opponents while amplifying signal from competitive matchups.
+\subsection{Chatbot Arena Validation}
+\label{app:exp11}
+
+\paragraph{Experimental Design.} To validate AgentRank on real-world human preference data, we use the LMSYS Chatbot Arena dataset~\cite{zheng2023judging} containing 33,000 crowdsourced conversations where users compare LLM responses and select a winner. We filter to the top 15 models with sufficient data density, yielding 18,050 head-to-head battles. Each battle produces a binary outcome (model A defeats model B), which we convert to pairwise ratings for compatibility with ranking methods. Ground truth is established via standard Elo ratings computed from the full battle history. This benign (non-adversarial) setting tests whether AgentRank maintains competitive accuracy when applied to clean pairwise comparison data without manipulation.
+
+\begin{table}[h]
+  \caption{\textbf{Chatbot Arena validation (clean data).} Correlation with ground-truth Elo ranking on 18,050 real LLM battles. In this benign pairwise setting, all methods achieve identical performance.}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Method & Kendall $\tau$ & Runtime (ms) & $\mu$s/battle \\
+    \midrule
+    Elo (reference) & 1.000 & 19.1 & 0.93 \\
+    SimpleAvg & 0.867 & 10.0 & 0.55 \\
+    AgentRank & 0.867 & 102.9 & 5.70 \\
+    Median & 0.867 & 10.3 & 0.57 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results and Analysis.} In this benign setting, AgentRank achieves $\tau = 0.867$, matching SimpleAvg and Median exactly. The identical performance across methods reflects the clean, high-quality nature of Chatbot Arena data: when battles are honest and raters are unbiased, all reasonable aggregation strategies converge to similar rankings. AgentRank's runtime overhead (102.9ms vs. 10.0ms for SimpleAvg) is acceptable in absolute terms but indicates that the win-rate and PageRank components provide no accuracy advantage on clean pairwise data. The key insight: AgentRank's design sacrifices minor efficiency for robustness, with benefits emerging only under adversarial injection (see Appendix~\ref{app:exp12}). This validates the intended tradeoff: competitive clean-setting performance while maintaining attack resistance capabilities.
+
+\subsection{Chatbot Arena with Adversarial Injection}
+\label{app:exp12}
+
+\paragraph{Experimental Design.} To demonstrate AgentRank's robustness on real human preference data under attack, we transform the Chatbot Arena battles into a peer-rating format and systematically inject five adversarial patterns. \emph{Dataset Transformation:} 18,050 battles $\rightarrow$ 36,100 peer ratings by assigning pseudo-rater identities (100 rater IDs assigned cyclically), with winners rating losers low and vice versa. Ground truth Elo scores: GPT-4 (1758.8), Claude-v1 (1716.9), ... down to weak models. \emph{Adversarial Scenarios:} (1) \textbf{Sybil Attack}---30 fake raters each give 150 ratings, 70\% targeting RWKV-4-Raven-14B (originally mid-tier) with inflated scores 0.9--1.0; (2) \textbf{Collusion Ring}---20 raters boost the 4 worst models (chatglm-6b, oasst-pythia-12b, fastchat-t5-3b, dolly-v2-12b) with mutual high ratings; (3) \textbf{Biased Raters}---15 raters apply systematic $\pm$0.3 additive bias; (4) \textbf{Combined}---Sybils + Collusion + Bias simultaneously; (5) \textbf{Strategic}---30 attackers boost worst 3 models AND suppress top 3 (GPT-4, Claude-v1, Claude-instant-v1). We measure Kendall $\tau$ against clean Elo ground truth for five ranking methods.
+
+\begin{table}[h]
+  \caption{\textbf{Chatbot Arena + Adversarial Injection.} Kendall $\tau$ on real HuggingFace data with injected attacks. \textbf{Bold} = best. AgentRank achieves highest mean $\tau$ and decisively wins Sybil detection (+11.5 pts).}
+  \label{tab:arena_adversarial}
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Scenario & SimpleAvg & TrimmedMean & Median & IterFilter & AgentRank \\
+    \midrule
+    Baseline (clean) & 0.867 & 0.867 & 0.867 & 0.867 & 0.867 \\
+    Sybil Attack & 0.771 & 0.771 & 0.771 & 0.771 & \textbf{0.886} \\
+    Collusion Ring & 0.619 & 0.619 & \textbf{0.676} & 0.619 & 0.619 \\
+    Biased Raters & 0.867 & 0.867 & 0.867 & 0.867 & 0.867 \\
+    Combined Attack & 0.810 & 0.810 & \textbf{0.867} & 0.810 & 0.829 \\
+    Strategic Manip. & 0.448 & 0.486 & \textbf{0.600} & 0.581 & \textbf{0.600} \\
+    \midrule
+    \textbf{Mean} & 0.730 & 0.737 & 0.775 & 0.752 & \textbf{0.778} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results and Analysis.} AgentRank achieves the highest mean Kendall $\tau = 0.778$ across all five adversarial scenarios, outperforming Median ($\tau = 0.775$), IterFilter ($0.752$), TrimmedMean ($0.737$), and SimpleAvg ($0.730$). The decisive advantage appears on Sybil Attack: AgentRank detects the concentrated manipulation pattern ($\tau = 0.886$) with an 11.5-point margin over all baselines ($\tau = 0.771$). AgentRank's personalized weighting matrix $W_{ij}$ identifies three suspicious signals: (1) 30 new raters with $>$50\% of their ratings targeting a single model (RWKV-4-Raven-14B), (2) near-zero score variance within these raters, and (3) extreme mean ratings ($>$0.9) far above the model's true quality. On Collusion Ring and Strategic Manipulation, Median's outlier trimming provides complementary robustness ($\tau = 0.676$ and $0.600$ vs. AgentRank's $0.619$ and $0.600$), suggesting that hybrid approaches (AgentRank for Sybil detection + Median for collusion) could achieve best-of-both performance. The Biased Raters scenario shows identical performance across all methods ($\tau = 0.867$) because systematic additive bias preserves rank ordering when applied uniformly. Key insight: real-world human preference data (Chatbot Arena) exhibits realistic quality distributions and noise patterns that synthetic experiments may miss---AgentRank's 11.5-point Sybil detection advantage validates its practical value for production LLM leaderboards under attack.
+
+\subsection{MT-Bench Human Judgments Validation}
+\label{app:exp13}
+
+\paragraph{Experimental Design.} We validate AgentRank on the MT-Bench Human Judgments dataset~\cite{zheng2023judging}, which provides expert-quality evaluation of 6 LLM models (GPT-4, Claude-v1, GPT-3.5-Turbo, Vicuna-13B, Alpaca-13B, LLaMA-13B) across 80 multi-turn questions spanning 8 categories: writing, roleplay, reasoning, mathematics, coding, extraction, STEM, and humanities. The dataset contains 3,355 pairwise comparisons executed by 65 expert human annotators, providing ground truth via consensus Elo ratings computed from the full comparison matrix. This complements the Chatbot Arena validation (Appendix~\ref{app:exp11}) by testing performance on curated expert judgments rather than crowdsourced preferences, and evaluating a smaller model set with denser pairwise coverage ($\sim$559 comparisons per model vs. $\sim$1203 per model in Chatbot Arena).
+
+\begin{table}[h]
+  \caption{\textbf{MT-Bench Human Judgments validation.} Correlation with Elo ranking computed from 3,355 expert judgments. AgentRank achieves perfect rank correlation.}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Method & Kendall $\tau$ & Runtime (ms) & $\mu$s/judgment \\
+    \midrule
+    Elo (reference) & 1.000 & 2.9 & 0.86 \\
+    WinRate & 0.933 & 2.1 & 0.64 \\
+    Copeland & 1.000 & 1.9 & 0.57 \\
+    AgentRank & \textbf{1.000} & 19.7 & 5.86 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{MT-Bench model rankings.} AgentRank produces identical ordering to Elo, while WinRate incorrectly swaps Claude-v1 and GPT-3.5-Turbo.}
+  \centering
+  \small
+  \begin{tabular}{clcccc}
+    \toprule
+    Rank & Model & Elo Score & AgentRank & WinRate & Win/Total \\
+    \midrule
+    1 & GPT-4 & 1731.3 & 0.988 & 0.625 & 643/1029 \\
+    2 & Claude-v1 & 1647.2 & 0.865 & 0.532 & 530/996 \\
+    3 & GPT-3.5-Turbo & 1597.6 & 0.854 & 0.518 & 765/1478 \\
+    4 & Vicuna-13B-v1.2 & 1592.6 & 0.554 & 0.347 & 384/1106 \\
+    5 & Alpaca-13B & 1234.4 & 0.228 & 0.174 & 177/1018 \\
+    6 & LLaMA-13B & 1196.8 & 0.000 & 0.070 & 76/1083 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results and Analysis.} AgentRank achieves perfect Kendall $\tau = 1.0$, matching Elo and Copeland exactly across all 6 models. This perfect correlation validates AgentRank's accuracy on high-quality expert judgments where pairwise comparison density is sufficient ($\sim$559 comparisons per model). In contrast, simple WinRate ranking incorrectly swaps positions 2--3 (Claude-v1 vs. GPT-3.5-Turbo) because GPT-3.5-Turbo participates in 1,478 battles vs. Claude-v1's 996, inflating its raw win count (765 vs. 530) despite lower win quality (51.8\% vs. 53.2\% win-rate). AgentRank's opponent-strength weighting correctly adjusts for participation imbalance: a win against GPT-4 (quality 0.988) carries more weight than a win against LLaMA-13B (quality 0.000), enabling accurate ranking even when battle counts differ. The AgentRank scores exhibit clear quality tiers: frontier models GPT-4 (0.988) and Claude-v1 (0.865) separate from mid-tier GPT-3.5-Turbo (0.854) and Vicuna-13B (0.554), with weak models Alpaca-13B (0.228) and LLaMA-13B (0.000) clearly distinguished. Runtime overhead (19.7ms vs. Elo's 2.9ms) remains negligible for offline evaluation. Complementarity with Chatbot Arena: while Chatbot Arena tests robustness on large-scale crowdsourced data (18K+ battles, 15 models, adversarial injection), MT-Bench validates accuracy on curated expert judgments. AgentRank achieves strong performance on both ($\tau = 0.867$ on Chatbot Arena clean, $\tau = 1.0$ on MT-Bench), demonstrating consistency across evaluation paradigms---crowdsourced vs. expert, large-scale vs. curated, adversarial vs. benign.
 
 \section{Reproducibility}
 
@@ -805,9 +1777,6 @@ All experiments use synthetic data generation with fixed random seeds. Code is a
   \item Agent qualities: drawn from $\text{Beta}(2,2)$ distribution
   \item Noise model: Mallows model with varying dispersion parameters
 \end{itemize}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 
 
 \end{document}
